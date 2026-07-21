@@ -1,0 +1,80 @@
+import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+export const DB_PATH = path.join(__dirname, "enlightend.sqlite");
+
+export function openDb() {
+  const db = new DatabaseSync(DB_PATH);
+  db.exec("PRAGMA foreign_keys = ON;");
+  return db;
+}
+
+// Schema is deliberately plain SQL with generic types so it ports to
+// Postgres with minimal edits (INTEGER PRIMARY KEY -> SERIAL, etc.).
+export const SCHEMA = `
+CREATE TABLE IF NOT EXISTS stories (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  epic TEXT NOT NULL,
+  section TEXT NOT NULL DEFAULT '',
+  section_sequence INTEGER NOT NULL DEFAULT 0,
+  source_attribution TEXT NOT NULL,
+  sequence INTEGER NOT NULL,
+  description TEXT NOT NULL,
+  content_status TEXT NOT NULL DEFAULT 'planned',
+  review_flag TEXT
+);
+
+CREATE TABLE IF NOT EXISTS chapters (
+  id TEXT PRIMARY KEY,
+  story_id TEXT NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  sequence INTEGER NOT NULL,
+  recap TEXT,
+  body TEXT NOT NULL,
+  significance TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS characters (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  aliases TEXT NOT NULL DEFAULT '[]',
+  role TEXT NOT NULL,
+  dharma TEXT NOT NULL,
+  bio TEXT NOT NULL,
+  related_character_ids TEXT NOT NULL DEFAULT '[]'
+);
+
+CREATE TABLE IF NOT EXISTS story_characters (
+  story_id TEXT NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+  character_id TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+  PRIMARY KEY (story_id, character_id)
+);
+
+CREATE TABLE IF NOT EXISTS reading_progress (
+  user_id TEXT NOT NULL DEFAULT 'guest',
+  chapter_id TEXT NOT NULL REFERENCES chapters(id) ON DELETE CASCADE,
+  opened_at TEXT,
+  completed_at TEXT,
+  PRIMARY KEY (user_id, chapter_id)
+);
+
+CREATE TABLE IF NOT EXISTS last_read (
+  user_id TEXT NOT NULL DEFAULT 'guest',
+  story_id TEXT NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+  chapter_id TEXT NOT NULL REFERENCES chapters(id) ON DELETE CASCADE,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, story_id)
+);
+
+CREATE TABLE IF NOT EXISTS reading_days (
+  user_id TEXT NOT NULL DEFAULT 'guest',
+  day TEXT NOT NULL,
+  PRIMARY KEY (user_id, day)
+);
+
+CREATE INDEX IF NOT EXISTS idx_chapters_story ON chapters(story_id, sequence);
+CREATE INDEX IF NOT EXISTS idx_story_characters_char ON story_characters(character_id);
+`;

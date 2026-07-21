@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-21T04:44:22Z",
+  "title": "Design System: enlightend",
+  "extensions": {
+    "colorMeta": {
+      "maroon": {
+        "role": "primary",
+        "displayName": "Ink Maroon",
+        "canonical": "oklch(37% 0.09 25)",
+        "tonalRamp": ["#3d1717", "#5f2323", "#7a2e2e", "#93433f", "#ac5f57", "#c58174", "#ddad9d", "#f3ddd2"]
+      },
+      "maroon-dark": {
+        "role": "primary-hover",
+        "displayName": "Ink Maroon, Deep",
+        "canonical": "oklch(29% 0.08 24)",
+        "tonalRamp": ["#2a0f0f", "#5f2323", "#7a3535", "#96504c"]
+      },
+      "saffron": {
+        "role": "secondary",
+        "displayName": "Marigold Saffron",
+        "canonical": "oklch(60% 0.13 65)",
+        "tonalRamp": ["#5c3a0d", "#7a4c11", "#965f16", "#b8741a", "#cd8f3f", "#dfab6d", "#eeca9f", "#f9e6d2"]
+      },
+      "saffron-wash": {
+        "role": "secondary-surface",
+        "displayName": "Marigold Wash",
+        "canonical": "oklch(94% 0.03 70)",
+        "tonalRamp": ["#b8741a", "#cd8f3f", "#e0b57e", "#f7ecd9"]
+      },
+      "paper": {
+        "role": "neutral-bg",
+        "displayName": "Paper",
+        "canonical": "oklch(97% 0.015 85)",
+        "tonalRamp": ["#d8cdb8", "#e4dccc", "#efe9dc", "#f7f3e9", "#faf6ee", "#fcf9f2", "#fdfbf6", "#fffefb"]
+      },
+      "paper-raised": {
+        "role": "neutral-surface",
+        "displayName": "Paper, Raised",
+        "canonical": "oklch(99% 0 0)",
+        "tonalRamp": ["#e4dccc", "#f2eee5", "#ffffff"]
+      },
+      "ink": {
+        "role": "neutral-text",
+        "displayName": "Ink",
+        "canonical": "oklch(22% 0.02 50)",
+        "tonalRamp": ["#17110b", "#2b2118", "#4a3c2c", "#6b5d4f", "#8c7c69", "#ab9a84", "#c9baa8", "#e6dcd0"]
+      },
+      "ink-soft": {
+        "role": "neutral-text-secondary",
+        "displayName": "Ink, Soft",
+        "canonical": "oklch(45% 0.03 55)",
+        "tonalRamp": ["#2b2118", "#4a3c2c", "#6b5d4f", "#8c7c69"]
+      },
+      "ink-faint": {
+        "role": "neutral-text-tertiary",
+        "displayName": "Ink, Faint",
+        "canonical": "oklch(64% 0.02 60)",
+        "tonalRamp": ["#6b5d4f", "#8c7c69", "#ab9a84", "#9c8d7c", "#c9baa8"]
+      },
+      "hairline": {
+        "role": "neutral-border",
+        "displayName": "Hairline",
+        "canonical": "oklch(89% 0.015 75)",
+        "tonalRamp": ["#c9baa8", "#d8cdb8", "#e4dccc", "#efe9dc"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "App title on Home only. The single largest text in the system." },
+      "headline": { "displayName": "Headline", "purpose": "Story title, chapter title, character name — one per page." },
+      "title": { "displayName": "Title", "purpose": "Collection group titles, story-card titles, section-level headings." },
+      "body": { "displayName": "Body", "purpose": "Narrative reading text, the app's core product surface." },
+      "label": { "displayName": "Label", "purpose": "Uppercase-tracked structural tags: collection labels, significance/recap headings." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "border-hover", "value": "border-color 120ms ease", "purpose": "The system's only interactive transition: hairline border shifts to saffron on hover/active for cards." }
+    ],
+    "breakpoints": [
+      { "name": "reader-row", "value": "30rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call-to-action — continue reading, next chapter.",
+      "html": "<button class=\"ds-btn-primary\">Continue Reading</button>",
+      "css": ".ds-btn-primary { background: #7a2e2e; color: #ffffff; padding: 0.7rem 1.3rem; font-size: 0.95rem; border: none; border-radius: 8px; text-align: center; transition: background 120ms ease; } .ds-btn-primary:hover, .ds-btn-primary:focus-visible { background: #5f2323; outline: none; } .ds-btn-primary:focus-visible { box-shadow: 0 0 0 2px #faf6ee, 0 0 0 4px #7a2e2e; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Fallback action beside a primary button — e.g. back to story.",
+      "html": "<button class=\"ds-btn-secondary\">Back to Story</button>",
+      "css": ".ds-btn-secondary { background: #ffffff; color: #7a2e2e; border: 1px solid #e4dccc; border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.9rem; transition: border-color 120ms ease; } .ds-btn-secondary:hover, .ds-btn-secondary:focus-visible { border-color: #b8741a; outline: none; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Character tag, used on Character and Story detail pages.",
+      "html": "<span class=\"ds-chip\">Hanuman</span>",
+      "css": ".ds-chip { display: inline-block; border: 1px solid #e4dccc; background: #ffffff; border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.88rem; color: #7a2e2e; }"
+    },
+    {
+      "name": "Story Card",
+      "kind": "card",
+      "refersTo": "story-card",
+      "description": "Library list item — sequence number, epic label, title, description, progress.",
+      "html": "<a class=\"ds-story-card\" href=\"#\"><span class=\"ds-story-card-seq\">3</span><span class=\"ds-story-card-main\"><span class=\"ds-story-card-epic\">Ramayana</span><span class=\"ds-story-card-title\">The Abduction of Sita</span><span class=\"ds-story-card-desc\">Ravana's deception and Sita's captivity in Lanka.</span></span></a>",
+      "css": ".ds-story-card { display: flex; gap: 0.9rem; background: #ffffff; border: 1px solid #e4dccc; border-radius: 10px; padding: 1rem 1.1rem; text-decoration: none; transition: border-color 120ms ease; } .ds-story-card:hover, .ds-story-card:focus-visible { border-color: #b8741a; outline: none; } .ds-story-card-seq { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid #e4dccc; color: #9c8d7c; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-family: Charter, Georgia, serif; } .ds-story-card-main { display: flex; flex-direction: column; min-width: 0; font-family: Charter, Georgia, serif; color: #2b2118; } .ds-story-card-epic { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: #b8741a; margin-bottom: 0.15rem; } .ds-story-card-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; } .ds-story-card-desc { margin-top: 0.3rem; font-size: 0.9rem; color: #6b5d4f; }"
+    },
+    {
+      "name": "Significance Callout",
+      "kind": "custom",
+      "refersTo": "significance",
+      "description": "Signature component — the dharmic/spiritual meaning section attached to every written chapter. Never reused for non-significance content.",
+      "html": "<section class=\"ds-significance\"><span class=\"ds-significance-heading\">Significance</span><p class=\"ds-significance-body\">Hanuman's leap embodies the truth that devotion, not strength alone, moves mountains.</p></section>",
+      "css": ".ds-significance { background: #f7ecd9; border-left: 4px solid #b8741a; border-radius: 0 10px 10px 0; padding: 1.2rem 1.3rem; font-family: Charter, Georgia, serif; } .ds-significance-heading { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: #b8741a; margin-bottom: 0.6rem; } .ds-significance-body { font-size: 0.97rem; line-height: 1.7; color: #2b2118; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Top sticky nav item, default and active state.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Library</a><a class=\"ds-nav-link\" href=\"#\">My Journey</a></nav>",
+      "css": ".ds-nav { display: flex; justify-content: center; gap: 1.75rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid #e4dccc; background: #faf6ee; } .ds-nav-link { font-family: Charter, Georgia, serif; font-size: 0.88rem; letter-spacing: 0.04em; color: #6b5d4f; text-decoration: none; padding-bottom: 0.1rem; border-bottom: 2px solid transparent; } .ds-nav-link--active { color: #7a2e2e; border-bottom-color: #b8741a; }"
+    },
+    {
+      "name": "Progress Bar",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "Chapter-progress indicator on story cards.",
+      "html": "<div class=\"ds-progress-track\"><div class=\"ds-progress-fill\" style=\"width: 60%\"></div></div>",
+      "css": ".ds-progress-track { max-width: 10rem; height: 4px; border-radius: 2px; background: #e4dccc; overflow: hidden; } .ds-progress-fill { height: 100%; background: #7a2e2e; border-radius: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Temple Threshold",
+    "overview": "enlightend is the moment of stepping from ordinary life into sacred space — not through ceremony or gatekeeping, but through an open, unhurried doorway. The visual system is built around a warm paper ground, ink-dark text, and two accents drawn straight from ritual life: maroon like dried ink or oxblood, saffron like marigold offerings. Nothing about the interface postures as an institution; it reads instead like a well-bound book someone has trusted you with.\n\nThe system is deliberately quiet. There are no shadows anywhere in the app — depth comes from tone shifts (paper → paper-raised → saffron-wash) and hairline borders, never elevation tricks. Typography carries almost the entire weight of the hierarchy: one serif family, Charter, used at every size from the 2rem home title down to 0.72rem collection labels, so the app never feels like it's borrowing a second voice.\n\nThis explicitly rejects the gamified-habit-tracker aesthetic (no streaks, badges, or confetti), the soft-gradient wellness-app look (no pastel cards, no stock-calm iconography), the dense reference-site clutter of older religious sites, and the card-grid news-feed treatment that would flatten 152 stories into interchangeable content units.",
+    "keyCharacteristics": [
+      "One serif typeface for the entire system — no display/body split, no sans-serif anywhere",
+      "Flat by design: zero shadows, all depth from background tone and 1px hairlines",
+      "Two named accents (maroon \"ink\", saffron \"marigold\") used with restraint, never both at full saturation on the same element",
+      "A single signature pattern — the left-bordered, saffron-washed \"significance\" callout — reserved for the app's core promise",
+      "Muted, dashed, or reduced-opacity treatments for not-yet-written content, so the full catalog stays visible"
+    ],
+    "rules": [
+      { "name": "The Two-Accent Rule", "body": "Only maroon and saffron ever carry color. No third hue enters the palette. A new state is expressed as an opacity or tone shift of these two, never a new hue.", "section": "colors" },
+      { "name": "The No-Shadow Rule", "body": "box-shadow does not appear anywhere in this system. Every surface distinction is a background-tone step plus a 1px Hairline border.", "section": "elevation" },
+      { "name": "The One-Face Rule", "body": "Every size in the type scale is Charter. Introducing a sans-serif or a second display face would break the single well-set book feeling.", "section": "typography" },
+      { "name": "The First-Letter Rule", "body": "The first paragraph of every chapter's narrative gets a 3.1em drop cap in Maroon — the one decorative typographic flourish, reserved for that single moment.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "No box-shadow declarations anywhere. If a component needs to signal interactivity, animate border-color toward Saffron.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every surface distinction to a tone step (Paper/Paper Raised/Marigold Wash) plus a 1px Hairline border.",
+      "Do reserve the Marigold Wash + Saffron-left-border treatment exclusively for significance/dharma content.",
+      "Do keep 'planned' content visible at reduced opacity and dashed borders rather than hiding it.",
+      "Do use Charter for every text role, from the 2rem display title down to 0.72rem labels.",
+      "Do keep hover/active feedback to a color swap at 120ms ease — no transform, no shadow."
+    ],
+    "donts": [
+      "Don't introduce a third accent hue.",
+      "Don't add box-shadow anywhere.",
+      "Don't turn this into a gamified habit tracker — no streaks, badges, confetti, or achievement mechanics.",
+      "Don't use the soft-gradient, pastel-card, stock-calm aesthetic of a generic meditation/wellness app.",
+      "Don't flatten the catalog into a dense, uniform card grid the way a news/blog feed would.",
+      "Don't stack uppercase-tracked labels above every section as a repeating marketing eyebrow.",
+      "Don't use the current public/favicon.svg (a generic purple abstract mark) as a brand reference — it predates this design system."
+    ]
+  }
+}
