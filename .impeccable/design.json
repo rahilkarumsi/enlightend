@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-21T16:10:00Z",
+  "generatedAt": "2026-07-21T17:20:00Z",
   "title": "Design System: enlightend",
   "extensions": {
     "colorMeta": {
@@ -20,7 +20,15 @@
         "role": "secondary",
         "displayName": "Marigold Saffron",
         "canonical": "oklch(60% 0.13 65)",
-        "tonalRamp": ["#5c3a0d", "#7a4c11", "#965f16", "#b8741a", "#cd8f3f", "#dfab6d", "#eeca9f", "#f9e6d2"]
+        "tonalRamp": ["#5c3a0d", "#7a4c11", "#965f16", "#b8741a", "#cd8f3f", "#dfab6d", "#eeca9f", "#f9e6d2"],
+        "note": "Border/fill/large-text use only. Never small text — see saffron-text."
+      },
+      "saffron-text": {
+        "role": "secondary-text",
+        "displayName": "Marigold Saffron, Text",
+        "canonical": "oklch(41% 0.10 55)",
+        "tonalRamp": ["#3a2408", "#5c380c", "#754810", "#8d5914", "#a66f2a"],
+        "note": "Darkened saffron for text under 18px. b8741a reads 3.2-3.8:1 on Paper/Paper Raised/Marigold Wash, below the 4.5:1 AA floor; 8d5914 clears 5:1 on all three."
       },
       "saffron-wash": {
         "role": "secondary-surface",
@@ -81,6 +89,8 @@
       { "name": "duration-base", "value": "220ms", "purpose": "General-purpose transitions." },
       { "name": "duration-entrance", "value": "260ms", "purpose": "Page-header and list-item entrance (.enter / .enter-stagger), played once real content replaces the loading skeleton on every page including the reader." },
       { "name": "duration-page", "value": "170ms", "purpose": "View Transitions API crossfade for every internal navigation (react-router `viewTransition`), tuned to the reader's high-frequency chapter navigation." },
+      { "name": "duration-reveal", "value": "700ms", "purpose": "Landing-page-only scroll reveal (IntersectionObserver-driven fade-up-through-blur). Heavier than anything else in the app because Landing is the one page seen rarely per session." },
+      { "name": "lamp-flicker", "value": "3.4s ease-in-out infinite, opacity + scaleY idle animation", "purpose": "Ambient idle animation on the Landing hero's flame illustration. Off under prefers-reduced-motion." },
       { "name": "skeleton-pulse", "value": "1.6s ease-in-out infinite, opacity 0.5<->1", "purpose": "Loading-state placeholder blocks, shaped like the real content." }
     ],
     "breakpoints": [
@@ -175,6 +185,30 @@
       "description": "Emoji avatar picker on the Profile page. A curated, theme-appropriate symbol set (diya, om, mala, lotus...) rather than a generic user-icon or a photo upload the app has no infrastructure for.",
       "html": "<button class=\"ds-avatar-option ds-avatar-option--selected\">🪔</button>",
       "css": ".ds-avatar-option { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid #e4dccc; background: #ffffff; font-size: 1.3rem; transition: border-color 180ms cubic-bezier(0.23,1,0.32,1), transform 130ms cubic-bezier(0.23,1,0.32,1); } .ds-avatar-option--selected { border-color: #b8741a; border-width: 1.5px; background: #f7ecd9; } @media (hover: hover) { .ds-avatar-option:hover { border-color: #b8741a; } } .ds-avatar-option:active { transform: scale(0.94); }"
+    },
+    {
+      "name": "Bezel",
+      "kind": "custom",
+      "refersTo": "bezel",
+      "description": "Landing-only 'double bezel': an outer shell one tone-step off Paper (or Marigold Wash for the accent variant) holding an inner Paper Raised core at a smaller concentric radius. Haptic depth from layered tone and radius alone, never a shadow or a glass blur — the No-Shadow Rule holds even on the more expressive brand-register page. Used for the hero illustration frame, every collection tile, the significance-demo frame, each step, and the closing CTA band.",
+      "html": "<div class=\"ds-bezel ds-bezel--accent\"><div class=\"ds-bezel-core\">Content</div></div>",
+      "css": ".ds-bezel { background: #e4dccc; border-radius: 1.75rem; padding: 0.4rem; } .ds-bezel--accent { background: #f7ecd9; } .ds-bezel-core { background: #ffffff; border: 1px solid rgba(228,220,204,0.6); border-radius: 1.4rem; padding: 1.4rem 1.5rem; }"
+    },
+    {
+      "name": "Collection Tile",
+      "kind": "card",
+      "refersTo": "landing-collection",
+      "description": "One of six tiles in the Landing page's asymmetric bento grid of real collections and real story counts. Ramayana (the only written collection) gets a 2x2 featured Bezel tile; the other five fill the remaining five grid cells exactly, so there's never an empty cell.",
+      "html": "<div class=\"ds-bezel ds-collection-tile\"><div class=\"ds-bezel-core ds-collection-core\"><div class=\"ds-collection-top\"><h3>Mahabharata</h3><span class=\"ds-collection-count\">47</span></div><p>The Pandavas, the Kauravas, and the war that ends an age.</p></div></div>",
+      "css": ".ds-collection-core { display: flex; flex-direction: column; font-family: Charter, Georgia, serif; } .ds-collection-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; } .ds-collection-core h3 { font-size: 1.15rem; letter-spacing: -0.01em; color: #2b2118; } .ds-collection-count { flex: none; font-size: 0.78rem; color: #8d5914; border: 1px solid rgba(184,116,26,0.3); border-radius: 999px; padding: 0.15rem 0.6rem; } .ds-collection-core p { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.6; color: #6b5d4f; }"
+    },
+    {
+      "name": "Nested CTA",
+      "kind": "button",
+      "refersTo": "landing-cta",
+      "description": "Landing-page-only primary button variant with a trailing icon nested in its own circular chip, flush against the button's edge. Standard button-primary underneath — the reading app's buttons ('Continue Reading', 'Next: ...') are untouched.",
+      "html": "<a class=\"ds-btn-primary ds-landing-cta\" href=\"#\">Create an account<span class=\"ds-landing-cta-icon\">↗</span></a>",
+      "css": ".ds-landing-cta { display: inline-flex; align-items: center; gap: 0.7rem; padding-right: 0.5rem; } .ds-landing-cta-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: rgba(255,255,255,0.18); font-size: 0.95rem; transition: transform 180ms cubic-bezier(0.23,1,0.32,1); } @media (hover: hover) { .ds-landing-cta:hover .ds-landing-cta-icon { transform: translate(2px, -2px); } }"
     }
   ],
   "narrative": {
@@ -199,7 +233,9 @@
       { "name": "The Flat-By-Default Rule", "body": "No box-shadow declarations anywhere. If a component needs to signal interactivity, animate border-color toward Saffron plus a subtle :active scale.", "section": "elevation" },
       { "name": "The No-Stripe Rule", "body": "Never use a colored border-left/border-right as a callout or card-state accent. Significance content is marked by warm fill and a quiet full border; 'in progress' state is a persistent full Saffron border, not a one-edge stripe.", "section": "elevation" },
       { "name": "The One-Duration-Page Rule", "body": "Every internal navigation crossfades via the View Transitions API at one shared 170ms duration, chosen to suit the reader's high-frequency chapter navigation. The same value is used everywhere else too, rather than a slower duration for occasional pages.", "section": "elevation" },
-      { "name": "The No-Fake-Morph Rule", "body": "Never give view-transition-name to an element whose destination content loads asynchronously — the destination is still its loading skeleton when the transition's snapshot is taken, so the morph silently never fires. Reserve shared-element transitions for state that's synchronous with the route, like the nav's active indicator.", "section": "elevation" }
+      { "name": "The No-Fake-Morph Rule", "body": "Never give view-transition-name to an element whose destination content loads asynchronously — the destination is still its loading skeleton when the transition's snapshot is taken, so the morph silently never fires. Reserve shared-element transitions for state that's synchronous with the route, like the nav's active indicator.", "section": "elevation" },
+      { "name": "The Saffron Text-Contrast Rule", "body": "saffron (#b8741a) is never small text color, only borders/fills/large text. It reads 3.2-3.8:1 against Paper/Paper Raised/Marigold Wash, below the 4.5:1 AA floor for text under 18px. Use saffron-text (#8d5914) for small text instead, which clears 5:1 against all three. This shipped as a real bug in five places before an audit caught it.", "section": "colors" },
+      { "name": "The Bezel Rule", "body": "Depth on the Landing page comes from the double-bezel (outer shell one tone-step off Paper, inner core in Paper Raised at a smaller concentric radius), never from a shadow or a glass blur-panel. The No-Shadow Rule holds even where the brand register is allowed to be more expressive.", "section": "elevation" }
     ],
     "dos": [
       "Do keep every surface distinction to a tone step (Paper/Paper Raised/Marigold Wash) plus a 1px Hairline border.",
@@ -209,18 +245,21 @@
       "Do pair every hover with a focus-visible equivalent and every card/button with a subtle :active press scale (0.96-0.985), built on the two custom cubic-bezier curves, always under 300ms, never ease-in.",
       "Do show skeleton placeholders shaped like the real content while loading, with aria-busy and a visually-hidden status label.",
       "Do wrap every internal navigation in a View Transition at the single shared 170ms duration.",
-      "Do give large display/headline text slightly negative letter-spacing (-0.01 to -0.015em); leave body and label text alone."
+      "Do give large display/headline text slightly negative letter-spacing (-0.01 to -0.015em); leave body and label text alone.",
+      "Do use saffron-text (#8d5914), never saffron (#b8741a), for text under 18px.",
+      "Do let Landing run bigger and richer than the product-register pages (scale, the Bezel system, the asymmetric bento, scroll reveal) — composition and scale are where brand register is allowed to diverge; palette, type family, and the No-Shadow Rule are not."
     ],
     "donts": [
       "Don't introduce a third accent hue.",
-      "Don't add box-shadow anywhere.",
+      "Don't add box-shadow anywhere, even on the Landing page's richer bezels.",
       "Don't use a colored border-left/border-right stripe as a callout or card-state accent — this was the system's one early misstep, since fixed on the significance callout and the 'in progress' journey card.",
       "Don't turn this into a gamified habit tracker — no streaks, badges, confetti, or achievement mechanics.",
       "Don't use the soft-gradient, pastel-card, stock-calm aesthetic of a generic meditation/wellness app.",
       "Don't flatten the catalog into a dense, uniform card grid the way a news/blog feed would.",
-      "Don't stack uppercase-tracked labels above every section as a repeating marketing eyebrow.",
+      "Don't stack uppercase-tracked labels above every section as a repeating marketing eyebrow — Landing gets exactly one, on the hero, not one per section.",
       "Don't leave a :hover rule ungated by @media (hover: hover) — it sticks on screen after a touch tap.",
       "Don't give view-transition-name to an element whose destination content loads async (e.g. a per-story card-to-header morph) — the destination is still its skeleton when the snapshot is taken, so the morph never fires.",
+      "Don't use saffron (#b8741a) as text color under 18px — use saffron-text (#8d5914).",
       "Don't use the current public/favicon.svg (a generic purple abstract mark) as a brand reference — it predates this design system."
     ]
   }
