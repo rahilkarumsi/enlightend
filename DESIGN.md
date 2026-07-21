@@ -18,11 +18,12 @@ typography:
     fontSize: "2rem"
     fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: "0.02em"
+    letterSpacing: "-0.015em"
   headline:
     fontFamily: "Charter, 'Iowan Old Style', Georgia, 'Times New Roman', serif"
     fontSize: "1.7rem"
     fontWeight: 400
+    letterSpacing: "-0.01em"
     lineHeight: 1.25
   title:
     fontFamily: "Charter, 'Iowan Old Style', Georgia, 'Times New Roman', serif"
@@ -178,22 +179,27 @@ The system's one deliberate high-contrast pattern, used for the app's core promi
 - **Journey state markers:** an 8px dot per story — unread (Hairline outline), in-progress (half-filled Saffron gradient, card also gets the persistent Saffron border described above), completed (solid Maroon), planned (dashed outline, matches card treatment).
 
 ### Navigation
-- Centered link row, sticky to top, Paper background, 1px Hairline bottom border.
-- Default link: Ink Soft text, 0.88rem, letter-spacing 0.04em, transparent 2px bottom border.
-- Active link: Maroon text, Saffron 2px bottom border. No background pill, no icon — text and underline color are the entire active-state vocabulary. Color and border-color transition over 180ms; hover-to-Maroon is gated to mouse input.
+- Centered link row, sticky to top, translucent Paper material (`rgba` + `backdrop-filter: blur(20px) saturate(180%)`, solid Paper fallback via `@supports`) — content scrolls underneath a soft frosted bar instead of a hard-edged opaque one, with a low-opacity Hairline as the only remaining division.
+- Default link: Ink Soft text, 0.88rem, letter-spacing 0.04em.
+- Active link: Maroon text plus a 2px Saffron underline rendered by a separate, absolutely-positioned mark element — not a static `border-bottom`. That element carries a stable `view-transition-name`, so switching tabs morphs the underline from its old position to its new one instead of snapping (see Page Transitions below). No background pill, no icon — text color and the sliding mark are the entire active-state vocabulary.
+
+### Page Transitions
+Every internal navigation (`<Link viewTransition>` / `navigate(to, { viewTransition: true })`, React Router 7's native wrapper around the browser's View Transitions API) crossfades the outgoing and incoming page instead of hard-cutting. One uniform duration, `--duration-page: 170ms`, on `var(--ease-out)` — tuned to the *reader's* chapter-to-chapter navigation, the highest-frequency route change in the app, since a fast crossfade also reads fine on pages visited only occasionally but a leisurely one would drag on the reader. `prefers-reduced-motion` disables the transition's own animation entirely (content still swaps, just without motion); it does not touch the `.enter`/`.enter-stagger` content-settle animations that follow.
+
+**The nav's sliding active-indicator is the one place a genuine shared-element morph happens reliably.** A per-story or per-chapter title morph (card → detail header) was considered and deliberately rejected: this app fetches page data in a `useEffect` that runs after the transition's "new" snapshot is already captured, so the destination would only ever show its loading skeleton at snapshot time — the morph would silently never fire. Shipping it would have been motion that only sometimes works, which is worse than not shipping it. The nav indicator has no such problem: which tab is active is synchronous with the route, not dependent on a fetch, so its transition fires every time.
 
 ### Motion & Interaction States
 Every transition in the system draws from two custom curves — never a bare CSS `ease`/`linear` default:
 - `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for anything entering, exiting, or responding to a tap.
 - `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` reserved for on-screen movement (unused today; no element currently repositions).
 
-Durations stay under 300ms everywhere: 130ms press feedback, 180ms hover/color swaps, 220ms general transitions, 260ms entrances. `ease-in` is never used — it delays the moment the user is watching.
+Durations stay under 300ms everywhere: 130ms press feedback, 170ms page transitions, 180ms hover/color swaps, 220ms general transitions, 260ms entrances. `ease-in` is never used — it delays the moment the user is watching. Large display/headline text also carries slightly negative letter-spacing (`-0.01` to `-0.015em`) rather than the loose positive tracking it started with — Apple's optical-sizing rule: big type wants to tighten, small type wants to open up, never one fixed value for every size.
 
 - **Press feedback:** every pressable element (buttons, story cards, journey cards, chips) scales to 0.96–0.985 on `:active`. Nothing in the system scales from `0`; there's nothing to scale from since nothing pops in from nothing.
 - **Hover is mouse-only:** every `:hover` rule is gated behind `@media (hover: hover) and (pointer: fine)` so a tap on touch doesn't leave a phantom hover state stuck on screen.
-- **Page entrances:** `.enter` (fade + 8px rise, 260ms) marks page headers and hero content on Home, Story Detail, Character, and Journey — occasional, per-navigation moments. `.enter-stagger` cascades list children in with a 40ms step, capped at six explicit delays. **The chapter reader is the deliberate exception:** chapter-to-chapter navigation happens tens of times in a single reading session, so it gets only a 150ms opacity-only fade (`.reader-fade`), never the fuller rise-and-fade — per Emil Kowalski's frequency rule, the more often a user sees a transition, the shorter and subtler it needs to be.
+- **Page entrances:** `.enter` (fade + 8px rise, 260ms) marks page headers and hero content once real data has replaced the loading skeleton, on every page including the reader — it's what softens the skeleton→content swap that happens just after each page transition settles. `.enter-stagger` cascades list children in with a 40ms step, capped at six explicit delays.
 - **Loading states:** skeleton blocks shaped like the real content (title bar, story-card blocks, paragraph lines), pulsing opacity 0.5↔1 over 1.6s — never a spinner or a bare "Loading…" line floating in empty space. Each skeleton container carries `role="status" aria-busy="true"` with a visually-hidden label; the placeholder blocks themselves are `aria-hidden`.
-- **Reduced motion:** a single global override collapses every animation and transition to near-zero duration when `prefers-reduced-motion: reduce` is set. State still changes; it just stops moving to get there.
+- **Reduced motion:** a single global override collapses every animation and transition to near-zero duration when `prefers-reduced-motion: reduce` is set, plus a dedicated override that disables the View Transition's own crossfade animation specifically. State still changes; it just stops moving to get there.
 
 ## 6. Do's and Don'ts
 
@@ -204,11 +210,13 @@ Durations stay under 300ms everywhere: 130ms press feedback, 180ms hover/color s
 - **Do** use Charter (or its serif fallback stack) for every text role, from the 2rem display title down to 0.72rem labels — one voice, many sizes.
 - **Do** pair every hover with a `:focus-visible` equivalent — a 2px Saffron outline, 2px offset — and every card/button with a subtle `:active` press scale (0.96–0.985). Motion stays under 300ms, built on the two custom cubic-bezier curves, never a bare CSS default and never `ease-in`.
 - **Do** show skeleton placeholders shaped like the real content while loading, with an `aria-busy` region and a visually-hidden status label for screen readers.
-- **Do** scale back motion on anything the user sees tens of times per session (chapter-to-chapter navigation gets a 150ms opacity-only fade, not a full entrance).
+- **Do** wrap every internal navigation in a View Transition (`<Link viewTransition>` / `navigate(to, { viewTransition: true })`) at the single shared `--duration-page: 170ms`, tuned to the reader's high-frequency chapter navigation so the same value stays comfortable everywhere else too.
+- **Do** give large display/headline text slightly negative letter-spacing (`-0.01` to `-0.015em`); leave body and label text at their existing values. Tracking is size-specific, never one number for the whole scale.
 
 ### Don't:
 - **Don't** introduce a third accent hue. Maroon and Saffron are the entire color vocabulary; a new state is a tone or opacity shift of one of the two, never a new color.
 - **Don't** add `box-shadow` anywhere. This system reads as flat manuscript pages, not lifted UI chrome.
+- **Don't** attempt a shared-element morph (e.g. a card title flying into a detail header) for anything whose destination content loads async. This app's page data fetches in a `useEffect` that runs after the View Transition's snapshot is taken, so the destination is always still its loading skeleton at that instant — the morph would silently never fire. Reserve `view-transition-name` for state that's synchronous with the route, like the nav's active indicator.
 - **Don't** use a colored `border-left`/`border-right` stripe as a callout or card-state accent. This was the system's one early misstep (the original significance callout and the "in progress" journey card both did this) — significance content is now marked by warm fill and a quiet full border, and "in progress" by a persistent full Saffron border, not a one-edge stripe.
 - **Don't** turn this into a gamified habit tracker — no streaks, badges, confetti, or achievement mechanics; My Journey tracks progress the way a bookmark does, not the way a fitness app does.
 - **Don't** use the soft-gradient, pastel-card, stock-calm aesthetic of a generic meditation/wellness app.

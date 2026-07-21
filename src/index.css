@@ -20,6 +20,7 @@
   --duration-fast: 180ms;
   --duration-base: 220ms;
   --duration-entrance: 260ms;
+  --duration-page: 170ms;
 
   /* z-index scale: only the sticky nav sits above content today. */
   --z-nav: 10;
@@ -81,6 +82,30 @@ button:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Page transitions (View Transitions API) ---------- */
+/* Every internal navigation (react-router's `viewTransition` prop) wraps
+   its DOM swap in document.startViewTransition. One short, uniform
+   duration everywhere — tuned to the reader's high-frequency chapter
+   navigation, since a fast crossfade also reads fine on the pages seen
+   only occasionally, but a leisurely one would drag on the reader. */
+::view-transition-group(*) {
+  animation-duration: var(--duration-page);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
@@ -197,22 +222,6 @@ button:focus-visible {
   animation-delay: 200ms;
 }
 
-/* Reader-only: chapter-to-chapter navigation happens tens of times in a
-   single session, so it gets the shortest, subtlest treatment in the
-   system — opacity only, no movement — rather than the fuller .enter. */
-@keyframes reader-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.reader-fade {
-  animation: reader-fade 150ms var(--ease-out) both;
-}
-
 /* ---------- Global nav ---------- */
 
 .app-nav {
@@ -220,33 +229,53 @@ button:focus-visible {
   justify-content: center;
   gap: 1.75rem;
   padding: 0.8rem 1.25rem;
-  border-bottom: 1px solid var(--hairline);
-  background: var(--paper);
+  border-bottom: 1px solid rgba(228, 220, 204, 0.7);
+  background: rgba(250, 246, 238, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
 }
 
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-nav {
+    background: var(--paper);
+  }
+}
+
 .app-nav a {
+  position: relative;
+  display: inline-block;
   font-size: 0.88rem;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   padding-bottom: 0.1rem;
-  border-bottom: 2px solid transparent;
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .app-nav a.active {
   color: var(--maroon);
-  border-bottom-color: var(--saffron);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .app-nav a:hover {
     color: var(--maroon);
   }
+}
+
+/* The active tab's underline is a real, separately-named element so a
+   route change morphs it from the old tab's position to the new one —
+   the View Transitions API interpolates its box directly, no manual
+   position math needed. */
+.app-nav-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1rem;
+  height: 2px;
+  background: var(--saffron);
+  border-radius: 1px;
 }
 
 /* ---------- Home ---------- */
@@ -261,7 +290,7 @@ button:focus-visible {
 .app-title {
   font-size: 2rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.015em;
   color: var(--maroon);
 }
 
@@ -533,6 +562,7 @@ button:focus-visible {
 .story-header h1 {
   font-size: 1.7rem;
   line-height: 1.25;
+  letter-spacing: -0.01em;
   margin: 0.2rem 0 0.4rem;
 }
 
@@ -643,6 +673,7 @@ button:focus-visible {
 .reader-header h1 {
   font-size: 1.6rem;
   line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .recap {
@@ -758,6 +789,7 @@ button:focus-visible {
 
 .journey-header h1 {
   font-size: 1.7rem;
+  letter-spacing: -0.01em;
   color: var(--maroon);
 }
 
@@ -912,6 +944,7 @@ button:focus-visible {
 
 .character-header h1 {
   font-size: 1.7rem;
+  letter-spacing: -0.01em;
 }
 
 .character-aliases {

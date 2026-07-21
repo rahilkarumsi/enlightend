@@ -119,7 +119,7 @@ export default function Journey() {
       {!hasBegun && (
         <p className="journey-return">
           Every journey begins with a single chapter.{" "}
-          <Link to="/" className="char-link">
+          <Link to="/" className="char-link" viewTransition>
             Choose a story to begin.
           </Link>
         </p>
@@ -139,6 +139,7 @@ export default function Journey() {
                     <Link
                       className={`journey-story journey-story--${story.state}`}
                       to={storyLink(story)}
+                      viewTransition
                     >
                       <span
                         className="journey-story-mark"

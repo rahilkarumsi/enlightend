@@ -70,7 +70,7 @@ export default function StoryDetail() {
   return (
     <div className="page">
       <nav className="breadcrumb">
-        <Link to="/">← Library</Link>
+        <Link to="/" viewTransition>← Library</Link>
       </nav>
 
       <header className="story-header enter">
@@ -90,6 +90,7 @@ export default function StoryDetail() {
           <Link
             className="button-primary"
             to={`/story/${story.id}/chapter/${continueChapterId}`}
+            viewTransition
           >
             {started ? "Continue Reading" : "Begin Reading"}
           </Link>
@@ -112,6 +113,7 @@ export default function StoryDetail() {
                 <Link
                   className="chapter-row"
                   to={`/story/${story.id}/chapter/${ch.id}`}
+                  viewTransition
                 >
                   <span className="chapter-row-seq">{ch.sequence}</span>
                   <span className="chapter-row-title">{ch.title}</span>
@@ -131,7 +133,7 @@ export default function StoryDetail() {
           <ul className="character-chips">
             {story.characters.map((c) => (
               <li key={c.id}>
-                <Link className="chip" to={`/character/${c.id}`}>
+                <Link className="chip" to={`/character/${c.id}`} viewTransition>
                   {c.name}
                 </Link>
               </li>

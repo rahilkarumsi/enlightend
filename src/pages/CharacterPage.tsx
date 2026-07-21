@@ -54,7 +54,7 @@ export default function CharacterPage() {
   return (
     <div className="page">
       <nav className="breadcrumb">
-        <Link to="/">← Library</Link>
+        <Link to="/" viewTransition>← Library</Link>
       </nav>
 
       <header className="character-header enter">
@@ -83,7 +83,7 @@ export default function CharacterPage() {
           <ul className="linked-story-list">
             {character.stories.map((s) => (
               <li key={s.id}>
-                <Link className="chapter-row" to={`/story/${s.id}`}>
+                <Link className="chapter-row" to={`/story/${s.id}`} viewTransition>
                   <span className="chapter-row-seq">{s.sequence}</span>
                   <span className="chapter-row-title">{s.title}</span>
                 </Link>
@@ -99,7 +99,7 @@ export default function CharacterPage() {
           <ul className="character-chips">
             {character.relatedCharacters.map((c) => (
               <li key={c.id}>
-                <Link className="chip" to={`/character/${c.id}`}>
+                <Link className="chip" to={`/character/${c.id}`} viewTransition>
                   {c.name}
                 </Link>
               </li>
