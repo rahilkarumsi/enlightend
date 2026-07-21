@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-21T17:20:00Z",
+  "generatedAt": "2026-07-21T18:05:00Z",
   "title": "Design System: enlightend",
   "extensions": {
     "colorMeta": {
@@ -209,6 +209,14 @@
       "description": "Landing-page-only primary button variant with a trailing icon nested in its own circular chip, flush against the button's edge. Standard button-primary underneath — the reading app's buttons ('Continue Reading', 'Next: ...') are untouched.",
       "html": "<a class=\"ds-btn-primary ds-landing-cta\" href=\"#\">Create an account<span class=\"ds-landing-cta-icon\">↗</span></a>",
       "css": ".ds-landing-cta { display: inline-flex; align-items: center; gap: 0.7rem; padding-right: 0.5rem; } .ds-landing-cta-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: rgba(255,255,255,0.18); font-size: 0.95rem; transition: transform 180ms cubic-bezier(0.23,1,0.32,1); } @media (hover: hover) { .ds-landing-cta:hover .ds-landing-cta-icon { transform: translate(2px, -2px); } }"
+    },
+    {
+      "name": "Photographic Band",
+      "kind": "custom",
+      "refersTo": "landing-photo-band",
+      "description": "The system's one deliberate Page-Theme-Lock exception: a real, credited photograph (temple pillars at Lepakshi, public/images/temple-band.jpg, self-hosted not hotlinked) under a warm Ink-tinted scrim, holding Paper-colored heading text and an on-dark button variant. Once per page, directly above the footer, framed by the same Bezel radius as everything else so it reads as a considered moment rather than a drift toward a second palette.",
+      "html": "<div class=\"ds-photo-band\" style=\"background-image:url(/images/temple-band.jpg)\"><div class=\"ds-photo-band-scrim\"><h2>Begin with a single chapter.</h2></div></div>",
+      "css": ".ds-photo-band { position: relative; border-radius: 1.75rem; overflow: hidden; min-height: 22rem; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: 15% 40%; } .ds-photo-band::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,33,24,0.5) 0%, rgba(43,33,24,0.8) 100%); } .ds-photo-band-scrim { position: relative; z-index: 1; text-align: center; padding: 3.5rem 2rem; } .ds-photo-band-scrim h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; color: #faf6ee; }"
     }
   ],
   "narrative": {
