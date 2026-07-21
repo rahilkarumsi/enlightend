@@ -15,8 +15,41 @@ export default function CharacterPage() {
     window.scrollTo(0, 0);
   }, [characterId]);
 
-  if (error) return <div className="page status">Character not found.</div>;
-  if (!character) return <div className="page status">Loading…</div>;
+  if (error)
+    return (
+      <div className="page status status--error enter">
+        Character not found.
+      </div>
+    );
+  if (!character)
+    return (
+      <div className="page" role="status" aria-busy="true">
+        <span className="sr-only">Loading the character…</span>
+        <div aria-hidden="true">
+          <div className="skel skel-line" style={{ width: "5rem", height: "0.9rem" }} />
+          <div
+            className="skel skel-line"
+            style={{ width: "50%", height: "1.7rem", marginTop: "1.6rem" }}
+          />
+          <div
+            className="skel skel-block"
+            style={{ height: "4.5rem", marginTop: "1.4rem" }}
+          />
+          <div
+            style={{
+              marginTop: "1.6rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.6rem",
+            }}
+          >
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="skel skel-line" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
 
   return (
     <div className="page">
@@ -24,7 +57,7 @@ export default function CharacterPage() {
         <Link to="/">← Library</Link>
       </nav>
 
-      <header className="character-header">
+      <header className="character-header enter">
         <h1>{character.name}</h1>
         {character.aliases.length > 0 && (
           <p className="character-aliases">

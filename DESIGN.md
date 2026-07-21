@@ -141,10 +141,10 @@ The palette reads as manuscript, not screen: warm paper, ink-dark text, two ritu
 
 ## 4. Elevation
 
-Flat, always. There is no shadow vocabulary in this system — depth is conveyed entirely through background-tone steps (Paper → Paper Raised → Marigold Wash) and 1px Hairline borders. A card at rest and a card on hover differ only by border color (Hairline → Saffron), never by a lift or shadow.
+Flat, always. There is no shadow vocabulary in this system — depth is conveyed entirely through background-tone steps (Paper → Paper Raised → Marigold Wash) and 1px Hairline borders. A card at rest and a card on hover differ only by border color (Hairline → Saffron), never by a lift or shadow. Press feedback (a 2–3% `scale()` on `:active`) reads as physical response, not elevation, and stays within this flat philosophy.
 
 ### Named Rules
-**The Flat-By-Default Rule.** No `box-shadow` declarations anywhere. If a component needs to signal interactivity, animate `border-color` toward Saffron — that is the system's entire hover vocabulary for cards.
+**The Flat-By-Default Rule.** No `box-shadow` declarations anywhere. If a component needs to signal interactivity, animate `border-color` toward Saffron plus a subtle `:active` scale — never a lift or shadow.
 
 ## 5. Components
 
@@ -153,47 +153,66 @@ Every component is quiet and book-like: thin hairline borders, soft radii, zero 
 ### Buttons
 - **Shape:** 8px radius, no border on primary, 1px Hairline border on secondary.
 - **Primary:** Maroon background, white text, `0.7rem 1.3rem` padding. Full-width on mobile reader nav, auto-width at ≥30rem.
-- **Hover / Active:** background shifts to Maroon Dark. No transform, no shadow — a flat color swap only.
+- **Hover:** background shifts to Maroon Dark (mouse only, gated behind `(hover: hover)` so touch taps don't stick).
+- **Active / Press:** background stays Maroon Dark and the button scales to `0.97` over 130ms — the one physical-feedback moment in the system.
+- **Focus:** 2px Saffron outline, 2px offset, on `:focus-visible` only (never on mouse click).
 - **Secondary:** Paper Raised background, Maroon text, Hairline border, `0.7rem 1rem` padding — used for "back" and fallback actions next to a primary button.
 
 ### Chips
 - **Style:** Paper Raised background, Maroon text, Hairline border, pill radius (999px), `0.35rem 0.85rem` padding.
-- **State:** static/informational only in the current system (character tags) — no selected/filter variant exists yet.
+- **State:** static/informational only in the current system (character tags) — no selected/filter variant exists yet. Hover border shifts to Saffron; `:active` adds a `0.96` press scale; `:focus-visible` gets the standard Saffron ring.
 
 ### Cards / Containers
 - **Corner Style:** 10px radius (story cards), 8px (journey grid cards).
-- **Background:** Paper Raised at rest; Marigold Wash for "completed" states (My Journey).
+- **Background:** Paper Raised at rest; Marigold Wash for "completed" states (My Journey) and for the "in progress" journey card gets a persistent 1.5px Saffron border (not a stripe — the full border, matching the hover vocabulary, held permanently as a state indicator).
 - **Shadow Strategy:** none — see Elevation.
-- **Border:** 1px Hairline at rest, shifts to Saffron on hover/active (120ms ease transition, the system's one and only motion rule). "Planned" (not-yet-written) cards use a dashed Hairline border and 0.55–0.62 opacity instead of hiding the content.
+- **Border:** 1px Hairline at rest, shifts to Saffron on hover (mouse only) and stays Saffron through `:active`, which also applies a `0.98` press scale. "Planned" (not-yet-written) cards use a dashed Hairline border and 0.55–0.62 opacity instead of hiding the content.
 - **Internal Padding:** `1rem 1.1rem` (story cards), `0.7rem 0.8rem` (journey grid cards).
 
 ### The Significance Callout (signature component)
-The system's one deliberate high-contrast pattern, used for the app's core promise: dharmic/spiritual meaning attached to every written chapter. Marigold Wash background, 4px Saffron left border, asymmetric corners (`0 10px 10px 0` — flush against its own accent border, rounded away from it), generous internal padding (1.2rem 1.3rem). The same treatment (with a slightly lighter footprint) marks a character's "dharma" summary on Character pages. This component should never be reused for anything other than significance/dharma content — its visual weight is a promise about what kind of content lives inside it.
+The system's one deliberate high-contrast pattern, used for the app's core promise: dharmic/spiritual meaning attached to every written chapter. Marigold Wash background, a quiet full 1px border in Saffron at 30% opacity, symmetric 10px radius, generous internal padding (1.2rem 1.3rem). It reads as distinct through warm fill and its uppercase Saffron label, not through a colored stripe down one edge — a one-sided accent border is a decorative tell this system deliberately avoids. The same treatment marks a character's "dharma" summary on Character pages. This component should never be reused for anything other than significance/dharma content — its visual weight is a promise about what kind of content lives inside it.
 
 ### Progress Indicators
 - **Track:** 4px height, 2px radius, Hairline background.
-- **Fill:** Maroon, same radius, width driven by percent complete.
-- **Journey state markers:** an 8px dot per story — unread (Hairline outline), in-progress (half-filled Saffron gradient), completed (solid Maroon), planned (dashed outline, matches card treatment).
+- **Fill:** Maroon, same radius, width driven by percent complete, width transitions over 260ms ease-out if the underlying value changes in place.
+- **Journey state markers:** an 8px dot per story — unread (Hairline outline), in-progress (half-filled Saffron gradient, card also gets the persistent Saffron border described above), completed (solid Maroon), planned (dashed outline, matches card treatment).
 
 ### Navigation
 - Centered link row, sticky to top, Paper background, 1px Hairline bottom border.
 - Default link: Ink Soft text, 0.88rem, letter-spacing 0.04em, transparent 2px bottom border.
-- Active link: Maroon text, Saffron 2px bottom border. No background pill, no icon — text and underline color are the entire active-state vocabulary.
+- Active link: Maroon text, Saffron 2px bottom border. No background pill, no icon — text and underline color are the entire active-state vocabulary. Color and border-color transition over 180ms; hover-to-Maroon is gated to mouse input.
+
+### Motion & Interaction States
+Every transition in the system draws from two custom curves — never a bare CSS `ease`/`linear` default:
+- `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for anything entering, exiting, or responding to a tap.
+- `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` reserved for on-screen movement (unused today; no element currently repositions).
+
+Durations stay under 300ms everywhere: 130ms press feedback, 180ms hover/color swaps, 220ms general transitions, 260ms entrances. `ease-in` is never used — it delays the moment the user is watching.
+
+- **Press feedback:** every pressable element (buttons, story cards, journey cards, chips) scales to 0.96–0.985 on `:active`. Nothing in the system scales from `0`; there's nothing to scale from since nothing pops in from nothing.
+- **Hover is mouse-only:** every `:hover` rule is gated behind `@media (hover: hover) and (pointer: fine)` so a tap on touch doesn't leave a phantom hover state stuck on screen.
+- **Page entrances:** `.enter` (fade + 8px rise, 260ms) marks page headers and hero content on Home, Story Detail, Character, and Journey — occasional, per-navigation moments. `.enter-stagger` cascades list children in with a 40ms step, capped at six explicit delays. **The chapter reader is the deliberate exception:** chapter-to-chapter navigation happens tens of times in a single reading session, so it gets only a 150ms opacity-only fade (`.reader-fade`), never the fuller rise-and-fade — per Emil Kowalski's frequency rule, the more often a user sees a transition, the shorter and subtler it needs to be.
+- **Loading states:** skeleton blocks shaped like the real content (title bar, story-card blocks, paragraph lines), pulsing opacity 0.5↔1 over 1.6s — never a spinner or a bare "Loading…" line floating in empty space. Each skeleton container carries `role="status" aria-busy="true"` with a visually-hidden label; the placeholder blocks themselves are `aria-hidden`.
+- **Reduced motion:** a single global override collapses every animation and transition to near-zero duration when `prefers-reduced-motion: reduce` is set. State still changes; it just stops moving to get there.
 
 ## 6. Do's and Don'ts
 
 ### Do:
 - **Do** keep every surface distinction to a tone step (Paper/Paper Raised/Marigold Wash) plus a 1px Hairline border — that is the entire depth system.
-- **Do** reserve the Marigold Wash + Saffron-left-border treatment exclusively for significance/dharma content; it is a semantic marker, not a decorative card style.
+- **Do** reserve the Marigold Wash treatment exclusively for significance/dharma content; it is a semantic marker, not a decorative card style.
 - **Do** keep "planned"/coming-soon content visible at reduced opacity and dashed borders rather than hiding it, so the full catalog scope always reads.
 - **Do** use Charter (or its serif fallback stack) for every text role, from the 2rem display title down to 0.72rem labels — one voice, many sizes.
-- **Do** keep hover/active feedback to a color swap (border → Saffron, button bg → Maroon Dark) at 120ms ease — no transform, no shadow.
+- **Do** pair every hover with a `:focus-visible` equivalent — a 2px Saffron outline, 2px offset — and every card/button with a subtle `:active` press scale (0.96–0.985). Motion stays under 300ms, built on the two custom cubic-bezier curves, never a bare CSS default and never `ease-in`.
+- **Do** show skeleton placeholders shaped like the real content while loading, with an `aria-busy` region and a visually-hidden status label for screen readers.
+- **Do** scale back motion on anything the user sees tens of times per session (chapter-to-chapter navigation gets a 150ms opacity-only fade, not a full entrance).
 
 ### Don't:
 - **Don't** introduce a third accent hue. Maroon and Saffron are the entire color vocabulary; a new state is a tone or opacity shift of one of the two, never a new color.
 - **Don't** add `box-shadow` anywhere. This system reads as flat manuscript pages, not lifted UI chrome.
+- **Don't** use a colored `border-left`/`border-right` stripe as a callout or card-state accent. This was the system's one early misstep (the original significance callout and the "in progress" journey card both did this) — significance content is now marked by warm fill and a quiet full border, and "in progress" by a persistent full Saffron border, not a one-edge stripe.
 - **Don't** turn this into a gamified habit tracker — no streaks, badges, confetti, or achievement mechanics; My Journey tracks progress the way a bookmark does, not the way a fitness app does.
 - **Don't** use the soft-gradient, pastel-card, stock-calm aesthetic of a generic meditation/wellness app.
 - **Don't** flatten the catalog into a dense, uniform card grid the way a news/blog feed would — collection groupings, sequence numbers, and varied card states (planned/unread/in-progress/completed) all exist to keep the sense of a structured, physical library.
 - **Don't** stack uppercase-tracked labels above every section as a repeating marketing eyebrow — the label style exists for structural tags (collection name, significance heading), not decoration.
+- **Don't** leave a `:hover` rule ungated by `@media (hover: hover)` — an ungated hover sticks on screen after a touch tap.
 - **Don't** use the current `public/favicon.svg` (a generic purple abstract mark) as a brand reference — it predates this design system and should be replaced with something drawn from the Ink/Marigold palette.

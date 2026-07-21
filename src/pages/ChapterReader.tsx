@@ -24,8 +24,43 @@ export default function ChapterReader() {
       .catch(() => setError(true));
   }, [chapterId]);
 
-  if (error) return <div className="page status">Chapter not found.</div>;
-  if (!chapter) return <div className="page status">Loading…</div>;
+  if (error)
+    return (
+      <div className="page status status--error">Chapter not found.</div>
+    );
+  if (!chapter)
+    return (
+      <div className="page reader" role="status" aria-busy="true">
+        <span className="sr-only">Loading the chapter…</span>
+        <div aria-hidden="true">
+          <div className="skel skel-line" style={{ width: "9rem", height: "0.8rem" }} />
+          <div
+            className="skel skel-line"
+            style={{ width: "35%", height: "0.7rem", marginTop: "1.4rem" }}
+          />
+          <div
+            className="skel skel-line"
+            style={{ width: "70%", height: "1.6rem", marginTop: "0.6rem" }}
+          />
+          <div
+            style={{
+              marginTop: "2rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.6rem",
+            }}
+          >
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="skel skel-line"
+                style={{ width: i % 3 === 2 ? "70%" : "100%" }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
 
   const finishChapter = async () => {
     await api.markCompleted(chapter.id).catch(() => {});
@@ -37,7 +72,7 @@ export default function ChapterReader() {
   };
 
   return (
-    <div className="page reader">
+    <div className="page reader reader-fade" key={chapter.id}>
       <nav className="breadcrumb">
         <Link to={`/story/${chapter.storyId}`}>← {chapter.story.title}</Link>
       </nav>
