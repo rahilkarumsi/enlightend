@@ -1,0 +1,44 @@
+// DRAFT — first-draft retelling based on the Bhagavata Purana (Canto 10).
+// For human review before publication. See CONTENT_NOTES.md.
+// Note: the deaths of Devaki's first six infants are handled without
+// graphic detail, per the app's register; a reviewer should confirm the
+// balance between honesty and restraint is right.
+
+export default {
+  id: "the-birth-of-krishna",
+  chapters: [
+    {
+      title: "The Voice at the Wedding",
+      body: `It began at a wedding, in the moment the tradition loves best for its reversals: the moment of highest human happiness. Kamsa, prince of Mathura, was driving the wedding chariot of his cousin Devaki and her new husband Vasudeva — driving it himself, as a gesture of affection, for the poem is careful to say that Kamsa loved Devaki. The procession was loud with music. And then a voice came out of the sky, cutting through the drums, addressed to Kamsa alone: the eighth child of this woman you are driving will kill you.
+
+Everything that follows flows from what Kamsa did in the next sixty seconds. He seized Devaki by the hair, drew his sword, and would have killed the bride at her own wedding — his cousin, whom he loved — because a voice had told him her unborn, unconceived, entirely hypothetical eighth child would one day be his death. The poem shows the transformation happening at the speed of fear: love did not slow it, kinship did not slow it, the watching crowd did not slow it.
+
+What stopped the sword was Vasudeva's bargain. The bridegroom placed himself between them and spoke with a calm the poem holds up for particular attention: you fear the eighth child, not the woman; spare her, and I will bring you every child she bears, with my own hands, and you may do as you judge right. It was a terrible promise, and Vasudeva made it in full knowledge of what it might cost, because the alternative was watching Devaki die on the spot. Kamsa considered — and accepted. The wedding party continued to the palace in a silence the musicians could not fill.
+
+Kamsa did not trust the bargain long. Within a few years he had deposed and imprisoned his own father, taken the throne of Mathura, and shut Devaki and Vasudeva in a cell in his fortress, where guards watched them day and night. And there, one by one, Devaki's children were born, and one by one — for Vasudeva kept his word, and Kamsa stopped trusting even a kept word — the first six were taken from the cell, and did not return. The poem does not linger in that room, and neither should the retelling; it says only that the seventh child was lost before birth, or seemed to be, and that by the eighth pregnancy the cell had become the most closely watched room in the kingdom, and the two people inside it had nothing left but each other and a promise the sky had made against a promise the king had extracted.`,
+      significance: `The tradition stages the birth of God into the world as a story about fear — specifically, about what fear of the future does to a man holding present power. Kamsa's atrocities are all preemptive: every child he destroys is innocent now against the possibility of a threat later. The Bhagavata offers him as the complete portrait of power organized around its own ending, and notes with terrible irony that everything Kamsa does to prevent the prophecy is what ripens the world for it. The tyrant builds the cell in which God chooses to be born.
+
+Vasudeva's bargain repays reflection rather than quick judgment. The tradition does not condemn him for the promise, and does not celebrate it either; it presents a man choosing the one life he can actually save in the moment over lives that do not yet exist, and paying for that choice six times. Some readers find in him the model of steadiness under impossible terms; others find the story's quietest horror. The text supports both readings, and a reviewer should confirm this retelling keeps the question open.
+
+And there is a design in the darkness that the tradition asks its listeners to trust: the deliverer is not born into the palace, the army, or the temple, but into the deepest cell of the tyrant's own fortress, to parents who have lost everything. Where the world's need is greatest and its hope most defeated, the Bhagavata says, precisely there the door opens.`,
+    },
+    {
+      title: "The Midnight of the Eighth Child",
+      recap: "Imprisoned by Kamsa, who has taken their first six children, Devaki and Vasudeva await the birth of the eighth — the one the prophecy named.",
+      body: `The night the eighth child was born, the poem says, was a night of storm — rain in sheets over Mathura, the Yamuna rising, the world dark and loud enough that the fortress guards huddled under the eaves and heard nothing over the water. It was midnight, the exact hinge of the dark. And in the cell, light.
+
+The Bhagavata does not describe the birth the way births are described. It says Devaki and Vasudeva looked at the newborn and saw, for a held moment, what he was: a form with the marks of Vishnu upon it — the conch, the discus, the mace, the lotus, the jewel at the throat — the sustainer of worlds present in the body of an infant, filling the stone cell with the light the guards could not see. Both parents understood, in that moment, everything: the prophecy, the six empty cradles, the reason. They folded their hands before their own child. And then the vision withdrew itself — the poem says the Lord, having shown his parents the truth once, became simply a baby, because a baby was what the work required — and a voice told Vasudeva what to do. Carry me to Gokula, across the river, to the house of Nanda the cowherd chief. A daughter has been born there tonight. Bring her back in my place.
+
+What happened next, every teller of this story tells with the same quiet astonishment. The shackles opened on their own. The cell door swung wide. The guards did not wake — the poem says sleep lay on the whole fortress like a second darkness — and Vasudeva walked out of the deepest prison in Mathura carrying his son in a basket on his head, through open doors, past sleeping spears, into the storm.
+
+He came to the Yamuna in flood and did not stop. The river that should have drowned him gave him a path — the water, the poem says, parting and shallowing before his feet the way the sea would one day part in other stories for other desperate crossings — and where the rain fell hardest, the great serpent Shesha rose behind him and spread his hoods over the basket like an umbrella of living shadow. The god who had chosen to be helpless was escorted by everything he had made. Vasudeva crossed, found the house of Nanda, found the whole household asleep and a newborn girl beside Yashoda, and made the exchange with hands the poem describes as steady until the moment they were empty.
+
+He returned the way he had come, laid the girl in Devaki's arms, and felt the shackles close again over his wrists. The doors shut. The guards stirred. The storm eased toward morning, and Mathura woke to the news that the eighth child of Devaki had been born — and Kamsa came down to the cell to finish what he had spent eight years preparing for.`,
+      significance: `The midnight birth is the tradition's most beloved image of grace arriving in secret, and every detail is doctrine folded into story. God is born in a prison: no circumstance is closed to him. Born at midnight, at the turning of the dark: the worst hour is the hinge of rescue. The chains fall and the doors open not because the walls are weak but because no wall was ever anything, to him, but a courtesy extended to the story. The Bhagavata's listeners have sung these details for centuries at Janmashtami precisely because they are promises in narrative form.
+
+The momentary vision granted to the parents — the four-armed form shown once and then withdrawn — carries a teaching the tradition states carefully: the divine reveals its fullness only long enough to be trusted, then hides it so that it can be loved. Devaki and Vasudeva cannot nurse a cosmic form; they can nurse a baby. The concealment is not a diminishment but the whole method of this incarnation, which will conquer through intimacy — as son, friend, cowherd, charioteer — rather than through display.
+
+And the crossing itself has become the tradition's shorthand for every impossible passage. A parent carrying a child through rising water, the way opening one step at a time, shelter arriving in the shape of the storm's own darkness — devotional memory returns to this image in flood and famine and exile, wherever the way forward exists only if the next step is taken in trust. The reviewer should note the deliberate echo kept in this retelling between Shesha's hoods and an umbrella: that homeliness is authentic to how this story is told to children, and the register should keep it.`,
+    },
+  ],
+};
