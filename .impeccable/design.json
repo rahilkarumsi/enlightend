@@ -155,7 +155,7 @@
           "#332619",
           "#453425"
         ],
-        "note": "Lamp-black, the soot of a burning diya. The landing page's ground and the system's only dark surface; never used inside the reading app. On Kajal the accent is full Saffron (4.9:1); Maroon reads 2:1 and is never used as accent here."
+        "note": "Lamp-black, the soot of a burning diya. Always the landing page's ground; since dark mode shipped, also the reading app's --paper when a signed-in reader turns it on in Profile > Appearance (a per-account choice, never prefers-color-scheme). On Kajal the accent is full Saffron (4.9:1); Maroon reads 2:1 and is never used as accent-on-ground text there — see the --accent token."
       }
     },
     "typographyMeta": {
@@ -426,8 +426,13 @@
       },
       {
         "name": "The One-Dark-Surface Rule",
-        "body": "The landing page is the system's only dark surface: the whole page sits on Kajal (#17110b, lamp-black, never pure #000), photography melts into the ground at its edges, and the accent there is full Saffron since Maroon reads 2:1 on Kajal. The reading app stays on Paper end to end. One theme per page, never sections flipping mid-scroll, and Kajal never leaks into the app.",
+        "body": "The landing page always sits on Kajal (#17110b, lamp-black, never pure #000), photography melting into the ground at its edges, accent duty on full Saffron since Maroon reads 2:1 on Kajal. Login/Signup stay fixed light. The reading app itself now supports the same Kajal ground as an opt-in, per-account preference (Profile > Appearance > Dark mode) rather than staying Paper unconditionally -- see the Dark Theme entry under colors. Whatever the surface, one theme per page: never sections flipping mid-scroll, never system-preference detection.",
         "section": "elevation"
+      },
+      {
+        "name": "The Accent-Token Rule",
+        "body": "Text and marks that sit directly on the page/card ground (nav active state, section/journey/quiz-score headings, breadcrumbs, chips, button-secondary, the chapter drop cap, char-links, form errors, the completed journey dot, the progress-bar fill) read from the --accent token, not --maroon directly: Maroon in light mode, Saffron in dark mode, because Maroon measures under 2:1 on Kajal-family surfaces. The primary button is the deliberate exception -- its Maroon fill with white text stays literal Maroon in both themes, since a filled surface's own contrast pair never depended on the page background.",
+        "section": "colors"
       }
     ],
     "dos": [
@@ -454,7 +459,9 @@
       "Don't give view-transition-name to an element whose destination content loads async (e.g. a per-story card-to-header morph) — the destination is still its skeleton when the snapshot is taken, so the morph never fires.",
       "Don't use saffron (#b8741a) as text color under 18px — use saffron-text (#8d5914).",
       "Don't use the current public/favicon.svg (a generic purple abstract mark) as a brand reference — it predates this design system.",
-      "Don't use Maroon as an accent on the Kajal ground (2:1); on dark, the accent is full Saffron, and CTAs use the Paper-filled light button."
+      "Don't use Maroon as text/accent directly on a Kajal-family ground (2:1) anywhere, landing or app -- use the --accent token, which resolves to full Saffron on dark.",
+      "Don't detect or apply dark mode from prefers-color-scheme -- it's an explicit, per-account toggle in Profile only.",
+      "Don't hard-code a color or untokenized rgba() in new CSS -- route it through the existing custom properties so it themes correctly for a dark-mode reader automatically."
     ]
   }
 }
