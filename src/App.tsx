@@ -35,6 +35,19 @@ function App() {
               </>
             )}
           </NavLink>
+          <NavLink to="/quizzes" viewTransition>
+            {({ isActive }) => (
+              <>
+                Quizzes
+                {isActive && (
+                  <span
+                    className="app-nav-mark"
+                    style={{ viewTransitionName: "nav-indicator" }}
+                  />
+                )}
+              </>
+            )}
+          </NavLink>
         </span>
         <NavLink to="/profile" viewTransition className="app-nav-account" aria-label="Profile">
           <span className="app-nav-account-avatar" aria-hidden="true">

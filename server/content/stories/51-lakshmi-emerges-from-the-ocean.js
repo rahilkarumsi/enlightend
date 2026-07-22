@@ -1,0 +1,39 @@
+// DRAFT — first-draft retelling based on the Vishnu Purana and the
+// Bhagavata Purana. For human review before publication. See
+// CONTENT_NOTES.md.
+// Note: this story references the Churning of the Ocean (Samudra
+// Manthan) only briefly, as context for Lakshmi's own emergence — the
+// churning's full narrative (Kurma's avatar, the halahala poison,
+// Dhanvantari and the nectar) is catalogued separately as its own story
+// and is not retold here in full.
+
+export default {
+  id: "lakshmi-emerges-from-the-ocean",
+  chapters: [
+    {
+      title: "Treasures Before the Nectar",
+      body: `The gods and demons of an earlier age, seeking amrita — the nectar of immortality hidden somewhere within the vast, unchurned ocean of milk — set aside their standing enmity long enough to attempt together what neither side could accomplish alone: they used Mount Mandara as a churning rod, the great serpent Vasuki as the rope wound around it, and Vishnu himself, taking the form of the tortoise Kurma, to steady the whole immense apparatus from beneath the waves as gods pulled from one end and demons from the other, turning the cosmic ocean the way a household churns milk into butter. The full account of that churning — the poison that nearly undid the whole effort before Shiva swallowed it to save creation, the physician-god Dhanvantari who eventually rose bearing the nectar itself — belongs to its own telling elsewhere; what this story follows is what rose from the ocean before the nectar ever appeared.
+
+The churning did not yield its ultimate prize easily or first. Long before the nectar surfaced, the ocean gave up treasure after treasure in a sequence the tradition lists with evident relish: the wish-fulfilling cow Kamadhenu, the divine horse Uchchaihshravas, the elephant Airavata who would become Indra's own mount, gems and trees and healing herbs beyond ordinary counting, each one drawing gasps from the assembled churners even as the true object of their labor remained hidden somewhere beneath still more churning left to do.
+
+And then, radiant enough that the tradition says the ocean itself seemed to grow still in reverence, Lakshmi rose from the waters on an open lotus, dressed in garments the color of the dawn, garlanded, bearing the specific luminous quality the tradition reserves for beings whose very presence reorders the priorities of everyone who beholds them. Every eye on that churning-ground, god and demon alike, turned from the labor they had been engaged in for what felt like ages to the single figure now standing on the lotus above the waves — and every one of them, in the same instant, wanted her.`,
+      significance: `The tradition's care in listing every treasure that rose before Lakshmi is not incidental detail; it is building, deliberately, toward the scale of what her arrival actually represents — she does not emerge as one gift among many the ocean yields, but as the culmination toward which even the wish-fulfilling cow and the divine elephant were only preliminary wonders, treasure the churning produced on its way toward producing prosperity itself in personified form.
+
+That both gods and demons, a moment ago locked in uneasy cooperation purely for the sake of shared labor, are instantly united again in wanting her — this time in rivalry rather than cooperation — sets up the chapter's real argument before a word of the choice itself has been spoken. Lakshmi is desired, in this opening, by exactly the two factions the tradition consistently uses to represent dharma and its opposite pursuing the same object; what distinguishes them, the chapter is about to show, is not the wanting itself but what each side believes wanting is sufficient to secure.`,
+    },
+    {
+      title: "A Choice That Could Not Be Taken",
+      recap: "Lakshmi has risen from the churned ocean on a lotus, and every god and demon present, having labored together toward the nectar, now wants her for themselves.",
+      body: `What followed the wonder of her arrival was, briefly, something closer to the very rivalry the churning had set aside — gods and demons alike pressing forward, each faction certain that its own strength, its own standing, or its own prior claim on the ocean's bounty entitled it to her. The tradition treats this scramble with a certain patient irony: beings who had just spent an age of the world in cooperative labor discovered, the instant a prize worth wanting actually appeared, how thin that cooperation had always been.
+
+Lakshmi did not wait to be claimed by whichever side proved loudest or strongest. She surveyed the assembly — every god of the celestial court, every demon lord who had pulled with equal effort at Vasuki's coils — and moved past all of them toward Vishnu, garlanding him of her own free will as the one being present whose nature, rather than whose strength or volume of demand, matched what she herself embodied. The tradition is exact about what this choice meant and what it explicitly was not: not conquest, not negotiation, not a prize awarded to the side that pulled hardest on the churning rope, but a recognition freely extended from one cosmic principle to the one other principle capable of receiving it rightly.
+
+The teaching the tradition draws from her choice has echoed through devotional literature for centuries: Lakshmi, as the personification of prosperity, fortune, and abundance, cannot in her own nature be seized or won by force — she can only be freely given, and only to one who will steward what she brings rather than hoard or squander it. The demons, however great their strength or however equal their labor at the churning rod, could not compel her choice by any measure of power available to them; prosperity divorced from the dharma Vishnu embodies, the tradition holds, is not prosperity that endures, however desperately or forcefully it is pursued.
+
+From that moment the two became inseparable in the tradition's iconography and devotion — Lakshmi-Narayana, prosperity and preserving order bound together as an eternal partnership, invoked jointly in nearly every household shrine and every festival that calls on abundance to bless a home. Her worship across the subcontinent, most visibly at Diwali when lamps are lit specifically to welcome her into a household believed prepared to receive her rightly, carries forward the same lesson her choice first established at the ocean's edge: fortune arrives freely, or it does not truly arrive at all, and what it asks of the household it enters is not the desperate grasping the demons offered but the same right stewardship Vishnu embodied when she chose him.`,
+      significance: `Lakshmi's free choice of Vishnu, rather than any contest deciding her fate, is the tradition's central and repeated argument about the nature of prosperity itself: unlike the treasures that preceded her from the ocean — the cow, the horse, the elephant, all of them claimed and distributed among the churners by agreement or by right — she alone chooses her own destination, and the tradition insists this distinction is the whole point. Wealth that can be seized by force is not, in this understanding, actually Lakshmi's presence at all; it is merely material accumulation, which the tradition treats as a lesser and considerably less stable thing.
+
+The enduring pairing of Lakshmi and Vishnu, and the household rituals across the tradition built around inviting her presence rather than commanding it — the swept floors and lit lamps of Diwali being the most visible example — extend her original choice into a teaching about how ordinary households are meant to relate to their own fortune: not through force or desperate accumulation, but through the same right conduct and readiness to steward well that first drew her, freely, out of an ocean full of demons and gods both certain that wanting alone should have been enough.`,
+    },
+  ],
+};

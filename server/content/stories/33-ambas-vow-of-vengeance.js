@@ -1,0 +1,41 @@
+// DRAFT — first-draft retelling based on the Udyoga and Bhishma Parvas of
+// the Mahabharata. For human review before publication. See
+// CONTENT_NOTES.md.
+// Note: this story deals with a woman's honor being treated as
+// compromised by an abduction she had no part in choosing, and with the
+// gender-based logic that later shapes Bhishma's death; both are kept
+// as the text presents them rather than softened, and both deserve a
+// reviewer's attention.
+
+export default {
+  id: "ambas-vow-of-vengeance",
+  chapters: [
+    {
+      title: "Rejected on Every Side",
+      body: `Amba was the eldest of the three princesses Bhishma had carried off alone from their swayamvara, defeating a hall full of armed kings to win brides for his frail younger brother Vichitravirya — a feat the tradition already remembers as Bhishma's, not out of ambition but out of the same lifelong service his vow had committed him to. Her two younger sisters, Ambika and Ambalika, accepted their new circumstance and were married to Vichitravirya as intended. Amba did not, and could not, because her heart had already been given elsewhere before Bhishma's chariot ever reached her.
+
+She came to Bhishma, once the wedding preparations for her sisters were underway, and told him plainly: she had already chosen, in her own heart and by her own father's earlier permission, King Shalva of Saubha, and had meant to garland him at the swayamvara before Bhishma's arrival made the contest a rout rather than a courtship. Bhishma heard her out and did what his own strict accounting of dharma required — he did not compel a bride who loved elsewhere, and sent her, with honor and an escort, to Shalva's court to be married to the man she had actually chosen.
+
+Shalva refused her. Not because he doubted her love, and not because she had been touched or dishonored in any way Bhishma's chariot ride could have caused — she arrived exactly as she had left, in every sense that mattered to her own conduct — but because she had been carried off, publicly, by another man's hand, in a hall full of witnesses, and in the accounting of honor Shalva's court observed, a woman won in that manner belonged, whatever the truth of her heart, to the man who had won her. He would not take what he considered another man's prize, however plainly she explained that no claim had ever actually been pressed on her.
+
+Amba returned to Hastinapura with nowhere else to go. Vichitravirya's court would not have her — a bride once escorted away from a household is not simply reabsorbed into it as if nothing had happened. And Bhishma himself, bound by the same vow that had made him a carrier of brides rather than a husband to any of them, could not marry her either, though she now began to insist, with a fury that grew sharper each time he refused her, that he was the one obligated to. He had taken her from Shalva's future, she argued, and ruined every other path open to her; the only honor left to restore was for the one who had ruined it to repair it himself.`,
+      significance: `The tradition places the injustice here entirely outside anyone's individual malice, and asks its readers to feel the trap closing regardless: Bhishma acts with scrupulous honor at every step — releasing her to her true love rather than claiming her himself — and it is precisely that honorable release which Shalva's own honor-logic then uses to condemn her. No one in the chapter behaves with anything resembling cruelty, and Amba is ruined anyway, by a social calculus that punishes a woman for what was done near her rather than by her.
+
+Amba's demand that Bhishma marry her is, within the world's own terms, not unreasonable — she is asking the one person whose action set her ruin in motion to be the one who repairs it, which is a kind of justice by the epic's own logic of cause and consequence. That his vow forbids exactly this, the one remedy that might actually restore her, is the chapter's real cruelty: two people bound by their own scrupulous codes of honor, each acting rightly by their own lights, produce between them a wound that honor itself has no mechanism to heal.`,
+    },
+    {
+      title: "The Vow That Outlasted a Life",
+      recap: "Rejected by Shalva for having been carried off by Bhishma, and refused a marriage to Bhishma himself, Amba has nowhere left to turn and no one within her own logic of honor to blame but the one man who acted most honorably toward her.",
+      body: `Amba's fury, denied every ordinary remedy, went looking for extraordinary ones. She sought out warriors who might be persuaded to kill Bhishma on her behalf, and found, eventually, the one being with plausible standing to try: Parashurama, the axe-wielding sage who had once been Bhishma's own teacher in the arts of war, and who owed the memory of that teaching enough obligation, Amba judged, to answer her plea. Parashurama, moved by her suffering, summoned Bhishma and commanded him to marry her or face his old teacher in battle.
+
+Bhishma refused the marriage — his vow, he said, outranked even his teacher's command — and accepted the battle instead, out of respect rather than defiance. The duel between them, teacher against student, is remembered by the tradition as one of the fiercest ever fought, weapon answering celestial weapon across many days, until the contest ground down to an exhaustion on both sides that neither party's skill could break. Parashurama, unable to defeat his own former student and unwilling to see the fight extend past the point where anything further could be gained by it, withdrew from the field and told Amba, as gently as the failure allowed, that he could do no more for her.
+
+Every human avenue now closed, Amba turned to austerity itself, and the tradition gives her renunciation the same severity it grants its most committed ascetics: she gave up food, then comfort, then finally the ordinary claims of the body altogether, standing in penance with a single-minded focus on one outcome until the gods themselves could no longer ignore the intensity of it. Shiva, appearing to her at the height of her tapasya, granted what no human intervention had been able to secure: she would, in a future life, become the direct cause of Bhishma's death — not through vengeance delayed indefinitely, but through a rebirth already promised and already named.
+
+Amba did not wait for that future life to arrive on its own schedule. She built her own funeral pyre and entered it, carrying her vow forward the only way left to carry it — and was reborn, in time, as Shikhandi, child of King Drupada, raised in circumstances the tradition treats with genuine complexity around gender and vow rather than simple restoration. When the armies of Kurukshetra finally met, it would be in Shikhandi's presence — a presence Bhishma, bound by his own private code, would not lift a weapon against — that the vow made across two lifetimes at last found its opening.`,
+      significance: `The duel with Parashurama functions as the tradition's proof that Bhishma's death, when it finally comes, cannot come through ordinary strength; two of the era's greatest warriors fight to a standstill neither can break, establishing decisively that only something outside conventional combat — a vow, a rebirth, a refusal built into Bhishma's own code — will ever be sufficient. The chapter is laying the groundwork, gently and far in advance, for a resolution the epic will not deliver for many books yet.
+
+Amba's transformation from wronged princess to austerity-hardened instrument of a promised death is presented by the tradition without either celebrating vengeance or condemning her for seeking it; the epic simply lets the reader feel how completely the world's own honor-logic manufactured this outcome, one refusal at a time, until nothing remained to her but the single purpose she was finally granted. A reviewer bringing this story to readers should hold that complexity rather than resolving it: Amba is neither simply a victim nor simply an avenger by the story's own telling, and Shikhandi's eventual role at Bhishma's death — bound up as it is with the era's rigid ideas about gender and combat — is a thread this story only opens, and later material will need to handle with equal care.`,
+    },
+  ],
+};
