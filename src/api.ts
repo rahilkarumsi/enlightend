@@ -2,8 +2,13 @@ import type {
   Chapter,
   CharacterDetail,
   Journey,
+  QuizAnswer,
+  QuizAttemptResult,
+  QuizDetail,
+  QuizSummary,
   Story,
   StoryDetail,
+  Theme,
   User,
 } from "./types";
 
@@ -57,13 +62,18 @@ export const api = {
   markCompleted: (chapterId: string) =>
     send<{ ok: true }>("POST", "/progress/completed", { chapterId }),
 
+  quizzes: () => get<QuizSummary[]>("/quizzes"),
+  quiz: (storyId: string) => get<QuizDetail>(`/quizzes/${storyId}`),
+  submitQuiz: (storyId: string, answers: QuizAnswer[]) =>
+    send<QuizAttemptResult>("POST", `/quizzes/${storyId}/attempt`, { answers }),
+
   me: () => get<{ user: User }>("/auth/me"),
   signup: (email: string, password: string, displayName: string) =>
     send<{ user: User }>("POST", "/auth/signup", { email, password, displayName }),
   login: (email: string, password: string) =>
     send<{ user: User }>("POST", "/auth/login", { email, password }),
   logout: () => send<{ ok: true }>("POST", "/auth/logout"),
-  updateProfile: (updates: { displayName?: string; avatar?: string }) =>
+  updateProfile: (updates: { displayName?: string; avatar?: string; theme?: Theme }) =>
     send<{ user: User }>("PATCH", "/auth/me", updates),
   changePassword: (currentPassword: string, newPassword: string) =>
     send<{ ok: true }>("POST", "/auth/change-password", {

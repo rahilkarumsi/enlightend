@@ -61,6 +61,7 @@ export function toPublicUser(row) {
     email: row.email,
     displayName: row.display_name,
     avatar: row.avatar,
+    theme: row.theme ?? "light",
     createdAt: row.created_at,
   };
 }

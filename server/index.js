@@ -89,6 +89,35 @@ function recordReadingDay(userId, now) {
   ).run(userId, now.slice(0, 10));
 }
 
+// Reduces a user's quiz attempts down to one summary per story: best score
+// seen, how many times they've tried, and when they last tried. Attempt
+// volume per user is small, so a plain JS reduction is clearer than
+// leaning on SQLite's bare-column MAX() behavior across two aggregates.
+function quizAttemptsSummary(userId) {
+  const rows = db
+    .prepare("SELECT * FROM quiz_attempts WHERE user_id = ?")
+    .all(userId);
+  const byStory = new Map();
+  for (const row of rows) {
+    const cur = byStory.get(row.story_id) ?? {
+      bestScore: null,
+      bestTotal: null,
+      attemptsCount: 0,
+      lastAttemptAt: null,
+    };
+    cur.attemptsCount += 1;
+    if (cur.bestScore === null || row.score > cur.bestScore) {
+      cur.bestScore = row.score;
+      cur.bestTotal = row.total;
+    }
+    if (cur.lastAttemptAt === null || row.completed_at > cur.lastAttemptAt) {
+      cur.lastAttemptAt = row.completed_at;
+    }
+    byStory.set(row.story_id, cur);
+  }
+  return byStory;
+}
+
 function toCharacter(row) {
   return {
     id: row.id,
@@ -129,9 +158,9 @@ app.post("/api/auth/signup", (req, res) => {
   const now = new Date().toISOString();
   const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
   db.prepare(
-    `INSERT INTO users (id, email, password_hash, password_salt, display_name, avatar, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
-  ).run(id, email, hash, salt, displayName, avatar, now);
+    `INSERT INTO users (id, email, password_hash, password_salt, display_name, avatar, theme, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(id, email, hash, salt, displayName, avatar, "light", now);
 
   const { token, expires } = createSession(db, id);
   setSessionCookie(res, token, expires);
@@ -181,6 +210,13 @@ app.patch("/api/auth/me", (req, res) => {
       return res.status(400).json({ error: "Invalid avatar" });
     }
     updates.avatar = avatar;
+  }
+  if (req.body?.theme !== undefined) {
+    const theme = String(req.body.theme);
+    if (theme !== "light" && theme !== "dark") {
+      return res.status(400).json({ error: "Invalid theme" });
+    }
+    updates.theme = theme;
   }
   const keys = Object.keys(updates);
   if (keys.length === 0) {
@@ -398,6 +434,120 @@ app.get("/api/journey", (req, res) => {
     summary: { storiesCompleted, storiesInProgress, chaptersRead, daysThisMonth },
     epics,
   });
+});
+
+// ---------- Quizzes ----------
+// Comprehension quizzes exist only for stories that have been written —
+// a story with no quiz_questions rows simply doesn't appear in this list
+// yet, the same "planned" honesty the Journey view applies to chapters.
+
+app.get("/api/quizzes", (req, res) => {
+  const rows = db
+    .prepare(
+      `SELECT s.id, s.title, s.epic, s.section, s.section_sequence, s.sequence,
+              COUNT(qq.id) AS questionCount
+       FROM stories s
+       JOIN quiz_questions qq ON qq.story_id = s.id
+       GROUP BY s.id
+       ORDER BY s.epic, s.section_sequence, s.sequence`,
+    )
+    .all();
+  rows.sort((a, b) => epicRank(a.epic) - epicRank(b.epic));
+
+  const summary = quizAttemptsSummary(req.user.id);
+
+  res.json(
+    rows.map((row) => {
+      const s = summary.get(row.id);
+      return {
+        storyId: row.id,
+        title: row.title,
+        epic: row.epic,
+        section: row.section,
+        sequence: Number(row.sequence),
+        questionCount: Number(row.questionCount),
+        attemptsCount: s?.attemptsCount ?? 0,
+        bestScore: s?.bestScore ?? null,
+        bestTotal: s?.bestTotal ?? null,
+        lastAttemptAt: s?.lastAttemptAt ?? null,
+      };
+    }),
+  );
+});
+
+app.get("/api/quizzes/:storyId", (req, res) => {
+  const story = db
+    .prepare("SELECT * FROM stories WHERE id = ?")
+    .get(req.params.storyId);
+  if (!story) return res.status(404).json({ error: "Story not found" });
+
+  const questionRows = db
+    .prepare(
+      "SELECT * FROM quiz_questions WHERE story_id = ? ORDER BY sequence",
+    )
+    .all(story.id);
+  if (questionRows.length === 0) {
+    return res.status(404).json({ error: "No quiz for this story yet" });
+  }
+
+  const summary = quizAttemptsSummary(req.user.id).get(story.id);
+
+  // This is a personal comprehension check, not a proctored exam — the
+  // correct answer and explanation are sent up front so "check answer"
+  // can reveal instantly per question, with no extra round trip.
+  res.json({
+    storyId: story.id,
+    title: story.title,
+    epic: story.epic,
+    section: story.section,
+    sourceAttribution: story.source_attribution,
+    reviewFlag: story.review_flag ?? null,
+    questions: questionRows.map((q) => ({
+      id: q.id,
+      sequence: Number(q.sequence),
+      prompt: q.prompt,
+      choices: parse(q.choices),
+      correctIndex: q.correct_index,
+      explanation: q.explanation,
+    })),
+    attemptsCount: summary?.attemptsCount ?? 0,
+    bestScore: summary?.bestScore ?? null,
+    bestTotal: summary?.bestTotal ?? null,
+  });
+});
+
+app.post("/api/quizzes/:storyId/attempt", (req, res) => {
+  const story = db
+    .prepare("SELECT id FROM stories WHERE id = ?")
+    .get(req.params.storyId);
+  if (!story) return res.status(404).json({ error: "Story not found" });
+
+  const questionRows = db
+    .prepare("SELECT * FROM quiz_questions WHERE story_id = ? ORDER BY sequence")
+    .all(story.id);
+  if (questionRows.length === 0) {
+    return res.status(404).json({ error: "No quiz for this story yet" });
+  }
+
+  // Score is recomputed server-side from the stored answer key rather than
+  // trusting a client-sent score, since attempts feed the persisted "best
+  // score" a user sees on their next visit.
+  const answers = Array.isArray(req.body?.answers) ? req.body.answers : [];
+  const answerByQuestionId = new Map(
+    answers.map((a) => [a?.questionId, a?.choiceIndex]),
+  );
+  let score = 0;
+  for (const q of questionRows) {
+    if (answerByQuestionId.get(q.id) === q.correct_index) score++;
+  }
+
+  const now = new Date().toISOString();
+  db.prepare(
+    `INSERT INTO quiz_attempts (id, user_id, story_id, score, total, completed_at)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+  ).run(randomUUID(), req.user.id, story.id, score, questionRows.length, now);
+
+  res.json({ score, total: questionRows.length });
 });
 
 app.get("/api/characters", (_req, res) => {

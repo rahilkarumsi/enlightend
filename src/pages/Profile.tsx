@@ -21,6 +21,8 @@ export default function Profile() {
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [passwordStatus, setPasswordStatus] = useState<"idle" | "saving" | "saved">("idle");
 
+  const [themeStatus, setThemeStatus] = useState<"idle" | "saving">("idle");
+
   useEffect(() => {
     api.journey().then(setJourney).catch(() => {});
   }, []);
@@ -68,6 +70,13 @@ export default function Profile() {
       setPasswordError(err instanceof ApiError ? err.message : "Something went wrong.");
       setPasswordStatus("idle");
     }
+  };
+
+  const toggleTheme = async () => {
+    if (themeStatus === "saving") return;
+    setThemeStatus("saving");
+    await updateProfile({ theme: user.theme === "dark" ? "light" : "dark" }).catch(() => {});
+    setThemeStatus("idle");
   };
 
   const handleLogout = async () => {
@@ -139,6 +148,27 @@ export default function Profile() {
               {avatar}
             </button>
           ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-heading">Appearance</h2>
+        <div className="theme-toggle-row">
+          <div className="theme-toggle-copy">
+            <p className="theme-toggle-label">Dark mode</p>
+            <p className="theme-toggle-desc">Read by lamp-light instead of paper.</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={user.theme === "dark"}
+            aria-label="Dark mode"
+            className="theme-switch"
+            onClick={toggleTheme}
+            disabled={themeStatus === "saving"}
+          >
+            <span className="theme-switch-thumb" aria-hidden="true" />
+          </button>
         </div>
       </section>
 
