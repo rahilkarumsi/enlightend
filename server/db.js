@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS characters (
   role TEXT NOT NULL,
   dharma TEXT NOT NULL,
   bio TEXT NOT NULL,
-  related_character_ids TEXT NOT NULL DEFAULT '[]'
+  relations TEXT NOT NULL DEFAULT '[]'
 );
 
 CREATE TABLE IF NOT EXISTS story_characters (

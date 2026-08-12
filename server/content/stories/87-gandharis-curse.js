@@ -1,0 +1,31 @@
+// DRAFT — first-draft retelling based on Vyasa's Mahabharata (Stri
+// Parva). For human review before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "gandharis-curse",
+  chapters: [
+    {
+      title: "The Field of the Dead",
+      body: `Gandhari had worn a blindfold since the day of her marriage to Dhritarashtra, decades before this war and everything leading to it had even begun — a choice the tradition holds she made freely, refusing to possess a sense her blind husband could never share, and had kept without exception through every year of her marriage since. She had borne Dhritarashtra a hundred sons in that darkness, raised them, watched them grow into the very war that had now, across eighteen days, killed every single one of them.
+
+When the fighting finally ended, Gandhari walked the field of Kurukshetra itself, led by Krishna and attended by the surviving members of both households, moving across ground that the tradition describes in unflinching terms — the dead of an entire generation, on both sides, left where they had fallen, a devastation the whole extended family now had to walk through together in order to grieve it at all. Somewhere on that field, among the fallen host, lay all hundred of her own sons, and Gandhari, still blindfolded, could not see a single one of them.
+
+She asked, at that field's most terrible point, to be permitted to see — just once, just this once, after a lifetime of voluntary darkness kept without exception. She lifted the blindfold herself, and the tradition holds that even her gaze, unaccustomed to sight after so many decades and now falling for the first time on a field of her own children's corpses, carried a residual power potent enough to scorch the one part of Yudhishthira's body it happened to fall upon — his toenail, some tellings hold, singed by a mother's grief made suddenly, briefly visible.`,
+      significance: `Gandhari's decades of voluntary blindness, kept without exception until this single devastating exception, reframes the whole of her marriage in retrospect: a solidarity chosen and sustained long enough that its breaking, at the one moment breaking it costs her everything at once, carries the full weight of every year it was kept. The tradition does not treat her blindness as passive suffering; it treats it as the one form of agency fully available to her, exercised with total consistency until this field made consistency impossible to sustain.
+
+That even her unaccustomed gaze carries a scorching power is the tradition's way of insisting that a mother's grief at the loss of a hundred sons is not a quiet, containable thing — it is a force serious enough to leave a physical mark on the world the instant it is finally permitted to look directly at what caused it, foreshadowing the reckoning the chapter is building toward.`,
+    },
+    {
+      title: "The Curse",
+      recap: "Walking the field of the dead where all hundred of her sons lie fallen, Gandhari has lifted her blindfold for the first and only time since her marriage — and now turns toward the one figure she holds most responsible for what she sees.",
+      body: `Gandhari's grief, having found its one permitted moment of sight, turned from the field itself to Krishna, standing beside her as he had throughout the walk. Her accusation, when it came, was not aimed at Duryodhana's own choices, nor at Dhritarashtra's failure to restrain him, nor even at the Pandavas who had fought and won — it was aimed squarely at the one figure the tradition holds could have prevented the entire war and chose, instead, to let it run its full and devastating course. Krishna, she said, had the power to stop this — the wisdom, the influence, the standing on both sides of the conflict — and had not used it fully enough to prevent a hundred sons from dying in a single war.
+
+Her curse, delivered in the same breath as the accusation, was specific and, the wider tradition holds, would in time prove entirely accurate: that Krishna would one day witness the destruction of his own family, the Yadava clan, in circumstances as senseless and as total as what she was witnessing now, and that he himself would die an obscure, unremarkable death, alone, thirty-six years from that very day — a fate the tradition notes pointedly is nothing like the death a warrior or a god might expect to be granted.
+
+Krishna's response is what the tradition holds up as the chapter's real center, more than the curse itself. He did not deny her charge, did not defend himself, did not use his own considerable standing to argue that the war's causes lay elsewhere, with Duryodhana's ambition or Dhritarashtra's blindness or fate's own larger design. He accepted the curse as spoken, telling Gandhari plainly that he welcomed it, since no one else in all the worlds had the power to end his life at a time of their own choosing, and her grief-born word had, in that moment, been granted exactly that power. He bowed to her and let the curse stand unanswered.`,
+      significance: `Gandhari's accusation lands with real force because the tradition does not let Krishna deflect it onto other, equally guilty parties — Duryodhana's ambition and Dhritarashtra's blindness are real and already established across this library's telling, and Gandhari's charge does not erase them, it simply adds Krishna's own restraint to the list of causes a grieving mother is entitled to name. The chapter does not ask its reader to decide whether she is right; it asks them to notice that Krishna himself does not argue that she is wrong.
+
+His acceptance of the curse — without denial, without defense, offered as something almost welcomed — is the tradition's most direct statement about what genuine accountability looks like from a position of real power: not performing innocence, not explaining away a mother's grief with cosmic justification, but standing still and letting the accusation land exactly as hard as its speaker intended it to. That the curse comes true in time, the wider tradition holds, is treated less as punishment than as confirmation that Gandhari's grief, however singular in this moment, spoke something the universe itself was already prepared to honor.`,
+    },
+  ],
+};

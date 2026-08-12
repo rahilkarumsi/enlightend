@@ -1,0 +1,37 @@
+// DRAFT — first-draft retelling based on Shankara hagiography from the
+// Shankara Digvijaya traditions (several later biographical poems
+// composed centuries after Shankara's own lifetime, not a single fixed
+// text). For human review before publication. See CONTENT_NOTES.md.
+// IMPORTANT: this is later devotional hagiography of a HISTORICAL
+// figure — Adi Shankara, the medieval philosopher, believed by most
+// scholarship to have lived around the 8th century CE — not classical
+// Purana or itihasa, and the app must label it as such. Chronologically,
+// this episode is traditionally placed earlier in Shankara's life than
+// the encounter told in this pass's companion story "Shankara and the
+// Chandala," which belongs to his later years as an established
+// teacher.
+
+export default {
+  id: "shankara-and-the-crocodile",
+  chapters: [
+    {
+      title: "A Boy Who Wanted to Leave the World Early",
+      body: `Shankara, born in the village of Kaladi in Kerala to the Brahmin couple Shivaguru and Aryamba, lost his father while still young, leaving his mother a widow raising an only son in circumstances the tradition holds as genuinely difficult, with no other children to share the burden of her old age or to carry forward the family's line and rites should anything happen to Shankara himself. The boy, even at this early age, showed a precocity the tradition treats as extraordinary — mastering the Vedas and Sanskrit learning at a pace far outstripping other children his age — paired with an inclination toward renunciation that alarmed his mother considerably more than it pleased her: Shankara wished, from a young age, to leave the householder's life entirely and take up sannyasa, seeking out a guru and pursuing the total spiritual liberation that path was traditionally held to offer far more directly than any life spent managing a household and its ordinary worldly obligations ever could.
+
+Aryamba refused every request he made along these lines, and refused for reasons the tradition presents as entirely reasonable rather than merely stubborn: an only son's duty to his widowed mother, in the social and religious framework both of them inhabited, included very concretely providing for her in her old age and eventually performing the funeral rites that would matter enormately to her own passage after death, obligations sannyasa's total renunciation of worldly ties would leave entirely unmet. Shankara, understanding his mother's position even as it stood directly against his own deepest wish, did not simply defy her outright, and the tradition holds the matter as genuinely at an impasse between a mother's legitimate claim on her only son and a son's own overwhelming pull toward a path she could not bring herself to release him into — until an ordinary afternoon at the river changed the terms of the argument entirely.`,
+      significance: `A reviewer should note that Aryamba's refusal is presented with real sympathy rather than as an obstacle to be dismissed — the tradition does not treat a widowed mother's need for her only son's support as a lesser claim next to his spiritual ambition, and the story's tension depends on both of their positions being genuinely, not merely nominally, legitimate.
+
+This episode's placement chronologically before the chandala encounter this pass has also told matters for continuity: this is the young Shankara at the very outset of his renunciate life, before any of the philosophical mastery or public teaching that later story assumes, and a reviewer assembling both pieces for a reader may wish to note the sequence explicitly.`,
+    },
+    {
+      title: "Permission Granted at the River's Edge",
+      recap: "The young Shankara wished to renounce the world and seek a guru, but his widowed mother Aryamba, dependent on her only son, refused to grant him permission.",
+      body: `Bathing one day in the river near their village — the Purna, in most tellings of this episode — Shankara was suddenly seized around the leg by a crocodile, pulled beneath the surface with a force he could not break free of by his own strength alone, and left in a position the tradition holds as genuinely and immediately life-threatening rather than merely alarming. In the moment of the attack, Shankara called out to his mother, who had rushed to the riverbank at his cries, with a request that reframed their entire long-standing disagreement in an instant: since he was, by every appearance, about to die in the crocodile's grip regardless of anything she decided in the next few moments, he begged her to grant him permission for sannyasa right there, at the water's edge, so that he might at least die having taken the vow he had wanted his entire life to take, rather than dying still bound to the householder's life he had never actually chosen for himself.
+
+Aryamba, faced with what appeared to be her son's certain death and a request she could no longer justify refusing under those terms, gave her consent through her tears, granting him formally, aloud, the permission for sannyasa she had withheld for so long — and the instant the words left her, the tradition holds, the crocodile released its grip entirely and Shankara swam free to the bank, unharmed and, by every account, entirely unexplained in how the animal had let go at precisely that moment. Shankara, having received his mother's genuine permission even though the circumstance that produced it had passed, held himself bound by the vow regardless of his own survival, honoring the sannyasa she had granted him rather than treating a promise extracted under mortal duress as somehow void once the danger itself was gone — and departed soon after to seek the guru who would become Govinda Bhagavatpada, promising his mother, before he left, that he would return to attend to her himself when her own time came, whatever sannyasa's ordinary renunciation of family ties might otherwise require of him.`,
+      significance: `The crocodile's sudden and unexplained release the instant Aryamba grants her permission is presented by the tradition as more than mere coincidence, and a reviewer should decide how directly the app wants to lean into that reading — whether as literal divine intervention answering a genuine spiritual crisis, or as a dramatic device the hagiographic tradition uses to give an internal, difficult decision an external and unmistakable resolution; the text itself does not require the app to choose definitively, but the ambiguity is worth naming rather than silently resolving in either direction.
+
+Shankara's decision to honor the vow even after the mortal danger that produced it had passed carries real ethical weight worth drawing out for a reader: the tradition does not treat his survival as grounds to quietly let his mother's forced consent lapse, but has him hold himself to the very word he extracted from her under duress, a detail that speaks to how seriously this hagiographic tradition treats a spoken vow's binding power regardless of the circumstances that produced it. This episode also draws, whether consciously or not, on the genuine and separately attested Hindu ritual concept of aturasannyasa — deathbed renunciation, traditionally permitted even to those who could not otherwise leave household life — and a reviewer with closer knowledge of that ritual category may want to confirm whether this story's framing accurately reflects it or simply echoes its logic in dramatized form.`,
+    },
+  ],
+};

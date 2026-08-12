@@ -1,0 +1,27 @@
+// DRAFT — first-draft retelling based on the Bhagavata Purana (10th
+// Canto). For human review before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "keshi-the-horse-demon",
+  chapters: [
+    {
+      title: "A Scream Loud Enough to Empty the Sky",
+      body: `Keshi arrived in Vrindavan as what the tradition treats as Kamsa's last and most formidable attempt to end Krishna directly, sent only after this library has already told a long line of earlier assassins — Putana, Trinavarta, Aghasura, Bakasura, and several others besides — had each in turn failed against a boy whose true nature they had badly underestimated. Keshi took the form of an enormous horse, far larger and more terrible than any ordinary stallion, and announced his arrival not through stealth but through a scream so loud and so unnatural that the tradition describes it echoing across the whole of Vrindavan and unsettling every creature within hearing of it, birds scattering from trees miles distant at the sound.
+
+Krishna, informed of the demon's approach and its evident scale, went out alone to meet it directly rather than wait for it to reach the settlement itself, and Keshi, seeing the boy he had been sent to kill standing without any visible fear in the open ground before him, charged immediately, rearing and striking with hooves the tradition credits with force enough to shatter stone, forcing Krishna to meet the assault with nothing more than his own bare hands against a creature of genuinely monstrous size and power.`,
+      significance: `Keshi's introduction as the culmination of an already-long line of failed assassins gives this confrontation a weight the earlier, more isolated demon episodes did not individually carry — the tradition wants this fight read as a kind of final examination of every threat Kamsa has managed to muster, each one already defeated, now condensed into a single, considerably more dangerous last attempt.
+
+The demon's terrible scream, described as unsettling the whole surrounding landscape before a single blow has been struck, establishes Keshi's scale through sound alone before the physical confrontation even begins — a deliberate escalation in how the tradition introduces its demons across this stretch of stories, building toward a threat that announces itself louder and further than any that came before it.`,
+    },
+    {
+      title: "Named for the Demon He Swallowed",
+      recap: "Keshi, a monstrous horse-demon and Kamsa's most formidable assassin yet, has charged directly at Krishna with hooves capable of shattering stone.",
+      body: `Krishna met the horse-demon's assault directly, first grappling with the creature's powerful attacks and then, as Keshi opened his enormous mouth to bite down and swallow him whole, thrust his own arm deliberately into the demon's throat rather than pulling away from the attack — and there, inside Keshi's own gullet, made his arm swell and expand with a force the demon's own considerable jaw could not contain, choking him from within on the very hand he had meant to use for the kill. Keshi thrashed and struggled against an obstruction he could neither swallow past nor spit back out, his enormous body convulsing with the effort, until the demon collapsed entirely, dead, his own attempt to consume Krishna whole having instead become the exact means of his own destruction.
+
+The gods themselves, witnessing from their own celestial vantage the defeat of an assassin this fearsome, are held by the tradition to have showered praise and flowers down upon Krishna in recognition of what he had just accomplished, and it is from this victory specifically that Krishna received one of the oldest and most enduring names by which the wider tradition would come to know him: Keshava, a name the popular etymology ties directly to this demon's own name — the slayer of Keshi — even as the wider theological tradition also reads deeper layers into the same title, tying it to Krishna's own supreme and originating divinity rather than to this single battle alone. Kamsa, receiving word in Mathura of his final and most powerful assassin's defeat, understood at last that no threat he could muster from any distance was likely to succeed against a boy who had, by this point, survived and overcome every single danger sent against him — a realization the tradition holds finally drove Kamsa toward the more direct and personal confrontation this library has already told occurring soon afterward.`,
+      significance: `Krishna's method of killing Keshi — turning the demon's own attempt to swallow him into the exact instrument of his defeat — continues a pattern this library has already shown across several of these childhood confrontations, where a threat's own chosen method of attack becomes, through Krishna's response, the precise means of its undoing.
+
+The name Keshava, carried forward from this single childhood battle into one of Krishna's most widely used titles across the whole later tradition, gives this story an importance beyond its place in the sequence of childhood demon-fights — a reviewer should note that the name's popular derivation from this battle sits alongside a separate and more purely theological etymology in various texts, and both layers of meaning are worth acknowledging rather than presenting the battle-derivation as the term's only accepted source.`,
+    },
+  ],
+};

@@ -1,0 +1,28 @@
+// DRAFT — first-draft retelling based on the Bhagavata Purana and
+// wider Puranic tradition. For human review before publication. See
+// CONTENT_NOTES.md.
+
+export default {
+  id: "bhrigu-tests-the-trimurti",
+  chapters: [
+    {
+      title: "A Dispute Sent to Find Its Own Answer",
+      body: `A great assembly of sages, gathered for a major sacrifice and unable to agree among themselves which of the three great gods — Brahma the creator, Vishnu the preserver, and Shiva the destroyer — most deserved the sacrifice's chief offering, resolved to settle the question not through further debate but through direct examination, and selected the sage Bhrigu, known for a temperament sharp enough to provoke an honest reaction from anyone he tested, to visit each god in turn and report back which of the three responded with the quality the sages had determined mattered most: not power, which all three possessed in ample and roughly comparable measure, but forbearance, the capacity to absorb genuine insult without anger overtaking judgment.
+
+Bhrigu went first to Brahma, and deliberately withheld the bow and the reverence any visiting sage would ordinarily be expected to show a god of Brahma's own considerable standing, watching closely for the reaction his calculated disrespect provoked. Brahma's anger flared immediately and visibly, evident enough that Bhrigu required no further test to record his verdict and move on to the second of the three gods he had been sent to examine.`,
+      significance: `Choosing forbearance rather than power as the specific quality under examination reframes the whole contest before it even properly begins — the sages are not asking which god could win a fight, a question this collection's other stories have already shown answered many times over, but which god's temperament could withstand deliberate provocation without breaking.
+
+Brahma's quick and visible anger, while understandable given the calculated insult behind it, sets the pattern the test is measuring against for the two encounters still to come — a reviewer should keep in mind that the story is not arguing Brahma is somehow lesser in power or worth, only that his reaction here failed the specific and narrow test Bhrigu had been sent to conduct.`,
+    },
+    {
+      title: "A Kick to the Chest, Answered With Concern for the Foot",
+      recap: "Testing which of the three great gods responds to deliberate insult with the greatest forbearance, Bhrigu has already provoked visible anger from Brahma and moves next to test Shiva, then Vishnu.",
+      body: `Bhrigu traveled next to Kailasha, and when Shiva approached to embrace him in the warm greeting the tradition holds he ordinarily extended to visiting sages, Bhrigu refused the embrace outright, an insult sharp enough that Shiva's own famously volatile temper rose immediately, his trident nearly raised against the sage before Parvati's own intervention — a calming presence this library has already shown across several other stories involving Shiva's own occasional fury — succeeded in restraining him before the confrontation could turn genuinely dangerous. Bhrigu, having now provoked open anger from two of the three gods he had been sent to test, traveled finally to Vaikuntha, Vishnu's own celestial abode, and found the god resting peacefully with Lakshmi at his side, apparently undisturbed by the sage's arrival.
+
+Rather than wake Vishnu through any ordinary announcement, Bhrigu delivered his sharpest provocation yet, kicking the sleeping god directly in the chest — and Vishnu, waking to a blow this deliberately disrespectful, responded not with anger but with immediate concern turned entirely toward his guest rather than toward the insult itself, asking with evident worry whether Bhrigu's own foot, which the god's chest was considerably harder than any ordinary surface, had been hurt in the kick, and taking the sage's foot in his own hands to gently massage away whatever pain the blow might have caused him. Bhrigu, confronted with a forbearance this total and this immediately turned outward in concern rather than inward in offense, understood at once that his search had found its answer, and reported back to the assembled sages that Vishnu alone had met deliberate insult with a patience the other two gods, for all their own genuine and considerable greatness, had not managed to match in this single narrow test. Lakshmi, however, watching a sage strike her own husband's chest and receive nothing but gentle concern in return, was considerably less forgiving than Vishnu himself had been, and the tradition holds her own lasting displeasure at the insult as its own separate consequence, distinct from the sages' verdict and outlasting it considerably longer.`,
+      significance: `Vishnu's response — concern for his guest's foot rather than any acknowledgment of the insult to his own chest — is the story's central image, and the tradition wants the inversion noticed clearly: genuine forbearance here is shown not as merely absorbing an insult without visible anger, but as actively redirecting attention entirely away from oneself and toward the one who caused the injury.
+
+Lakshmi's own separate and lasting displeasure, distinct from her husband's immediate forgiveness, is worth preserving rather than smoothing away — the tradition allows her a genuine reaction the story does not simply resolve alongside Vishnu's own, and a reviewer may want to note this as one thread among several across the wider tradition explaining Lakshmi's own occasional independence from her husband's more consistently even temperament.`,
+    },
+  ],
+};

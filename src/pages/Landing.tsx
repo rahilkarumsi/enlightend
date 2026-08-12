@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import BrandMark from "../components/BrandMark";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,6 +96,27 @@ export default function Landing() {
         .to(".lp-held-line--first", { opacity: 0, y: -20, ease: "none", duration: 0.25 }, 0.3)
         .to(".lp-held-line--second", { opacity: 1, y: 0, ease: "none", duration: 0.25 }, 0.5);
 
+      gsap.from(
+        [".lp-proof-story", ".lp-proof-significance", ".lp-proof-citation"],
+        {
+          opacity: 0,
+          y: 24,
+          duration: 0.85,
+          ease: "power3.out",
+          stagger: 0.15,
+          scrollTrigger: { trigger: ".lp-proof", start: "top 72%" },
+        },
+      );
+
+      gsap.from(".lp-invite > *", {
+        opacity: 0,
+        y: 22,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.13,
+        scrollTrigger: { trigger: ".lp-invite", start: "top 76%" },
+      });
+
       gsap.from(".lp-index-title", {
         opacity: 0,
         y: 24,
@@ -137,7 +159,12 @@ export default function Landing() {
   return (
     <div className="lp" ref={root}>
       <header className="lp-nav">
-        <span className="lp-mark">enlightend</span>
+        <span className="lp-mark">
+          <span className="lp-mark-badge" aria-hidden="true">
+            <BrandMark size={17} />
+          </span>
+          enlightend
+        </span>
         <nav className="lp-nav-links">
           <Link to="/login" viewTransition>
             Sign in
@@ -189,6 +216,45 @@ export default function Landing() {
         </div>
       </section>
 
+      <section className="lp-proof">
+        <div className="lp-proof-inner">
+          <div className="lp-proof-story">
+            <p className="lp-proof-kicker">What happened</p>
+            <p className="lp-proof-quote">
+              "Apart from the others, at the edge of the gathering, sat
+              Hanuman, son of the wind. He said nothing. He named no
+              distance."
+            </p>
+          </div>
+          <div className="lp-proof-significance">
+            <p className="lp-proof-kicker lp-proof-kicker--saffron">
+              Why it matters
+            </p>
+            <p className="lp-proof-sig-body">
+              This chapter begins at the moment the seeking runs out — when
+              effort, sincerity, and courage have all been spent and the goal
+              is finally visible but unreachable. The tradition does not
+              treat this despair as failure; it treats it as a threshold.
+            </p>
+          </div>
+          <p className="lp-proof-citation">
+            From <em>Hanuman's Leap to Lanka</em>, one of 212 stories
+            written so far, unedited.
+          </p>
+        </div>
+      </section>
+
+      <section className="lp-invite">
+        <h2>You do not need to already know these stories.</h2>
+        <p>
+          Maybe you heard them as a child, in pieces, from a grandmother
+          mid-story or a comic book missing its ending. Maybe you never
+          heard them at all. Either way, you can start here. Nothing is
+          assumed, nothing is shorthand, nothing is a reference you're
+          expected to already recognize.
+        </p>
+      </section>
+
       <section className="lp-index">
         <h2 className="lp-index-title">Six collections, one library.</h2>
         <ul className="lp-index-list">
@@ -201,7 +267,7 @@ export default function Landing() {
           ))}
         </ul>
         <p className="lp-index-note">
-503 stories are catalogued. Sixty-two are written in full today, across
+503 stories are catalogued. Two hundred and twelve are written in full today, across
           every collection. The rest are shown honestly as coming soon while
           the library grows.
         </p>
