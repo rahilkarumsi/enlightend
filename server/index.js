@@ -13,6 +13,21 @@ import {
   toPublicUser,
   SESSION_COOKIE,
 } from "./auth.js";
+import {
+  checkRateLimit,
+  buildCatalogIndex,
+  findRelevantContent,
+  buildSystemPrompt,
+  callClaude,
+} from "./chat.js";
+
+// Optional — the app runs fine without a .env file; the chat endpoint
+// just reports itself as unconfigured until ANTHROPIC_API_KEY is set.
+try {
+  process.loadEnvFile();
+} catch {
+  // no .env file present
+}
 
 if (!fs.existsSync(DB_PATH)) {
   console.error("Database not found. Run `npm run seed` first.");
@@ -126,7 +141,7 @@ function toCharacter(row) {
     role: row.role,
     dharma: row.dharma,
     bio: row.bio,
-    relatedCharacterIds: parse(row.related_character_ids),
+    relations: parse(row.relations),
   };
 }
 
@@ -571,10 +586,13 @@ app.get("/api/characters/:id", (req, res) => {
     .all(row.id)
     .map(toStory);
 
-  const related = character.relatedCharacterIds
-    .map((id) => db.prepare("SELECT * FROM characters WHERE id = ?").get(id))
-    .filter(Boolean)
-    .map(toCharacter);
+  const related = character.relations
+    .map((rel) => {
+      const relatedRow = db.prepare("SELECT * FROM characters WHERE id = ?").get(rel.id);
+      if (!relatedRow) return null;
+      return { ...toCharacter(relatedRow), as: rel.as, kind: rel.kind };
+    })
+    .filter(Boolean);
 
   res.json({ ...character, stories, relatedCharacters: related });
 });
@@ -629,6 +647,61 @@ app.post("/api/progress/completed", (req, res) => {
   ).run(req.user.id, chapter.id, now, now);
   recordReadingDay(req.user.id, now);
   res.json({ ok: true });
+});
+
+// ---------- Chat ----------
+// A lightweight assistant grounded in the app's own catalog and written
+// chapters (see chat.js). No conversation history is persisted server
+// side — the client holds it and resends it each turn, so it resets on
+// a full page reload, same as any other in-memory UI state in this app.
+
+const MAX_CHAT_MESSAGES = 20;
+const MAX_MESSAGE_LENGTH = 4000;
+
+app.post("/api/chat", async (req, res) => {
+  const incoming = Array.isArray(req.body?.messages) ? req.body.messages : [];
+  const messages = incoming
+    .filter(
+      (m) =>
+        (m?.role === "user" || m?.role === "assistant") &&
+        typeof m?.content === "string" &&
+        m.content.trim(),
+    )
+    .slice(-MAX_CHAT_MESSAGES)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) }));
+
+  const lastUser = [...messages].reverse().find((m) => m.role === "user");
+  if (!lastUser) {
+    return res.status(400).json({ error: "Ask a question first." });
+  }
+
+  if (!checkRateLimit(req.user.id)) {
+    return res.status(429).json({
+      error:
+        "You've asked a lot of questions this hour — take a short reading break and try again soon.",
+    });
+  }
+
+  const totalStories = db.prepare("SELECT COUNT(*) AS n FROM stories").get().n;
+  const writtenStories = db
+    .prepare("SELECT COUNT(*) AS n FROM stories WHERE content_status != 'planned'")
+    .get().n;
+
+  const system = buildSystemPrompt({
+    catalogIndex: buildCatalogIndex(db),
+    relevantContent: findRelevantContent(db, lastUser.content),
+    displayName: req.user.display_name,
+    totalStories,
+    writtenStories,
+  });
+
+  try {
+    const reply = await callClaude({ system, messages });
+    res.json({ message: { role: "assistant", content: reply } });
+  } catch (err) {
+    const status = err.code === "NOT_CONFIGURED" ? 503 : 502;
+    res.status(status).json({ error: err.message });
+  }
 });
 
 const PORT = process.env.PORT ?? 3001;

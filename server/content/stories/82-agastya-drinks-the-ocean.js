@@ -1,0 +1,31 @@
+// DRAFT — first-draft retelling based on Puranic tradition. For human
+// review before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "agastya-drinks-the-ocean",
+  chapters: [
+    {
+      title: "Demons Beneath the Waves",
+      body: `A clan of demons called the Kalakeyas had discovered what looked, at first, like the perfect strategy for waging war without ever risking defeat: they would raid the ashrams and settlements of sages and mortals along the coast under cover of night, killing and plundering freely, and the instant any resistance gathered against them, vanish beneath the surface of the ocean, where no army and no sage's curse could easily follow them. The ocean became, for the Kalakeyas, less a boundary than a sanctuary, a hiding place from which they could strike and to which no consequence could ever quite reach.
+
+The gods and the assembled sages, watching this pattern repeat with no way to break it through ordinary means, understood that defeating the Kalakeyas required something no army could offer: not greater force in open battle, since the demons never remained in open battle long enough to be defeated there, but the removal of their sanctuary itself. They brought their trouble to the sage Agastya — a figure the tradition already held in a stature few other sages of any era matched, diminutive in physical form but carrying, within that small frame, a spiritual and physical power the tradition delights in describing as wildly disproportionate to his size.
+
+Agastya heard the gods' request and did not propose a raid, a curse, or a weapon. He walked to the shore of the ocean itself, and — in an act the tradition still tells with the same startled relish it must have provoked among everyone who witnessed it — cupped his hands, and began to drink.`,
+      significance: `The Kalakeyas' strategy of striking and retreating into a sanctuary no conventional force can follow them into is a pattern this tradition returns to in different forms across many stories: some dangers cannot be defeated by matching force with force, because the danger's real advantage was never raw strength but an ability to escape consequence entirely. The story is already signaling that only an unconventional solution, aimed at the sanctuary rather than the demons themselves, will actually work.
+
+Agastya's small stature set against the vastness of what he is about to attempt is not incidental description — the tradition consistently delights in this contrast across his stories, using his size specifically to make the scale of his coming feat feel even more startling than it would from a more conventionally imposing figure. Power measured by capacity rather than appearance is a teaching this library's readers will recognize from elsewhere, and Agastya is one of its most vivid illustrations.`,
+    },
+    {
+      title: "The Ocean's Bottom",
+      recap: "Asked by the gods to end the Kalakeya demons' strategy of raiding the coast and hiding beneath the ocean where no army can follow, the sage Agastya has walked to the shore and begun, astonishingly, to drink the sea itself.",
+      body: `Agastya did not stop at a mouthful, or a gesture toward the ocean's vastness meant symbolically rather than literally. He drank on, and the ocean's waters receded visibly as he did, retreating from beaches and harbors across the world in a recession every coastal settlement watching would have felt as a specific, tangible, ongoing wonder — the sea genuinely emptying, draw by draw, into a single sage's small and unassuming body, until the ocean floor itself lay exposed to open air for what the tradition holds as the first time since creation.
+
+The Kalakeyas, whose entire strategy depended on water they could vanish beneath, found their sanctuary simply gone — no depths left to hide in, no cover left to strike from and retreat into, only open ground and the gods and sages who had been waiting for exactly this moment to finally hold the demons accountable for a war they had spent so long fighting without ever risking real consequence. What followed, once the ocean's floor lay bare, was not really a battle in the sense the Kalakeyas had spent their whole campaign avoiding — exposed and without their one advantage, they were found and destroyed by the assembled gods with comparatively little difficulty, a war that had dragged on unresolved for as long as hiding remained possible, ended almost immediately once hiding no longer was.
+
+Agastya, his purpose accomplished, did not attempt to return what he had swallowed. Some tellings hold the ocean's waters were gradually restored by other means afterward, through rains or rivers or a separate divine intervention; others leave the ocean's eventual refilling unexplained, content to let the sage's feat stand as complete in itself without needing to account for its long-term consequences to the world's geography. What the tradition keeps constant across every version is Agastya's own composure throughout — no strain, no announcement of the difficulty involved, simply a sage doing precisely what a crisis required and no more, exactly as calmly as he did everything else the wider tradition credits to him, from lowering an uncooperative mountain to instructing Ram in the forest.`,
+      significance: `Agastya's method — removing the enemy's advantage entirely rather than confronting the enemy directly — offers this library's readers a different model of victory than the more familiar duels and battles found elsewhere in these collections: sometimes the decisive act is not a strike against the danger itself but a change to the conditions that made the danger effective in the first place, after which the danger collapses on its own with comparatively little further effort required.
+
+The tradition's comfort with leaving the ocean's restoration unexplained or only loosely accounted for says something about what these stories are actually interested in preserving: not systematic consistency about the physical world's mechanics, but the moral and spiritual shape of what a being of Agastya's caliber is capable of when a crisis genuinely requires it. The feat's scale is the point; its long-term bookkeeping is left, deliberately, to matter less.`,
+    },
+  ],
+};

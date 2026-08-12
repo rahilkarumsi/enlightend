@@ -37,8 +37,10 @@
   --duration-entrance: 260ms;
   --duration-page: 170ms;
 
-  /* z-index scale: only the sticky nav sits above content today. */
+  /* z-index scale: nav sits above page content; the chat widget floats
+     above the nav since it's the one persistent overlay in the app. */
   --z-nav: 10;
+  --z-chat: 20;
 }
 
 /* ---------- Dark theme ----------
@@ -281,6 +283,39 @@ button:focus-visible {
   top: 0;
   z-index: var(--z-nav);
   transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.app-nav-brand {
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* Same badge treatment as .app-nav-account-avatar (raised circle, hairline
+   border, saffron on hover/press) so the brand mark and the account chip
+   read as one consistent "circular badge" vocabulary bookending the nav. */
+.app-nav-brand-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--paper-raised);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-nav-brand:hover .app-nav-brand-badge {
+    border-color: var(--saffron);
+  }
+}
+
+.app-nav-brand:active .app-nav-brand-badge {
+  border-color: var(--saffron);
+  transform: scale(0.94);
 }
 
 .app-nav-links {
@@ -532,6 +567,132 @@ button:focus-visible {
   color: var(--ink-faint);
   text-align: center;
   font-style: italic;
+}
+
+/* ---------- Library hub (collection picker) ---------- */
+/* Replaces the old single flat scroll of all 503 stories: the hub
+   shows the six collections as entry points, and each collection's
+   own story list (still grouped by section, still the same
+   story-card) lives one tap away at /library/:epicSlug. */
+
+.continue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--paper-raised);
+  border: 1.5px solid var(--saffron);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.75rem;
+  transition: transform var(--duration-press) var(--ease-out);
+}
+
+.continue-card:active {
+  transform: scale(0.985);
+}
+
+.continue-card-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--saffron-text);
+}
+
+.continue-card-title {
+  margin-top: 0.15rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.continue-card-progress {
+  margin-top: 0.1rem;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+/* Single column always: .page caps at 42rem for reading line-length,
+   the same constraint every other list in the app already lives
+   within, and it isn't wide enough for a second 320px+ column to
+   actually fit once that reading-width cap is respected. */
+.collection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.collection-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-card:hover {
+    border-color: var(--saffron);
+  }
+}
+
+.collection-card:active {
+  border-color: var(--saffron);
+  transform: scale(0.985);
+}
+
+.collection-card-main {
+  flex: 1;
+}
+
+.collection-card-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.collection-card-note {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.collection-card-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.collection-card-count {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.collection-card-completed {
+  font-size: 0.8rem;
+  color: var(--saffron-text);
+}
+
+/* ---------- Collection detail (one epic's own story list) ---------- */
+
+.collection-header {
+  text-align: center;
+  padding: 2rem 0 1.5rem;
+}
+
+.collection-header h1 {
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+  color: var(--accent);
 }
 
 /* ---------- Shared ---------- */
@@ -1229,12 +1390,26 @@ button:focus-visible {
 }
 
 .public-header-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   flex: none;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--maroon);
   white-space: nowrap;
+}
+
+.public-header-mark-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--paper-raised);
 }
 
 .public-header-actions {
@@ -1319,12 +1494,29 @@ button:focus-visible {
 }
 
 .lp-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   flex: none;
   font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--paper);
   white-space: nowrap;
+}
+
+/* A small warm badge on the dark hero photo reads like a lit diya in the
+   scene rather than a UI chrome element - the one place the mark's badge
+   sits directly on photography instead of a paper-toned surface. */
+.lp-mark-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 246, 238, 0.3);
+  background: var(--paper);
 }
 
 .lp-nav-links {
@@ -1356,6 +1548,10 @@ button:focus-visible {
   }
   .lp-mark {
     font-size: 1rem;
+  }
+  .lp-mark-badge {
+    width: 1.7rem;
+    height: 1.7rem;
   }
   .lp-nav-links {
     gap: 0.5rem;
@@ -1564,6 +1760,83 @@ button:focus-visible {
   line-height: 1.3;
   color: var(--paper);
   text-wrap: balance;
+}
+
+/* ---- Proof: a real chapter, side by side with its real significance ---- */
+
+.lp-proof {
+  padding: clamp(5rem, 14vh, 9rem) 1.5rem;
+}
+
+.lp-proof-inner {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.lp-proof-kicker {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(250, 246, 238, 0.55);
+  margin-bottom: 0.7rem;
+}
+
+.lp-proof-kicker--saffron {
+  color: var(--saffron);
+}
+
+.lp-proof-quote {
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(250, 246, 238, 0.88);
+  text-wrap: pretty;
+}
+
+.lp-proof-significance {
+  margin-top: 2.25rem;
+  background: #3d2810;
+  border: 1px solid rgba(184, 116, 26, 0.35);
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem;
+}
+
+.lp-proof-sig-body {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(250, 246, 238, 0.92);
+}
+
+.lp-proof-citation {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(250, 246, 238, 0.5);
+}
+
+/* ---- Invite: a direct, personal address to a reader who may know nothing yet ---- */
+
+.lp-invite {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 12vh, 7rem) 1.5rem;
+  text-align: center;
+}
+
+.lp-invite h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.lp-invite p {
+  margin-top: 1.25rem;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: rgba(250, 246, 238, 0.72);
 }
 
 /* ---- Index: the six collections as a quiet list ---- */
@@ -1960,4 +2233,214 @@ button:focus-visible {
 
 .profile-form {
   margin-top: 0.5rem;
+}
+
+/* ---------- Chat Widget ---------- */
+/* The one persistent overlay in the app: a floating toggle, present on
+   every authenticated page (mounted once in App.tsx, alongside the nav),
+   opening a panel above it rather than navigating away. Same flat,
+   hairline-bordered, no-shadow vocabulary as everything else — the panel
+   reads as a raised surface through a border and a tone step, not
+   elevation. */
+
+.chat-widget {
+  position: fixed;
+  right: clamp(1rem, 4vw, 1.75rem);
+  bottom: clamp(1rem, 4vw, 1.75rem);
+  z-index: var(--z-chat);
+}
+
+.chat-toggle {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  font-size: 1.4rem;
+  line-height: 1;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chat-toggle:hover {
+    border-color: var(--saffron);
+  }
+}
+
+.chat-toggle:active {
+  border-color: var(--saffron);
+  transform: scale(0.94);
+}
+
+.chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  width: min(24rem, 92vw);
+  height: min(32rem, 70vh);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: enter-up var(--duration-entrance) var(--ease-out) both;
+}
+
+/* Below a narrow phone width the anchored panel would crowd the screen —
+   go full-height instead, flush with the top so nothing from the nav
+   bar shows past the panel's own rounded corner, closer to how a mobile
+   sheet is expected to behave. */
+@media (max-width: 26rem) {
+  .chat-panel {
+    position: fixed;
+    inset: 0 0.75rem 0.75rem;
+    width: auto;
+    height: auto;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+.chat-panel-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.chat-panel-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chat-panel-close {
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  padding: 0.15rem 0.4rem;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.chat-empty p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.chat-prompts {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.chat-prompt {
+  text-align: left;
+  white-space: normal;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Literal Maroon, not --accent: white text on full-strength Saffron
+   (dark mode's accent) falls under the 4.5:1 AA floor at this text size.
+   Same "solid fill, white text stays literal Maroon" exception as
+   .button-primary. */
+.chat-bubble--user {
+  align-self: flex-end;
+  background: var(--maroon);
+  color: #fff;
+}
+
+.chat-bubble--assistant {
+  align-self: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+.chat-thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.chat-thinking-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  animation: skel-pulse 1.6s var(--ease-in-out) infinite;
+}
+
+.chat-thinking-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.chat-thinking-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.chat-error {
+  align-self: flex-start;
+}
+
+.chat-input-row {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.chat-input {
+  flex: 1;
+  resize: none;
+  max-height: 6rem;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.chat-input:focus-visible {
+  outline: none;
+  border-color: var(--saffron);
+}
+
+.chat-send {
+  flex: none;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel {
+    animation: none;
+  }
 }

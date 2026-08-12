@@ -1,0 +1,64 @@
+// DRAFT — comprehension quiz for "Kalayavana and the Sleeping King".
+// Written alongside the story; carries the same review status. See
+// CONTENT_NOTES.md.
+
+export default {
+  storyId: "kalayavana-and-muchukunda",
+  questions: [
+    {
+      prompt: "Why does Krishna avoid fighting Kalayavana directly?",
+      choices: [
+        "Kalayavana's boon from Shiva makes him a genuinely dangerous opponent in direct combat",
+        "Krishna is too weak at that point in the story",
+        "Balarama forbids it",
+        "It would violate a treaty",
+      ],
+      correctIndex: 0,
+      explanation: "Unlike most of his confrontations, Krishna chooses strategy over direct combat against this particular threat.",
+    },
+    {
+      prompt: "What does Krishna do to lure Kalayavana toward a specific cave?",
+      choices: [
+        "Appears unarmed, then flees on foot in a long chase",
+        "Sends Balarama to distract him",
+        "Challenges him to single combat first",
+        "Offers him a truce",
+      ],
+      correctIndex: 0,
+      explanation: "Krishna deliberately draws Kalayavana into a long pursuit ending at a specific cave.",
+    },
+    {
+      prompt: "Who is sleeping in the cave, and why?",
+      choices: [
+        "Muchukunda, granted eternal sleep by Indra as reward for ages of fighting for the gods",
+        "Balarama, resting after battle",
+        "A demon guarding treasure",
+        "No one; the cave is empty",
+      ],
+      correctIndex: 0,
+      explanation: "Muchukunda's boon includes a deadly condition: anyone who wakes him is instantly reduced to ash.",
+    },
+    {
+      prompt: "How does Kalayavana die?",
+      choices: [
+        "He mistakes Muchukunda for Krishna and wakes him, triggering the fire of his gaze",
+        "Krishna kills him directly with a weapon",
+        "He falls into a trap",
+        "He dies of exhaustion during the chase",
+      ],
+      correctIndex: 0,
+      explanation: "Kalayavana's kick wakes Muchukunda, whose gaze reduces him to ash instantly per the old boon's condition.",
+    },
+    {
+      prompt: "What does Muchukunda choose to do once he learns who Krishna is?",
+      choices: [
+        "Abandon worldly life entirely and undertake penance for the rest of his days",
+        "Return to fight in Krishna's army",
+        "Ask to be put back to sleep",
+        "Demand a kingdom as reward",
+      ],
+      correctIndex: 0,
+      explanation: "Recognizing Krishna as Vishnu's avatar, Muchukunda dedicates the rest of his life to devotion.",
+    },
+  ],
+};
