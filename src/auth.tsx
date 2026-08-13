@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { api, ApiError } from "./api";
-import type { Theme, User } from "./types";
+import type { TextSize, Theme, User } from "./types";
 
 const THEME_STORAGE_KEY = "enlightend-theme";
 
@@ -30,7 +30,12 @@ interface AuthContextValue {
   signup: (email: string, password: string, displayName: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
-  updateProfile: (updates: { displayName?: string; avatar?: string; theme?: Theme }) => Promise<void>;
+  updateProfile: (updates: {
+    displayName?: string;
+    avatar?: string;
+    theme?: Theme;
+    textSize?: TextSize;
+  }) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
 }
 
@@ -73,7 +78,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const updateProfile = useCallback(
-    async (updates: { displayName?: string; avatar?: string; theme?: Theme }) => {
+    async (updates: {
+      displayName?: string;
+      avatar?: string;
+      theme?: Theme;
+      textSize?: TextSize;
+    }) => {
       const res = await api.updateProfile(updates);
       setUser(res.user);
       applyTheme(res.user.theme);
