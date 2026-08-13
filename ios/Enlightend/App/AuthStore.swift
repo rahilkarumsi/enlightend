@@ -49,6 +49,11 @@ final class AuthStore: ObservableObject {
         status = .signedIn(user)
     }
 
+    func updateTextSize(_ textSize: TextSize) async throws {
+        let user = try await APIClient.shared.updateTextSize(textSize)
+        status = .signedIn(user)
+    }
+
     func changePassword(current: String, new: String) async throws {
         try await APIClient.shared.changePassword(current: current, new: new)
     }

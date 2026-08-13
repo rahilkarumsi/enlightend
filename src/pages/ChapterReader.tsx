@@ -1,14 +1,36 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
+import { useAuth } from "../auth";
 import LinkedText from "../components/LinkedText";
-import type { Chapter } from "../types";
+import type { Chapter, TextSize } from "../types";
+
+const TEXT_SIZES: TextSize[] = ["small", "medium", "large"];
 
 export default function ChapterReader() {
   const { chapterId } = useParams();
   const navigate = useNavigate();
+  const { user, updateProfile } = useAuth();
   const [chapter, setChapter] = useState<Chapter | null>(null);
   const [error, setError] = useState(false);
+  // Local, optimistic copy of the account's textSize: switching size
+  // should feel instant while mid-chapter, not wait on a round trip.
+  // Seeded once from the account and kept in sync if it changes
+  // elsewhere (e.g. Profile), then persisted in the background here.
+  const [textSize, setTextSize] = useState<TextSize>(user?.textSize ?? "medium");
+
+  useEffect(() => {
+    if (user?.textSize) setTextSize(user.textSize);
+  }, [user?.textSize]);
+
+  const pickTextSize = (size: TextSize) => {
+    if (size === textSize) return;
+    setTextSize(size);
+    updateProfile({ textSize: size }).catch(() => {
+      // Reading is more important than the sync succeeding — leave the
+      // local choice in place and just let the next save retry it.
+    });
+  };
 
   useEffect(() => {
     if (!chapterId) return;
@@ -74,12 +96,31 @@ export default function ChapterReader() {
   };
 
   return (
-    <div className="page reader">
-      <nav className="breadcrumb">
-        <Link to={`/story/${chapter.storyId}`} viewTransition>
-          ← {chapter.story.title}
-        </Link>
-      </nav>
+    <div className="page reader" data-text-size={textSize}>
+      <div className="reader-top">
+        <nav className="breadcrumb">
+          <Link to={`/story/${chapter.storyId}`} viewTransition>
+            ← {chapter.story.title}
+          </Link>
+        </nav>
+
+        <div className="text-size-picker" role="group" aria-label="Text size">
+          {TEXT_SIZES.map((size) => (
+            <button
+              key={size}
+              type="button"
+              className={
+                "text-size-option" + (textSize === size ? " text-size-option--active" : "")
+              }
+              onClick={() => pickTextSize(size)}
+              aria-pressed={textSize === size}
+              aria-label={`${size} text`}
+            >
+              A
+            </button>
+          ))}
+        </div>
+      </div>
 
       <header className="reader-header">
         <div className="reader-kicker">

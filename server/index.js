@@ -233,6 +233,13 @@ app.patch("/api/auth/me", (req, res) => {
     }
     updates.theme = theme;
   }
+  if (req.body?.textSize !== undefined) {
+    const textSize = String(req.body.textSize);
+    if (!["small", "medium", "large"].includes(textSize)) {
+      return res.status(400).json({ error: "Invalid text size" });
+    }
+    updates.text_size = textSize;
+  }
   const keys = Object.keys(updates);
   if (keys.length === 0) {
     return res.json({ user: toPublicUser(req.user) });
