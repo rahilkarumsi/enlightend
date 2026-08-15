@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth, ApiError } from "../auth";
 import { api } from "../api";
 import type { Journey } from "../types";
+import { resetTour } from "../components/tourUtils";
 
 const AVATARS = ["🪔", "🕉️", "🙏", "📿", "🌸", "🦚", "🐚", "🌙"];
 
@@ -254,10 +255,24 @@ export default function Profile() {
       </section>
 
       <section>
-        <button type="button" className="button-secondary" onClick={handleLogout}>
-          Log out
-        </button>
-      </section>
+              <h2 className="section-heading">Help & Tour</h2>
+              <button
+                type="button"
+                className="button-secondary"
+                onClick={() => {
+                  resetTour();
+                  window.location.href = "/";
+                }}
+              >
+                Restart App Tour
+              </button>
+            </section>
+
+            <section>
+              <button type="button" className="button-secondary" onClick={handleLogout}>
+                Log out
+              </button>
+            </section>
     </div>
   );
 }

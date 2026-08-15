@@ -2,9 +2,26 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "./auth";
 import ChatWidget from "./components/ChatWidget";
 import BrandMark from "./components/BrandMark";
+import AppTour from "./components/AppTour";
+import { hasCompletedTour } from "./components/tourUtils";
+import { useEffect, useState } from "react";
 
 function App() {
   const { user } = useAuth();
+  const [showTour, setShowTour] = useState(false);
+
+  useEffect(() => {
+    if (user && !hasCompletedTour()) {
+      // Use a longer delay so the view transition from signup/login
+      // has fully completed before the tour mounts. The tour overlay
+      // and view transition interact badly — the transition captures
+      // the overlay mid-animation and traps it.
+      const timer = setTimeout(() => setShowTour(true), 800);
+      return () => clearTimeout(timer);
+    }
+  }, [user]);
+
+  const handleTourComplete = () => setShowTour(false);
 
   return (
     <>
@@ -63,6 +80,7 @@ function App() {
       </nav>
       <Outlet />
       <ChatWidget />
+      {showTour && <AppTour onComplete={handleTourComplete} />}
     </>
   );
 }

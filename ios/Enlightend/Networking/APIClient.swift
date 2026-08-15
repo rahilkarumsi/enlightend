@@ -118,6 +118,7 @@ final class APIClient {
     struct UpdateDisplayNameRequest: Encodable { let displayName: String }
     struct UpdateAvatarRequest: Encodable { let avatar: String }
     struct UpdateTextSizeRequest: Encodable { let textSize: TextSize }
+    struct UpdateThemeRequest: Encodable { let theme: AppTheme }
 
     func updateDisplayName(_ displayName: String) async throws -> User {
         let result: MeResponse = try await send("PATCH", "/auth/me", body: UpdateDisplayNameRequest(displayName: displayName))
@@ -131,6 +132,11 @@ final class APIClient {
 
     func updateTextSize(_ textSize: TextSize) async throws -> User {
         let result: MeResponse = try await send("PATCH", "/auth/me", body: UpdateTextSizeRequest(textSize: textSize))
+        return result.user
+    }
+
+    func updateProfile(theme: AppTheme) async throws -> User {
+        let result: MeResponse = try await send("PATCH", "/auth/me", body: UpdateThemeRequest(theme: theme))
         return result.user
     }
 
