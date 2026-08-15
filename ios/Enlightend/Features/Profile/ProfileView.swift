@@ -226,20 +226,21 @@ struct ProfileView: View {
     }
 
     private var accountSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            sectionLabel("Account")
-            accountLinkRow(icon: "person.crop.circle", text: "Account details", route: .accountDetails)
-            accountLinkRow(icon: "bell", text: "Notifications", route: .notifications)
-            accountLinkRow(icon: "info.circle", text: "About enlightend", route: .about)
-            accountActionRow(icon: "arrow.right.to.line", text: "Sign out", muted: true, isLast: true) {
-                guard !isSigningOut else { return }
-                isSigningOut = true
-                Task {
-                    await auth.logout()
+            VStack(alignment: .leading, spacing: 0) {
+                sectionLabel("Account")
+                accountLinkRow(icon: "person.crop.circle", text: "Account details", route: .accountDetails)
+                accountLinkRow(icon: "bell", text: "Notifications", route: .notifications)
+                accountLinkRow(icon: "info.circle", text: "About enlightend", route: .about)
+                accountLinkRow(icon: "sparkles", text: "Restart app tour", route: .tour)
+                accountActionRow(icon: "arrow.right.to.line", text: "Sign out", muted: true, isLast: true) {
+                    guard !isSigningOut else { return }
+                    isSigningOut = true
+                    Task {
+                        await auth.logout()
+                    }
                 }
             }
         }
-    }
 
     private func accountLinkRow(icon: String, text: String, route: LibraryRoute) -> some View {
         NavigationLink(value: route) {

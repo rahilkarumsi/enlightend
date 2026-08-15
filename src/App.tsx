@@ -12,8 +12,11 @@ function App() {
 
   useEffect(() => {
     if (user && !hasCompletedTour()) {
-      // Small delay so the app UI settles first
-      const timer = setTimeout(() => setShowTour(true), 600);
+      // Use a longer delay so the view transition from signup/login
+      // has fully completed before the tour mounts. The tour overlay
+      // and view transition interact badly — the transition captures
+      // the overlay mid-animation and traps it.
+      const timer = setTimeout(() => setShowTour(true), 800);
       return () => clearTimeout(timer);
     }
   }, [user]);

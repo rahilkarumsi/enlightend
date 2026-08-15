@@ -18,4 +18,5 @@ enum LibraryRoute: Hashable {
     case accountDetails
     case notifications
     case about
+    case tour
 }
