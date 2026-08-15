@@ -7,6 +7,7 @@
   --maroon: #7a2e2e;
   --maroon-dark: #5f2323;
   --saffron: #b8741a;
+  --saffron-text: #8d5914;
   --saffron-wash: #f7ecd9;
   --hairline: #e4dccc;
   --serif: "Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -21,6 +22,7 @@
   --duration-base: 220ms;
   --duration-entrance: 260ms;
   --duration-page: 170ms;
+  --duration-reveal: 700ms;
 
   /* z-index scale: only the sticky nav sits above content today. */
   --z-nav: 10;
@@ -222,6 +224,29 @@ button:focus-visible {
   animation-delay: 200ms;
 }
 
+/* Scroll-driven reveal — Landing page only. Heavier and slower than
+   .enter on purpose: this page is seen once or rarely per session, so it
+   can afford the cinematic fade-up-through-blur the rest of the app
+   deliberately can't. Content is visible by default (Reveal.tsx sets
+   .reveal--visible immediately for reduced-motion users, so this never
+   gates content behind a transition that might not fire). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out),
+    filter var(--duration-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
 /* ---------- Global nav ---------- */
 
 .app-nav {
@@ -406,7 +431,7 @@ button:focus-visible {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--saffron);
+  color: var(--saffron-text);
   margin-bottom: 0.15rem;
 }
 
@@ -607,7 +632,7 @@ button:focus-visible {
 .source-attribution {
   font-size: 0.88rem;
   font-style: italic;
-  color: var(--saffron);
+  color: var(--saffron-text);
   margin-bottom: 0.7rem;
 }
 
@@ -633,7 +658,7 @@ button:focus-visible {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--saffron);
+  color: var(--saffron-text);
   display: block;
   margin-bottom: 0.2rem;
 }
@@ -691,7 +716,7 @@ button:focus-visible {
 
 .chapter-row-state {
   font-size: 0.8rem;
-  color: var(--saffron);
+  color: var(--saffron-text);
 }
 
 /* ---------- Reader ---------- */
@@ -777,7 +802,7 @@ button:focus-visible {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--saffron);
+  color: var(--saffron-text);
   margin-bottom: 0.6rem;
 }
 
@@ -975,7 +1000,7 @@ button:focus-visible {
 }
 
 .journey-story--completed .journey-story-state {
-  color: var(--saffron);
+  color: var(--saffron-text);
 }
 
 /* ---------- Character page ---------- */
@@ -1012,19 +1037,39 @@ button:focus-visible {
   line-height: 1.7;
 }
 
-/* ---------- Public header (landing / login / signup) ---------- */
+/* ---------- Public header: floating island pill (landing / login / signup) ---------- */
+
+.public-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 1.25rem 0;
+}
 
 .public-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 1.25rem 1.5rem;
+  gap: 2rem;
+  width: min(100%, 62rem);
+  padding: 0.6rem 0.6rem 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(250, 246, 238, 0.78);
+  border: 1px solid rgba(228, 220, 204, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .public-header {
+    background: var(--paper-raised);
+  }
 }
 
 .public-header-mark {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--maroon);
@@ -1048,6 +1093,11 @@ button:focus-visible {
   }
 }
 
+.public-header-cta {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+}
+
 /* ---------- Landing ---------- */
 
 .landing {
@@ -1055,42 +1105,77 @@ button:focus-visible {
   min-height: 100dvh;
 }
 
+/* The "double bezel": an outer shell one tone-step off Paper, holding an
+   inner core in Paper Raised at a smaller, concentric radius. Haptic
+   depth from layered warm tone and radius alone — never a shadow, which
+   the rest of the system deliberately never uses either. */
+.bezel {
+  background: var(--hairline);
+  border-radius: 1.75rem;
+  padding: 0.4rem;
+  height: 100%;
+}
+
+.bezel--accent {
+  background: var(--saffron-wash);
+}
+
+.bezel-core {
+  background: var(--paper-raised);
+  border: 1px solid rgba(228, 220, 204, 0.6);
+  border-radius: 1.4rem;
+  height: 100%;
+}
+
 .landing-hero {
-  max-width: 72rem;
+  max-width: 76rem;
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 4rem;
+  padding: 3rem 1.5rem 5rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 3rem;
   align-items: center;
 }
 
 @media (min-width: 56rem) {
   .landing-hero {
     grid-template-columns: 1.15fr 0.85fr;
-    padding: 2.5rem 2rem 5rem;
-    gap: 3rem;
+    padding: 5rem 2rem 7rem;
+    gap: 3.5rem;
   }
 }
 
+.landing-eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--saffron-text);
+  background: var(--saffron-wash);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
 .landing-hero-copy h1 {
-  font-size: clamp(2.1rem, 4.5vw, 3.3rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .landing-hero-sub {
-  margin-top: 1.1rem;
-  font-size: 1.08rem;
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
   line-height: 1.65;
   color: var(--ink-soft);
   max-width: 38ch;
 }
 
 .landing-hero-ctas {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
@@ -1101,17 +1186,34 @@ button:focus-visible {
   justify-content: center;
 }
 
+.landing-hero-bezel {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.6rem;
+}
+
+.landing-hero-bezel-core {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+}
+
 .landing-lamp {
   width: 100%;
-  max-width: 19rem;
+  max-width: 15rem;
   height: auto;
 }
 
 .landing-lamp-ring {
   fill: none;
   stroke: var(--saffron);
-  stroke-opacity: 0.22;
+  stroke-opacity: 0.28;
   stroke-width: 1;
+}
+
+.landing-lamp-ring--faint {
+  stroke-opacity: 0.14;
 }
 
 .landing-lamp-flame {
@@ -1119,6 +1221,26 @@ button:focus-visible {
   stroke: var(--saffron);
   stroke-width: 2;
   stroke-linejoin: round;
+  transform-origin: 120px 126px;
+  animation: lamp-flicker 3.4s var(--ease-in-out) infinite;
+}
+
+@keyframes lamp-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scaleY(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-lamp-flame {
+    animation: none;
+  }
 }
 
 .landing-lamp-bowl {
@@ -1128,15 +1250,124 @@ button:focus-visible {
   stroke-linecap: round;
 }
 
+.landing-lamp-bowl-inner {
+  fill: none;
+  stroke: var(--maroon);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
 .landing-section {
   max-width: 46rem;
   margin: 0 auto;
-  padding: 3.25rem 1.5rem;
+  padding: 4.5rem 1.5rem;
 }
 
 .landing-prose {
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.landing-prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.landing-collections-section {
+  max-width: 76rem;
+}
+
+.landing-section-title {
+  font-size: 1.7rem;
+  letter-spacing: -0.015em;
+  color: var(--maroon);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Asymmetric bento: Ramayana (the only written collection) takes a 2x2
+   featured tile; the other five fill the remaining five cells exactly —
+   no empty cells, no six-equal-cards default. */
+.landing-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 44rem) {
+  .landing-bento {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, minmax(9rem, auto));
+  }
+  .landing-collection:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+  }
+  .landing-collection:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .landing-collection:nth-child(3) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .landing-collection:nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .landing-collection:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .landing-collection:nth-child(6) {
+    grid-column: 3;
+    grid-row: 3;
+  }
+}
+
+.landing-collection-core {
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-collection:nth-child(1) .landing-collection-core {
+  padding: 2rem 2.2rem;
+  justify-content: center;
+}
+
+.landing-collection-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.landing-collection-core h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.landing-collection:nth-child(1) .landing-collection-core h3 {
+  font-size: 1.6rem;
+}
+
+.landing-collection-count {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--saffron-text);
+  border: 1px solid rgba(184, 116, 26, 0.3);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.landing-collection-core p {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
@@ -1144,22 +1375,34 @@ button:focus-visible {
   max-width: 62rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: center;
 }
 
 @media (min-width: 48rem) {
   .landing-demo {
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    gap: 3.5rem;
   }
 }
 
+.landing-demo-bezel {
+  padding: 0.5rem;
+}
+
+.landing-demo-core {
+  padding: 1.4rem;
+}
+
+.landing-demo-core .significance {
+  margin-top: 0;
+}
+
 .landing-demo-copy h2 {
-  font-size: 1.55rem;
-  letter-spacing: -0.01em;
+  font-size: 1.7rem;
+  letter-spacing: -0.015em;
   color: var(--maroon);
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.8rem;
 }
 
 .landing-demo-copy p {
@@ -1168,12 +1411,11 @@ button:focus-visible {
 }
 
 .landing-steps {
-  max-width: 62rem;
+  max-width: 68rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  border-top: 1px solid var(--hairline);
-  padding-top: 3.25rem;
+  gap: 1.25rem;
+  padding-top: 4.5rem;
 }
 
 @media (min-width: 48rem) {
@@ -1182,17 +1424,82 @@ button:focus-visible {
   }
 }
 
-.landing-step h3 {
-  font-size: 1.08rem;
+.landing-step-core {
+  padding: 1.75rem 1.6rem;
+}
+
+.landing-step-seq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  color: var(--ink-faint);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.landing-step-core h3 {
+  font-size: 1.1rem;
   letter-spacing: -0.005em;
   color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
-.landing-step p {
+.landing-step-core p {
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--ink-soft);
+}
+
+.landing-cta-band {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 5rem;
+}
+
+.landing-cta-core {
+  padding: 3.5rem 2rem;
+  text-align: center;
+}
+
+.landing-cta-core h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 1.75rem;
+  text-wrap: balance;
+}
+
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-right: 0.5rem;
+}
+
+.landing-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.95rem;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-cta:hover .landing-cta-icon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.landing-cta:active .landing-cta-icon {
+  transform: translate(1px, -1px);
 }
 
 .landing-footer {
