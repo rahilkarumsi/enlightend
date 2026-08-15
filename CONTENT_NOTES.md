@@ -4,7 +4,9 @@
 
 ## Status at a glance
 
-The catalog (`server/content/catalog/`) now describes **152 stories** across 6 collections (Ramayana, Mahabharata, Krishna & the Bhagavata Purana, Shiva & the Shiva Purana, Devi & the Devi Mahatmyam, Sages & Devotees). Of those, **12 have full prose content** (`content_status: "generated"`) — the original 8 Ramayana stories plus 4 new Kishkindha Kanda stories added in this pass — and **140 are catalogued but not yet written** (`content_status: "planned"`, zero chapters, shown in the app as "Coming soon"). Nothing has been marked `"reviewed"` yet; that status is set by a human via `npm run review -- <story-id>` (see `server/mark-reviewed.js`) and survives future reseeds.
+The catalog (`server/content/catalog/`) now describes **503 stories** across 6 collections (Ramayana, Mahabharata, Krishna & the Bhagavata Purana, Shiva & the Shiva Purana, Devi & the Devi Mahatmyam, Sages & Devotees). Of those, **22 have full prose content** (`content_status: "generated"`) — the original 12 (8 Ramayana stories plus 4 Kishkindha Kanda stories) plus 10 new stories added in the July 2026 pass, spanning all six collections — and **481 are catalogued but not yet written** (`content_status: "planned"`, zero chapters, shown in the app as "Coming soon"). Nothing has been marked `"reviewed"` yet; that status is set by a human via `npm run review -- <story-id>` (see `server/mark-reviewed.js`) and survives future reseeds.
+
+**The July 2026 expansion.** The catalog grew from 152 to 503 entries in a single batch pass, at the project owner's explicit direction, across six new `*-expansion.js` catalog files (one per collection). Every entry in that batch carries a `reviewFlag` beginning "Batch-generated catalog entry (July 2026 expansion): attribution and episode details unverified" — this is a stronger and more general caveat than the existing per-story flags below, and it applies in addition to any other flag an entry carries. Nothing in this batch should be treated as sourced with the same confidence as the original 152; a human with real textual knowledge needs to pass over every entry's `sourceAttribution` and description before it is trusted, let alone written. Ten of these new entries (see below) already have full prose content, written at the same pass; they carry both the batch flag on their catalog metadata and their own specific `reviewFlag`/inline draft notice where relevant.
 
 Every catalog entry also carries a `reviewFlag` field where relevant — a short, specific note on sourcing or sensitivity. **22 entries carry a flag**; the full list is below, roughly in priority order. Un-flagged does not mean uncontroversial — it means nothing rose to the level of needing a specific warning beyond the general caution that this is all unverified AI-drafted content.
 
@@ -66,7 +68,9 @@ Every catalog entry also carries a `reviewFlag` field where relevant — a short
 
 ## The 58 stories added beyond the user's base catalog
 
-The user's original catalog named 123 specific stories and asked for 150+ total, with additions clearly listed. Net, the app now has 152 catalog entries: 123 base − 29 (folded into the Ramayana's existing bundled-story structure rather than kept as separate rows) + 58 new additions. All 58 are listed here by collection; none have prose content yet except where noted.
+The user's original catalog named 123 specific stories and asked for 150+ total, with additions clearly listed. That earlier pass brought the app to 152 catalog entries: 123 base − 29 (folded into the Ramayana's existing bundled-story structure rather than kept as separate rows) + 58 new additions, all listed below by collection.
+
+The July 2026 expansion pass, described above, added a further 351 entries across six new `*-expansion.js` files (25 Ramayana, 80 Mahabharata, 65 Krishna, 61 Shiva, 53 Devi, 67 Sages & Devotees), bringing the total to 503. Those entries are not itemized individually here; see each `server/content/catalog/*-expansion.js` file directly for the full list, sourcing, and per-entry flags. The 58 listed below remain the record of the original expansion pass and are unaffected by the later one.
 
 **Ramayana (4 additions, all planned):** Hanuman's Childhood: The Boy Who Reached for the Sun · The Curse of Nalakubera · Ravana's Ten Heads: The Rise of Ravana · Hanuman's Boon of Eternal Devotion
 

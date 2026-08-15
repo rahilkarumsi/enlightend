@@ -7,12 +7,12 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 const COLLECTIONS = [
-  { name: "Ramayana", count: 19, note: "The exile, the war for Sita, the return" },
-  { name: "Mahabharata", count: 47, note: "The war that ends an age" },
-  { name: "Krishna", count: 31, note: "From Vrindavan to the Gita" },
-  { name: "Shiva", count: 17, note: "The ascetic and the household god" },
-  { name: "Devi", count: 13, note: "The goddess in her many forms" },
-  { name: "Sages & Devotees", count: 25, note: "The keepers of the tradition" },
+  { name: "Ramayana", count: 44, note: "The exile, the war for Sita, the return" },
+  { name: "Mahabharata", count: 127, note: "The war that ends an age" },
+  { name: "Krishna", count: 96, note: "From Vrindavan to the Gita" },
+  { name: "Shiva", count: 78, note: "The ascetic and the household god" },
+  { name: "Devi", count: 66, note: "The goddess in her many forms" },
+  { name: "Sages & Devotees", count: 92, note: "The keepers of the tradition" },
 ];
 
 export default function Landing() {
@@ -201,8 +201,8 @@ export default function Landing() {
           ))}
         </ul>
         <p className="lp-index-note">
-          152 stories are catalogued. Twelve are written in full today, all
-          in the Ramayana. The rest are shown honestly as coming soon while
+503 stories are catalogued. Twenty-two are written in full today, across
+          every collection. The rest are shown honestly as coming soon while
           the library grows.
         </p>
       </section>
