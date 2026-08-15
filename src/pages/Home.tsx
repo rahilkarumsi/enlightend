@@ -26,12 +26,33 @@ export default function Home() {
   const groups = useMemo(() => (stories ? groupByEpic(stories) : []), [stories]);
 
   if (error)
-    return <div className="page status">Could not reach the library.</div>;
-  if (!stories) return <div className="page status">Loading…</div>;
+    return (
+      <div className="page status status--error enter">
+        Could not reach the library.
+      </div>
+    );
+  if (!stories)
+    return (
+      <div className="page" role="status" aria-busy="true">
+        <span className="sr-only">Loading the library…</span>
+        <header className="home-header" aria-hidden="true">
+          <div className="skel skel-title" />
+          <div
+            className="skel skel-line"
+            style={{ width: "70%", margin: "0.7rem auto 0" }}
+          />
+        </header>
+        <div className="story-list" style={{ marginTop: "0.5rem" }} aria-hidden="true">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="skel skel-block" style={{ height: "5.4rem" }} />
+          ))}
+        </div>
+      </div>
+    );
 
   return (
     <div className="page">
-      <header className="home-header">
+      <header className="home-header enter">
         <h1 className="app-title">enlightend</h1>
         <p className="app-subtitle">
           Hindu sacred stories, told in full — itihasa and Puranic narrative,
@@ -42,7 +63,7 @@ export default function Home() {
       {groups.map((group) => (
         <section key={group.epic} className="epic-group">
           <h2 className="epic-group-title">{group.epic}</h2>
-          <ol className="story-list">
+          <ol className="story-list enter-stagger">
             {group.stories.map((story) => {
               const { totalChapters, completedChapters, openedChapters } =
                 story.progress;
