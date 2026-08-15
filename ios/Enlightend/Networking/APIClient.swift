@@ -194,6 +194,14 @@ final class APIClient {
         try await send("POST", "/quizzes/\(storyId)/attempt", body: QuizAttemptBody(answers: answers))
     }
 
+    // MARK: - Engagement flame
+
+    struct FlameStatus: Decodable { let intensity: Double }
+
+    func flame() async throws -> FlameStatus {
+        try await get("/flame")
+    }
+
     // MARK: - Chat
 
     struct ChatRequest: Encodable { let messages: [ChatMessage] }
