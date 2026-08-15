@@ -22,7 +22,6 @@
   --duration-base: 220ms;
   --duration-entrance: 260ms;
   --duration-page: 170ms;
-  --duration-reveal: 700ms;
 
   /* z-index scale: only the sticky nav sits above content today. */
   --z-nav: 10;
@@ -222,29 +221,6 @@ button:focus-visible {
 }
 .enter-stagger > *:nth-child(n + 6) {
   animation-delay: 200ms;
-}
-
-/* Scroll-driven reveal — Landing page only. Heavier and slower than
-   .enter on purpose: this page is seen once or rarely per session, so it
-   can afford the cinematic fade-up-through-blur the rest of the app
-   deliberately can't. Content is visible by default (Reveal.tsx sets
-   .reveal--visible immediately for reduced-motion users, so this never
-   gates content behind a transition that might not fire). */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
-  transition:
-    opacity var(--duration-reveal) var(--ease-out),
-    transform var(--duration-reveal) var(--ease-out),
-    filter var(--duration-reveal) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal--visible {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
 }
 
 /* ---------- Global nav ---------- */
@@ -1098,127 +1074,370 @@ button:focus-visible {
   font-size: 0.9rem;
 }
 
-/* ---------- Landing ---------- */
+/* ---------- Landing: the atmospheric register ---------- */
+/* Calm, reverent, one idea per screen. Full-bleed photography carries
+   the dark moments; everything between stays on Paper. Motion (Lenis
+   smooth scroll, GSAP reveals, the pinned held-section) lives in
+   Landing.tsx and switches off entirely under prefers-reduced-motion,
+   so every rule here must read correctly with zero JS motion. */
 
-.landing {
+.lp {
   background: var(--paper);
   min-height: 100dvh;
 }
 
-/* The "double bezel": an outer shell one tone-step off Paper, holding an
-   inner core in Paper Raised at a smaller, concentric radius. Haptic
-   depth from layered warm tone and radius alone — never a shadow, which
-   the rest of the system deliberately never uses either. */
-.bezel {
-  background: var(--hairline);
-  border-radius: 1.75rem;
-  padding: 0.4rem;
-  height: 100%;
-}
-
-.bezel--accent {
-  background: var(--saffron-wash);
-}
-
-.bezel-core {
-  background: var(--paper-raised);
-  border: 1px solid rgba(228, 220, 204, 0.6);
-  border-radius: 1.4rem;
-  height: 100%;
-}
-
-.landing-hero {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 3rem 1.5rem 5rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
+.lp-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
 }
 
-@media (min-width: 56rem) {
-  .landing-hero {
-    grid-template-columns: 1.15fr 0.85fr;
-    padding: 5rem 2rem 7rem;
-    gap: 3.5rem;
+.lp-mark {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--paper);
+}
+
+.lp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.lp-nav-links a {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgba(250, 246, 238, 0.85);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-nav-links a:hover {
+    color: var(--paper);
   }
 }
 
-.landing-eyebrow {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--saffron-text);
-  background: var(--saffron-wash);
+.lp-nav-cta {
+  border: 1px solid rgba(250, 246, 238, 0.45);
   border-radius: 999px;
-  padding: 0.35rem 0.9rem;
-  margin-bottom: 1.25rem;
+  padding: 0.45rem 1rem;
 }
 
-.landing-hero-copy h1 {
-  font-size: clamp(2.6rem, 7vw, 5.4rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  color: var(--ink);
+/* ---- Hero: one full-viewport photograph, one line ---- */
+
+.lp-hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.lp-hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.lp-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Slight overscan so the parallax drift never exposes an edge. */
+  transform-origin: center;
+}
+
+.lp-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 17, 11, 0.45) 0%,
+    rgba(23, 17, 11, 0.1) 40%,
+    rgba(23, 17, 11, 0.55) 100%
+  );
+}
+
+.lp-hero-text {
+  position: relative;
+  z-index: 1;
+  padding: 0 clamp(1.25rem, 6vw, 5rem) clamp(4rem, 12vh, 7rem);
+  max-width: 40rem;
+}
+
+.lp-hero-text h1 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--paper);
   text-wrap: balance;
 }
 
-.landing-hero-copy h1 em {
+.lp-hero-sub {
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
   font-style: italic;
-  color: var(--maroon);
+  color: rgba(250, 246, 238, 0.8);
 }
 
-.landing-hero-sub {
-  margin-top: 1.5rem;
-  font-size: 1.15rem;
-  line-height: 1.65;
-  color: var(--ink-soft);
-  max-width: 38ch;
-}
-
-.landing-hero-ctas {
-  margin-top: 2rem;
+.lp-hero-ctas {
+  margin-top: 2.25rem;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.landing-hero-asset {
+.lp-btn-light {
+  display: inline-block;
+  background: var(--paper-raised);
+  color: var(--maroon);
+  border-radius: 8px;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.95rem;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn-light:hover {
+    background: var(--paper);
+  }
+}
+
+.lp-btn-light:active {
+  background: var(--paper);
+  transform: scale(0.97);
+}
+
+.lp-link-light {
+  font-size: 0.92rem;
+  color: rgba(250, 246, 238, 0.85);
+  border-bottom: 1px solid rgba(250, 246, 238, 0.4);
+  padding-bottom: 0.1rem;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-link-light:hover {
+    color: var(--paper);
+  }
+}
+
+/* ---- Statement: one thought, centered, generous air ---- */
+
+.lp-statement {
+  min-height: 88svh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-}
-
-.landing-hero-bezel {
-  width: 100%;
-  max-width: 24rem;
-  padding: 0.6rem;
-}
-
-.landing-hero-bezel-core {
-  overflow: hidden;
-  padding: 0;
-}
-
-.landing-hero-photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: inherit;
-}
-
-.landing-photo-credit {
-  margin-top: 0.7rem;
   text-align: center;
-  font-size: 0.72rem;
+  padding: clamp(5rem, 14vh, 9rem) 1.5rem;
+}
+
+.lp-statement h2 {
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.lp-statement p {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+/* ---- Held: full-viewport photograph, pinned while lines change ---- */
+
+.lp-held {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lp-held-media {
+  position: absolute;
+  inset: 0;
+}
+
+.lp-held-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp-held-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 17, 11, 0.62);
+}
+
+.lp-held-lines {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+/* Overlap the two lines for the crossfade only when motion will
+   actually run; reduced-motion readers get them stacked and static. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-held-lines > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.lp-held-line {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.3;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+/* ---- Index: the six collections as a quiet list ---- */
+
+.lp-index {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(6rem, 16vh, 10rem) 1.5rem;
+}
+
+.lp-index-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.lp-index-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.lp-index-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.4rem 2rem;
+  padding: 1.6rem 0.25rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (min-width: 44rem) {
+  .lp-index-row {
+    grid-template-columns: minmax(14rem, 1fr) 2fr auto;
+  }
+}
+
+.lp-index-name {
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  color: var(--ink);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-index-row:hover .lp-index-name {
+    color: var(--maroon);
+  }
+}
+
+.lp-index-desc {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  grid-column: 1;
+}
+
+@media (min-width: 44rem) {
+  .lp-index-desc {
+    grid-column: auto;
+  }
+}
+
+.lp-index-count {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 0.85rem;
   color: var(--ink-faint);
 }
 
-.landing-photo-credit a {
+@media (min-width: 44rem) {
+  .lp-index-count {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.lp-index-note {
+  margin-top: 2.25rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink-faint);
+  max-width: 52ch;
+}
+
+/* ---- Close + footer ---- */
+
+.lp-close {
+  text-align: center;
+  padding: clamp(4rem, 12vh, 8rem) 1.5rem;
+}
+
+.lp-close h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 1.75rem;
+  text-wrap: balance;
+}
+
+.lp-close-ctas {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.lp-footer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.5rem;
+  text-align: center;
+  border-top: 1px solid var(--hairline);
+}
+
+.lp-footer p {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.lp-footer-credits {
+  margin-top: 0.6rem;
+  font-style: normal;
+}
+
+.lp-footer-credits a {
   color: var(--ink-faint);
   text-decoration: underline;
   text-decoration-color: var(--hairline);
@@ -1226,331 +1445,15 @@ button:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .landing-photo-credit a:hover {
+  .lp-footer-credits a:hover {
     color: var(--ink-soft);
   }
 }
 
-.landing-section {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 4.5rem 1.5rem;
-}
-
-.landing-prose {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: var(--ink-soft);
-}
-
-.landing-prose strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.landing-collections-section {
-  max-width: 76rem;
-}
-
-.landing-section-title {
-  font-size: 1.7rem;
-  letter-spacing: -0.015em;
-  color: var(--maroon);
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-/* Asymmetric bento: Ramayana (the only written collection) takes a 2x2
-   featured tile; the other five fill the remaining five cells exactly —
-   no empty cells, no six-equal-cards default. */
-.landing-bento {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 44rem) {
-  .landing-bento {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, minmax(9rem, auto));
-  }
-  .landing-collection:nth-child(1) {
-    grid-column: 1 / 3;
-    grid-row: 1 / 3;
-  }
-  .landing-collection:nth-child(2) {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .landing-collection:nth-child(3) {
-    grid-column: 3;
-    grid-row: 2;
-  }
-  .landing-collection:nth-child(4) {
-    grid-column: 1;
-    grid-row: 3;
-  }
-  .landing-collection:nth-child(5) {
-    grid-column: 2;
-    grid-row: 3;
-  }
-  .landing-collection:nth-child(6) {
-    grid-column: 3;
-    grid-row: 3;
-  }
-}
-
-.landing-collection-core {
-  padding: 1.4rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.landing-collection:nth-child(1) .landing-collection-core {
-  padding: 2rem 2.2rem;
-  justify-content: center;
-}
-
-.landing-collection-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.landing-collection-core h3 {
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.landing-collection:nth-child(1) .landing-collection-core h3 {
-  font-size: 1.6rem;
-}
-
-.landing-collection-count {
-  flex: none;
-  font-size: 0.78rem;
-  color: var(--saffron-text);
-  border: 1px solid rgba(184, 116, 26, 0.3);
-  border-radius: 999px;
-  padding: 0.15rem 0.6rem;
-}
-
-.landing-collection-core p {
-  margin-top: 0.6rem;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
-
-.landing-demo {
-  max-width: 62rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-@media (min-width: 48rem) {
-  .landing-demo {
-    grid-template-columns: 1fr 1fr;
-    gap: 3.5rem;
-  }
-}
-
-.landing-demo-bezel {
-  padding: 0.5rem;
-}
-
-.landing-demo-core {
-  padding: 1.4rem;
-}
-
-.landing-demo-core .significance {
-  margin-top: 0;
-}
-
-.landing-demo-copy h2 {
-  font-size: 1.7rem;
-  letter-spacing: -0.015em;
-  color: var(--maroon);
-  margin-bottom: 0.8rem;
-}
-
-.landing-demo-copy p {
-  color: var(--ink-soft);
-  line-height: 1.7;
-}
-
-.landing-steps {
-  max-width: 68rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  padding-top: 4.5rem;
-}
-
-@media (min-width: 48rem) {
-  .landing-steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.landing-step-core {
-  padding: 1.75rem 1.6rem;
-}
-
-.landing-step-seq {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  border: 1px solid var(--hairline);
-  color: var(--ink-faint);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
-}
-
-.landing-step-core h3 {
-  font-size: 1.1rem;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-  margin-bottom: 0.5rem;
-}
-
-.landing-step-core p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
-
-.landing-cta-band {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 5rem;
-}
-
-/* The one deliberate "color block" moment in the system: a real
-   photograph with a warm dark scrim, once per page, right before the
-   footer. Everywhere else stays on the light Paper theme; this is the
-   single, intentional exception, not a drift toward a second palette. */
-.landing-photo-band {
-  position: relative;
-  border-radius: 1.75rem;
-  overflow: hidden;
-  min-height: 22rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-size: cover;
-  background-position: 15% 40%;
-}
-
-.landing-photo-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(43, 33, 24, 0.5) 0%,
-    rgba(43, 33, 24, 0.8) 100%
-  );
-}
-
-.landing-photo-band-scrim {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: 3.5rem 2rem;
-}
-
-.landing-photo-band-scrim h2 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  letter-spacing: -0.02em;
-  color: var(--paper);
-  margin-bottom: 1.75rem;
-  text-wrap: balance;
-}
-
-.landing-cta--on-dark {
-  background: var(--paper-raised);
-  color: var(--maroon);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .landing-cta--on-dark:hover {
-    background: var(--paper);
-  }
-}
-
-.landing-cta--on-dark:active {
+/* Auth pages (Login/Signup) still use this light shell. */
+.landing {
   background: var(--paper);
-}
-
-.landing-cta--on-dark .landing-cta-icon {
-  background: rgba(122, 46, 46, 0.12);
-}
-
-.landing-photo-credit--band {
-  margin-top: 0.75rem;
-}
-
-.landing-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding-right: 0.5rem;
-}
-
-.landing-cta-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 0.95rem;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .landing-cta:hover .landing-cta-icon {
-    transform: translate(2px, -2px);
-  }
-}
-
-.landing-cta:active .landing-cta-icon {
-  transform: translate(1px, -1px);
-}
-
-.landing-footer {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 3rem 1.5rem 4rem;
-  text-align: center;
-  border-top: 1px solid var(--hairline);
-}
-
-.landing-footer p {
-  color: var(--ink-faint);
-  font-size: 0.85rem;
-  font-style: italic;
-}
-
-.landing-footer-links {
-  margin-top: 0.8rem;
-  font-style: normal;
-  display: flex;
-  gap: 0.6rem;
-  justify-content: center;
-}
-
-.landing-footer-links a {
-  color: var(--maroon);
+  min-height: 100dvh;
 }
 
 /* ---------- Auth (login / signup) ---------- */
