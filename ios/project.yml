@@ -1,0 +1,96 @@
+name: Enlightend
+options:
+  bundleIdPrefix: com.enlightend
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+targets:
+  Enlightend:
+    type: application
+    platform: iOS
+    sources:
+      - path: Enlightend
+      - path: Shared
+    dependencies:
+      - target: EnlightendWidgetExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.enlightend.app
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # Ad-hoc ("-") local signing rather than a real Apple Developer
+        # team: still needs no Apple ID configured in Xcode, but unlike
+        # the old CODE_SIGNING_ALLOWED: NO setup, it actually embeds
+        # entitlements into the built binary — required for the
+        # ContinueReadingWidget's App Group (com.apple.security.
+        # application-groups is silently dropped without any signing
+        # at all, which is what broke the widget's shared UserDefaults
+        # the first time this was wired up).
+        CODE_SIGNING_ALLOWED: YES
+        CODE_SIGNING_REQUIRED: YES
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_PREVIEWS: YES
+    entitlements:
+      path: Enlightend/Enlightend.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.enlightend.app
+    info:
+      path: Enlightend/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # The dev backend runs on http://localhost:3001 (no TLS).
+        # NSAllowsLocalNetworking permits plain HTTP to localhost/
+        # loopback without weakening ATS for any other host.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # Fraunces + Inter, used only by the redesigned Library screen
+        # (real TTFs fetched from Google Fonts, not system-substituted)
+        # — everything else in the app still uses Charter.
+        UIAppFonts:
+          - Fraunces-Regular.ttf
+          - Fraunces-Medium.ttf
+          - Fraunces-SemiBold.ttf
+          - Fraunces-MediumItalic.ttf
+          - Inter-Regular.ttf
+          - Inter-Medium.ttf
+          - Inter-SemiBold.ttf
+        # Lets the ContinueReadingWidget deep-link straight back into the
+        # app (enlightend://chapter/<id>, enlightend://story/<id>,
+        # enlightend://library) — see EnlightendApp's onOpenURL.
+        CFBundleURLTypes:
+          - CFBundleURLSchemes:
+              - enlightend
+            CFBundleURLName: com.enlightend.app
+
+  EnlightendWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: EnlightendWidget
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.enlightend.app.widget
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: YES
+        CODE_SIGNING_REQUIRED: YES
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_PREVIEWS: YES
+        SKIP_INSTALL: YES
+    entitlements:
+      path: EnlightendWidget/EnlightendWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.enlightend.app
+    info:
+      path: EnlightendWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Enlightend
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
