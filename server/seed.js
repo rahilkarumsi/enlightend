@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { openDb, DB_PATH, SCHEMA } from "./db.js";
 import { characters } from "./content/characters.js";
 import { catalog } from "./content/catalog/index.js";
@@ -23,7 +23,7 @@ async function loadContentModules() {
     .sort();
   const byId = new Map();
   for (const file of files) {
-    const mod = await import(path.join(STORIES_DIR, file));
+    const mod = await import(pathToFileURL(path.join(STORIES_DIR, file)).href);
     // Supports two module shapes: new modules export { id, chapters }
     // directly; the original 8 modules export { story: { id, ... },
     // chapters } — their extra story metadata is simply ignored, since the
@@ -54,7 +54,7 @@ async function loadQuizModules() {
     .sort();
   const byStoryId = new Map();
   for (const file of files) {
-    const mod = await import(path.join(QUIZZES_DIR, file));
+      const mod = await import(pathToFileURL(path.join(QUIZZES_DIR, file)).href);
     const { storyId, questions } = mod.default;
     if (!storyId) {
       throw new Error(`Quiz module ${file} has no storyId`);

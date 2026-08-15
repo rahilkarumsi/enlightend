@@ -54,6 +54,11 @@ final class AuthStore: ObservableObject {
         status = .signedIn(user)
     }
 
+    func updateProfile(theme: AppTheme) async throws {
+        let user = try await APIClient.shared.updateProfile(theme: theme)
+        status = .signedIn(user)
+    }
+
     func changePassword(current: String, new: String) async throws {
         try await APIClient.shared.changePassword(current: current, new: new)
     }
