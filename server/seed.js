@@ -1,0 +1,190 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { openDb, DB_PATH, SCHEMA } from "./db.js";
+import { characters } from "./content/characters.js";
+import { catalog } from "./content/catalog/index.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const STORIES_DIR = path.join(__dirname, "content", "stories");
+
+// Load every written content module (server/content/stories/*.js). Each one
+// exports { id, chapters }. The catalog (server/content/catalog/) is the
+// single source of truth for story metadata (title, epic, section,
+// description, ...); a content module supplies ONLY chapters for the
+// catalog entry with the matching id. A catalog entry with no matching
+// module is simply seeded with zero chapters — a story the app knows about
+// but hasn't written yet ("planned").
+async function loadContentModules() {
+  const files = fs
+    .readdirSync(STORIES_DIR)
+    .filter((f) => f.endsWith(".js"))
+    .sort();
+  const byId = new Map();
+  for (const file of files) {
+    const mod = await import(path.join(STORIES_DIR, file));
+    // Supports two module shapes: new modules export { id, chapters }
+    // directly; the original 8 modules export { story: { id, ... },
+    // chapters } — their extra story metadata is simply ignored, since the
+    // catalog is authoritative for metadata.
+    const id = mod.default.id ?? mod.default.story?.id;
+    const { chapters } = mod.default;
+    if (!id) {
+      throw new Error(`Content module ${file} has no id (checked .id and .story.id)`);
+    }
+    if (byId.has(id)) {
+      throw new Error(`Duplicate content module id "${id}" (${file})`);
+    }
+    byId.set(id, chapters);
+  }
+  return byId;
+}
+
+// Recreate the database from scratch so seeding is idempotent — but carry
+// reading progress and any manually-set "reviewed" status over, so
+// re-seeding content doesn't erase the user's place or lose review work.
+let saved = { progress: [], lastRead: [], days: [], reviewed: new Set() };
+if (fs.existsSync(DB_PATH)) {
+  try {
+    const old = openDb();
+    saved.progress = old.prepare("SELECT * FROM reading_progress").all();
+    saved.lastRead = old.prepare("SELECT * FROM last_read").all();
+    saved.days = old.prepare("SELECT * FROM reading_days").all();
+    saved.reviewed = new Set(
+      old
+        .prepare("SELECT id FROM stories WHERE content_status = 'reviewed'")
+        .all()
+        .map((r) => r.id),
+    );
+    old.close();
+  } catch {
+    // Old DB predates some tables/columns; whatever was read survives, the rest resets.
+  }
+  fs.unlinkSync(DB_PATH);
+}
+
+const contentById = await loadContentModules();
+
+const db = openDb();
+db.exec(SCHEMA);
+
+const insertStory = db.prepare(
+  `INSERT INTO stories (id, title, epic, section, section_sequence, source_attribution, sequence, description, content_status, review_flag)
+   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+);
+const insertChapter = db.prepare(
+  `INSERT INTO chapters (id, story_id, title, sequence, recap, body, significance)
+   VALUES (?, ?, ?, ?, ?, ?, ?)`,
+);
+const insertCharacter = db.prepare(
+  `INSERT INTO characters (id, name, aliases, role, dharma, bio, related_character_ids)
+   VALUES (?, ?, ?, ?, ?, ?, ?)`,
+);
+const insertStoryCharacter = db.prepare(
+  "INSERT OR IGNORE INTO story_characters (story_id, character_id) VALUES (?, ?)",
+);
+
+const characterIds = new Set();
+for (const c of characters) {
+  characterIds.add(c.id);
+  insertCharacter.run(
+    c.id,
+    c.name,
+    JSON.stringify(c.aliases ?? []),
+    c.role,
+    c.dharma,
+    c.bio,
+    JSON.stringify(c.relatedCharacterIds ?? []),
+  );
+}
+
+let chapterCount = 0;
+let generatedCount = 0;
+let plannedCount = 0;
+const catalogIds = new Set();
+
+for (const story of catalog) {
+  if (catalogIds.has(story.id)) {
+    throw new Error(`Duplicate catalog story id "${story.id}"`);
+  }
+  catalogIds.add(story.id);
+
+  const chapters = contentById.get(story.id) ?? [];
+  const status = saved.reviewed.has(story.id)
+    ? "reviewed"
+    : chapters.length > 0
+      ? "generated"
+      : "planned";
+  if (status === "planned") plannedCount++;
+  else generatedCount++;
+
+  insertStory.run(
+    story.id,
+    story.title,
+    story.epic,
+    story.section ?? "",
+    story.sectionSequence ?? 0,
+    story.sourceAttribution,
+    story.sequence,
+    story.description,
+    status,
+    story.reviewFlag ?? null,
+  );
+
+  for (const characterId of story.characterIds ?? []) {
+    if (!characterIds.has(characterId)) {
+      console.warn(`  ! ${story.id}: unknown characterId "${characterId}" (skipped)`);
+      continue;
+    }
+    insertStoryCharacter.run(story.id, characterId);
+  }
+
+  chapters.forEach((ch, i) => {
+    insertChapter.run(
+      `${story.id}--${i + 1}`,
+      story.id,
+      ch.title,
+      i + 1,
+      ch.recap ?? null,
+      ch.body.trim(),
+      ch.significance.trim(),
+    );
+    chapterCount++;
+  });
+}
+
+// Content modules with no matching catalog entry would silently vanish from
+// the app, so fail loudly instead.
+for (const id of contentById.keys()) {
+  if (!catalogIds.has(id)) {
+    throw new Error(
+      `Content module "${id}" has no matching catalog entry — add it to server/content/catalog/.`,
+    );
+  }
+}
+
+// Restore progress rows whose chapters/stories still exist.
+const chapterExists = db.prepare("SELECT 1 FROM chapters WHERE id = ?");
+for (const row of saved.progress) {
+  if (!chapterExists.get(row.chapter_id)) continue;
+  db.prepare(
+    "INSERT INTO reading_progress (user_id, chapter_id, opened_at, completed_at) VALUES (?, ?, ?, ?)",
+  ).run(row.user_id, row.chapter_id, row.opened_at, row.completed_at);
+}
+for (const row of saved.lastRead) {
+  if (!chapterExists.get(row.chapter_id)) continue;
+  db.prepare(
+    "INSERT INTO last_read (user_id, story_id, chapter_id, updated_at) VALUES (?, ?, ?, ?)",
+  ).run(row.user_id, row.story_id, row.chapter_id, row.updated_at);
+}
+for (const row of saved.days) {
+  db.prepare("INSERT INTO reading_days (user_id, day) VALUES (?, ?)").run(
+    row.user_id,
+    row.day,
+  );
+}
+
+console.log(
+  `Seeded ${catalog.length} stories (${generatedCount} with content, ${plannedCount} planned), ` +
+    `${chapterCount} chapters, ${characters.length} characters -> ${DB_PATH}`,
+);
