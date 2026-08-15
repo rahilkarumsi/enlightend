@@ -1,3 +1,11 @@
+export interface User {
+  id: string;
+  email: string;
+  displayName: string;
+  avatar: string;
+  createdAt: string;
+}
+
 export interface StoryProgress {
   totalChapters: number;
   openedChapters: number;
