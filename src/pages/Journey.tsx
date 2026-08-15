@@ -28,20 +28,60 @@ export default function Journey() {
   }, []);
 
   if (error)
-    return <div className="page status">Could not reach the library.</div>;
-  if (!journey) return <div className="page status">Loading…</div>;
+    return (
+      <div className="page status status--error enter">
+        Could not reach the library.
+      </div>
+    );
+  if (!journey)
+    return (
+      <div className="page" role="status" aria-busy="true">
+        <span className="sr-only">Loading your journey…</span>
+        <div aria-hidden="true">
+          <div style={{ textAlign: "center", padding: "2rem 0 1.5rem" }}>
+            <div className="skel skel-title" style={{ width: "10rem" }} />
+          </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: "1rem",
+              padding: "1.2rem 0",
+              borderTop: "1px solid var(--hairline)",
+              borderBottom: "1px solid var(--hairline)",
+            }}
+          >
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div
+                key={i}
+                className="skel skel-line"
+                style={{ width: "5rem", height: "2rem" }}
+              />
+            ))}
+          </div>
+          <div
+            className="journey-grid"
+            style={{ marginTop: "2.2rem" }}
+          >
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="skel skel-block" style={{ height: "4.4rem" }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
 
   const { summary } = journey;
   const hasBegun = summary.storiesCompleted + summary.storiesInProgress > 0;
 
   return (
     <div className="page">
-      <header className="journey-header">
+      <header className="journey-header enter">
         <h1>My Journey</h1>
         <p className="app-subtitle">Your path through the tradition so far</p>
       </header>
 
-      <section className="journey-summary">
+      <section className="journey-summary enter">
         <div className="journey-stat">
           <div className="journey-stat-value">{summary.storiesCompleted}</div>
           <div className="journey-stat-label">
@@ -93,7 +133,7 @@ export default function Journey() {
               {section.section && (
                 <h3 className="journey-section-title">{section.section}</h3>
               )}
-              <ul className="journey-grid">
+              <ul className="journey-grid enter-stagger">
                 {section.stories.map((story) => (
                   <li key={story.id}>
                     <Link

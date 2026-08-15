@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-21T04:44:22Z",
+  "generatedAt": "2026-07-21T05:10:00Z",
   "title": "Design System: enlightend",
   "extensions": {
     "colorMeta": {
@@ -74,7 +74,14 @@
     },
     "shadows": [],
     "motion": [
-      { "name": "border-hover", "value": "border-color 120ms ease", "purpose": "The system's only interactive transition: hairline border shifts to saffron on hover/active for cards." }
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Default curve: entrances, exits, hover, and press feedback." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Reserved for on-screen movement (unused today; nothing currently repositions)." },
+      { "name": "duration-press", "value": "130ms", "purpose": "Button/card :active scale feedback." },
+      { "name": "duration-fast", "value": "180ms", "purpose": "Hover and color-swap transitions (border, background, text color)." },
+      { "name": "duration-base", "value": "220ms", "purpose": "General-purpose transitions." },
+      { "name": "duration-entrance", "value": "260ms", "purpose": "Page-header and list-item entrance (.enter / .enter-stagger)." },
+      { "name": "reader-fade", "value": "150ms ease-out, opacity only", "purpose": "Chapter-to-chapter transition — deliberately the shortest, subtlest motion in the system since it repeats tens of times per session." },
+      { "name": "skeleton-pulse", "value": "1.6s ease-in-out infinite, opacity 0.5<->1", "purpose": "Loading-state placeholder blocks, shaped like the real content." }
     ],
     "breakpoints": [
       { "name": "reader-row", "value": "30rem" }
@@ -87,7 +94,7 @@
       "refersTo": "button-primary",
       "description": "Main call-to-action — continue reading, next chapter.",
       "html": "<button class=\"ds-btn-primary\">Continue Reading</button>",
-      "css": ".ds-btn-primary { background: #7a2e2e; color: #ffffff; padding: 0.7rem 1.3rem; font-size: 0.95rem; border: none; border-radius: 8px; text-align: center; transition: background 120ms ease; } .ds-btn-primary:hover, .ds-btn-primary:focus-visible { background: #5f2323; outline: none; } .ds-btn-primary:focus-visible { box-shadow: 0 0 0 2px #faf6ee, 0 0 0 4px #7a2e2e; }"
+      "css": ".ds-btn-primary { background: #7a2e2e; color: #ffffff; padding: 0.7rem 1.3rem; font-size: 0.95rem; border: none; border-radius: 8px; text-align: center; transition: background-color 180ms cubic-bezier(0.23,1,0.32,1), transform 130ms cubic-bezier(0.23,1,0.32,1); } @media (hover: hover) { .ds-btn-primary:hover { background: #5f2323; } } .ds-btn-primary:active { background: #5f2323; transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #b8741a; outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
@@ -95,7 +102,7 @@
       "refersTo": "button-secondary",
       "description": "Fallback action beside a primary button — e.g. back to story.",
       "html": "<button class=\"ds-btn-secondary\">Back to Story</button>",
-      "css": ".ds-btn-secondary { background: #ffffff; color: #7a2e2e; border: 1px solid #e4dccc; border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.9rem; transition: border-color 120ms ease; } .ds-btn-secondary:hover, .ds-btn-secondary:focus-visible { border-color: #b8741a; outline: none; }"
+      "css": ".ds-btn-secondary { background: #ffffff; color: #7a2e2e; border: 1px solid #e4dccc; border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.9rem; transition: border-color 180ms cubic-bezier(0.23,1,0.32,1), transform 130ms cubic-bezier(0.23,1,0.32,1); } @media (hover: hover) { .ds-btn-secondary:hover { border-color: #b8741a; } } .ds-btn-secondary:active { border-color: #b8741a; transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid #b8741a; outline-offset: 2px; }"
     },
     {
       "name": "Chip",
@@ -103,7 +110,7 @@
       "refersTo": "chip",
       "description": "Character tag, used on Character and Story detail pages.",
       "html": "<span class=\"ds-chip\">Hanuman</span>",
-      "css": ".ds-chip { display: inline-block; border: 1px solid #e4dccc; background: #ffffff; border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.88rem; color: #7a2e2e; }"
+      "css": ".ds-chip { display: inline-block; border: 1px solid #e4dccc; background: #ffffff; border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.88rem; color: #7a2e2e; transition: border-color 180ms cubic-bezier(0.23,1,0.32,1), transform 130ms cubic-bezier(0.23,1,0.32,1); } @media (hover: hover) { .ds-chip:hover { border-color: #b8741a; } } .ds-chip:active { border-color: #b8741a; transform: scale(0.96); } .ds-chip:focus-visible { outline: 2px solid #b8741a; outline-offset: 2px; }"
     },
     {
       "name": "Story Card",
@@ -111,7 +118,7 @@
       "refersTo": "story-card",
       "description": "Library list item — sequence number, epic label, title, description, progress.",
       "html": "<a class=\"ds-story-card\" href=\"#\"><span class=\"ds-story-card-seq\">3</span><span class=\"ds-story-card-main\"><span class=\"ds-story-card-epic\">Ramayana</span><span class=\"ds-story-card-title\">The Abduction of Sita</span><span class=\"ds-story-card-desc\">Ravana's deception and Sita's captivity in Lanka.</span></span></a>",
-      "css": ".ds-story-card { display: flex; gap: 0.9rem; background: #ffffff; border: 1px solid #e4dccc; border-radius: 10px; padding: 1rem 1.1rem; text-decoration: none; transition: border-color 120ms ease; } .ds-story-card:hover, .ds-story-card:focus-visible { border-color: #b8741a; outline: none; } .ds-story-card-seq { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid #e4dccc; color: #9c8d7c; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-family: Charter, Georgia, serif; } .ds-story-card-main { display: flex; flex-direction: column; min-width: 0; font-family: Charter, Georgia, serif; color: #2b2118; } .ds-story-card-epic { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: #b8741a; margin-bottom: 0.15rem; } .ds-story-card-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; } .ds-story-card-desc { margin-top: 0.3rem; font-size: 0.9rem; color: #6b5d4f; }"
+      "css": ".ds-story-card { display: flex; gap: 0.9rem; background: #ffffff; border: 1px solid #e4dccc; border-radius: 10px; padding: 1rem 1.1rem; text-decoration: none; transition: border-color 180ms cubic-bezier(0.23,1,0.32,1), transform 130ms cubic-bezier(0.23,1,0.32,1); } @media (hover: hover) { .ds-story-card:hover { border-color: #b8741a; } } .ds-story-card:active { border-color: #b8741a; transform: scale(0.985); } .ds-story-card:focus-visible { outline: 2px solid #b8741a; outline-offset: 2px; } .ds-story-card-seq { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid #e4dccc; color: #9c8d7c; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-family: Charter, Georgia, serif; } .ds-story-card-main { display: flex; flex-direction: column; min-width: 0; font-family: Charter, Georgia, serif; color: #2b2118; } .ds-story-card-epic { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: #b8741a; margin-bottom: 0.15rem; } .ds-story-card-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; } .ds-story-card-desc { margin-top: 0.3rem; font-size: 0.9rem; color: #6b5d4f; }"
     },
     {
       "name": "Significance Callout",
@@ -119,7 +126,7 @@
       "refersTo": "significance",
       "description": "Signature component — the dharmic/spiritual meaning section attached to every written chapter. Never reused for non-significance content.",
       "html": "<section class=\"ds-significance\"><span class=\"ds-significance-heading\">Significance</span><p class=\"ds-significance-body\">Hanuman's leap embodies the truth that devotion, not strength alone, moves mountains.</p></section>",
-      "css": ".ds-significance { background: #f7ecd9; border-left: 4px solid #b8741a; border-radius: 0 10px 10px 0; padding: 1.2rem 1.3rem; font-family: Charter, Georgia, serif; } .ds-significance-heading { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: #b8741a; margin-bottom: 0.6rem; } .ds-significance-body { font-size: 0.97rem; line-height: 1.7; color: #2b2118; }"
+      "css": ".ds-significance { background: #f7ecd9; border: 1px solid rgba(184,116,26,0.3); border-radius: 10px; padding: 1.2rem 1.3rem; font-family: Charter, Georgia, serif; } .ds-significance-heading { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: #b8741a; margin-bottom: 0.6rem; } .ds-significance-body { font-size: 0.97rem; line-height: 1.7; color: #2b2118; }"
     },
     {
       "name": "Nav Link",
@@ -127,7 +134,7 @@
       "refersTo": "nav-link",
       "description": "Top sticky nav item, default and active state.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Library</a><a class=\"ds-nav-link\" href=\"#\">My Journey</a></nav>",
-      "css": ".ds-nav { display: flex; justify-content: center; gap: 1.75rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid #e4dccc; background: #faf6ee; } .ds-nav-link { font-family: Charter, Georgia, serif; font-size: 0.88rem; letter-spacing: 0.04em; color: #6b5d4f; text-decoration: none; padding-bottom: 0.1rem; border-bottom: 2px solid transparent; } .ds-nav-link--active { color: #7a2e2e; border-bottom-color: #b8741a; }"
+      "css": ".ds-nav { display: flex; justify-content: center; gap: 1.75rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid #e4dccc; background: #faf6ee; } .ds-nav-link { font-family: Charter, Georgia, serif; font-size: 0.88rem; letter-spacing: 0.04em; color: #6b5d4f; text-decoration: none; padding-bottom: 0.1rem; border-bottom: 2px solid transparent; transition: color 180ms cubic-bezier(0.23,1,0.32,1), border-color 180ms cubic-bezier(0.23,1,0.32,1); } .ds-nav-link--active { color: #7a2e2e; border-bottom-color: #b8741a; } .ds-nav-link:focus-visible { outline: 2px solid #b8741a; outline-offset: 2px; border-radius: 4px; }"
     },
     {
       "name": "Progress Bar",
@@ -135,7 +142,15 @@
       "refersTo": "progress-track",
       "description": "Chapter-progress indicator on story cards.",
       "html": "<div class=\"ds-progress-track\"><div class=\"ds-progress-fill\" style=\"width: 60%\"></div></div>",
-      "css": ".ds-progress-track { max-width: 10rem; height: 4px; border-radius: 2px; background: #e4dccc; overflow: hidden; } .ds-progress-fill { height: 100%; background: #7a2e2e; border-radius: 2px; }"
+      "css": ".ds-progress-track { max-width: 10rem; height: 4px; border-radius: 2px; background: #e4dccc; overflow: hidden; } .ds-progress-fill { height: 100%; background: #7a2e2e; border-radius: 2px; transition: width 260ms cubic-bezier(0.23,1,0.32,1); }"
+    },
+    {
+      "name": "Skeleton Loader",
+      "kind": "custom",
+      "refersTo": "skel",
+      "description": "Content-shaped loading placeholder used on every page instead of a bare 'Loading…' line or spinner.",
+      "html": "<div role=\"status\" aria-busy=\"true\"><span class=\"ds-sr-only\">Loading…</span><div class=\"ds-skel\" style=\"height:1.9rem;width:60%;margin:0 auto\"></div><div class=\"ds-skel\" style=\"height:5.4rem;margin-top:1rem\"></div></div>",
+      "css": ".ds-skel { background: #e4dccc; border-radius: 6px; animation: ds-skel-pulse 1.6s cubic-bezier(0.77,0,0.175,1) infinite; } @keyframes ds-skel-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } } .ds-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }"
     }
   ],
   "narrative": {
@@ -145,30 +160,38 @@
       "One serif typeface for the entire system — no display/body split, no sans-serif anywhere",
       "Flat by design: zero shadows, all depth from background tone and 1px hairlines",
       "Two named accents (maroon \"ink\", saffron \"marigold\") used with restraint, never both at full saturation on the same element",
-      "A single signature pattern — the left-bordered, saffron-washed \"significance\" callout — reserved for the app's core promise",
-      "Muted, dashed, or reduced-opacity treatments for not-yet-written content, so the full catalog stays visible"
+      "A single signature pattern — the warm-filled, quietly bordered \"significance\" callout — reserved for the app's core promise",
+      "Muted, dashed, or reduced-opacity treatments for not-yet-written content, so the full catalog stays visible",
+      "Every pressable element gets focus-visible, hover (mouse-gated), and press-scale states built on two custom cubic-bezier curves, all under 300ms",
+      "Motion frequency scales inversely with how often it's seen: full entrances on per-navigation pages, a bare 150ms opacity fade on the chapter reader"
     ],
     "rules": [
       { "name": "The Two-Accent Rule", "body": "Only maroon and saffron ever carry color. No third hue enters the palette. A new state is expressed as an opacity or tone shift of these two, never a new hue.", "section": "colors" },
       { "name": "The No-Shadow Rule", "body": "box-shadow does not appear anywhere in this system. Every surface distinction is a background-tone step plus a 1px Hairline border.", "section": "elevation" },
       { "name": "The One-Face Rule", "body": "Every size in the type scale is Charter. Introducing a sans-serif or a second display face would break the single well-set book feeling.", "section": "typography" },
       { "name": "The First-Letter Rule", "body": "The first paragraph of every chapter's narrative gets a 3.1em drop cap in Maroon — the one decorative typographic flourish, reserved for that single moment.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "No box-shadow declarations anywhere. If a component needs to signal interactivity, animate border-color toward Saffron.", "section": "elevation" }
+      { "name": "The Flat-By-Default Rule", "body": "No box-shadow declarations anywhere. If a component needs to signal interactivity, animate border-color toward Saffron plus a subtle :active scale.", "section": "elevation" },
+      { "name": "The No-Stripe Rule", "body": "Never use a colored border-left/border-right as a callout or card-state accent. Significance content is marked by warm fill and a quiet full border; 'in progress' state is a persistent full Saffron border, not a one-edge stripe.", "section": "elevation" },
+      { "name": "The Frequency Rule", "body": "The more often a user sees a transition, the shorter and subtler it must be. Per-navigation pages (Home, Story, Character, Journey) get a full 260ms fade-and-rise entrance; the chapter reader, seen tens of times per session, gets only a 150ms opacity fade.", "section": "elevation" }
     ],
     "dos": [
       "Do keep every surface distinction to a tone step (Paper/Paper Raised/Marigold Wash) plus a 1px Hairline border.",
-      "Do reserve the Marigold Wash + Saffron-left-border treatment exclusively for significance/dharma content.",
+      "Do reserve the Marigold Wash treatment exclusively for significance/dharma content.",
       "Do keep 'planned' content visible at reduced opacity and dashed borders rather than hiding it.",
       "Do use Charter for every text role, from the 2rem display title down to 0.72rem labels.",
-      "Do keep hover/active feedback to a color swap at 120ms ease — no transform, no shadow."
+      "Do pair every hover with a focus-visible equivalent and every card/button with a subtle :active press scale (0.96-0.985), built on the two custom cubic-bezier curves, always under 300ms, never ease-in.",
+      "Do show skeleton placeholders shaped like the real content while loading, with aria-busy and a visually-hidden status label.",
+      "Do scale motion down on high-frequency actions — chapter-to-chapter navigation gets a 150ms opacity-only fade, not a full entrance."
     ],
     "donts": [
       "Don't introduce a third accent hue.",
       "Don't add box-shadow anywhere.",
+      "Don't use a colored border-left/border-right stripe as a callout or card-state accent — this was the system's one early misstep, since fixed on the significance callout and the 'in progress' journey card.",
       "Don't turn this into a gamified habit tracker — no streaks, badges, confetti, or achievement mechanics.",
       "Don't use the soft-gradient, pastel-card, stock-calm aesthetic of a generic meditation/wellness app.",
       "Don't flatten the catalog into a dense, uniform card grid the way a news/blog feed would.",
       "Don't stack uppercase-tracked labels above every section as a repeating marketing eyebrow.",
+      "Don't leave a :hover rule ungated by @media (hover: hover) — it sticks on screen after a touch tap.",
       "Don't use the current public/favicon.svg (a generic purple abstract mark) as a brand reference — it predates this design system."
     ]
   }
