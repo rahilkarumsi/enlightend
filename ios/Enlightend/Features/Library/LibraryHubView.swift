@@ -160,7 +160,11 @@ struct LibraryHubView: View {
                             case .about:
                                 AboutView(stories: stories ?? [])
                             case .tour:
-                                EmptyView() // Handled by overlay instead
+                                Color.clear.onAppear {
+                                    UserDefaults.hasCompletedTour = false
+                                    showTour = true
+                                    navPath.removeLast()
+                                }
                             }
                         }
         }
