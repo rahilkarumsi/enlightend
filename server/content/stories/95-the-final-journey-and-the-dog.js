@@ -1,0 +1,44 @@
+// DRAFT — first-draft retelling based on Vyasa's Mahabharata
+// (Mahaprasthanika Parva and Svargarohana Parva). For human review
+// before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "the-final-journey-and-the-dog",
+  chapters: [
+    {
+      title: "The Long Walk",
+      body: `Many years passed after Bhishma's teaching and Yudhishthira's coronation — years the tradition credits as a long and genuinely just reign, the kingdom governed with exactly the care his grandfather's final counsel had asked of him. But a king's life, even one this well lived, does not extend forever, and when word reached the Pandavas of Krishna's own death — the fulfillment, this library's readers already know, of the curse Gandhari had spoken over a field of the dead — Yudhishthira understood that the age their whole lives had belonged to was ending, and that the time had come to set down the throne themselves.
+
+He crowned Parikshit, Abhimanyu's son and the last surviving heir of their line, as king in his place, and the five brothers, together with Draupadi, set out from the capital on foot, dressed in the simple garments of renunciants, walking north toward the Himalayas on what the tradition calls the Mahaprasthanika — the great final journey, undertaken not as pilgrimage with a destination to return from but as a walk toward death itself, entered into deliberately rather than awaited passively in a palace.
+
+A dog joined them somewhere along the road, unbidden and unexplained, falling into step behind the six travelers and staying with them mile after mile through terrain that grew harder and colder the further north they walked. No one had invited the animal, and no one turned it away; it simply became part of the company, walking the same punishing road the six renunciants had chosen, asking nothing and offered nothing beyond its own continued presence at their heels.`,
+      significance: `The Mahaprasthanika's deliberate framing — a walk chosen and entered into consciously rather than death simply arriving in its own time — extends the same discipline this library has already watched Bhishma model on his bed of arrows: even the ending of a life, in this tradition's moral imagination, can be an act of will and preparation rather than something merely endured when it finally comes.
+
+The dog's unexplained arrival, accepted without question by six people about to walk toward their own deaths, plants a quiet detail the tradition will not resolve until the journey's very end — an ordinary companion, asking nothing, whose presence will turn out to matter more than anything else on the entire road north.`,
+    },
+    {
+      title: "Falling by the Road",
+      recap: "Having renounced the throne to Parikshit, the five Pandavas and Draupadi have set out walking toward the Himalayas and death, a dog joining them unbidden along the way.",
+      body: `One by one, as the company walked further into terrain that tested each of them differently, the travelers began to fall — and the tradition holds that the order in which they fell was never arbitrary, each departure tied to some particular attachment or flaw that had, in the end, weighed more than the others. Draupadi fell first, and Yudhishthira, asked by his brothers why, answered that her heart had favored Arjuna above her other husbands, a partiality carried quietly across a marriage meant to hold all five equally. Sahadeva fell next, weighed down, Yudhishthira said, by pride in his own wisdom. Nakula followed, undone by pride in his own beauty. Arjuna fell after him, for a boast once made that he could destroy all his enemies in a single day, a claim the tradition holds as arrogance regardless of how nearly he had lived up to it. Bhima fell last among the five brothers, brought down by pride in his own strength and by a weakness for food that had shadowed him since childhood.
+
+Yudhishthira did not look back for any of them. He walked on, the tradition insists without cruelty in the choice but with the same unwavering discipline that had carried him through every other trial of his life, understanding that grief for the fallen, however genuine, was not what this particular road asked of him. Only the dog remained beside him, matching his pace mile after mile, as Yudhishthira alone among the six original travelers reached, at last, the gate of heaven itself, still walking in his own living body rather than arriving there as most souls do, through death first and a body left behind.
+
+Indra himself met him at the gate and welcomed him in — but the invitation came with a condition Yudhishthira had not expected and would not simply accept: heaven, Indra told him, had no place for the dog. It was an animal, however loyal, and its presence at the threshold of paradise was not something even a king's accumulated merit could extend to it.`,
+      significance: `The specific flaw named for each fallen companion is the tradition's final verdict on a lifetime's worth of character already established across this entire library's telling of the Mahabharata — Draupadi's favoritism, Arjuna's pride in his own unmatched skill, Bhima's appetite, each flaw small against the scale of everything else these figures accomplished, and each one, the tradition insists, still mattering enough to cost them the unbroken journey Yudhishthira alone completes.
+
+That Yudhishthira does not grieve visibly or turn back for any of his fallen family is not offered as coldness but as the same total discipline this library has watched him practice since his youth — a king whose entire character has been defined by doing exactly what a difficult duty required, whatever it cost him personally, right up to the final test still waiting at heaven's own threshold.`,
+    },
+    {
+      title: "The One Who Would Not Leave the Dog",
+      recap: "Having walked the entire Mahaprasthanika alone but for a loyal dog, after his brothers and Draupadi fell one by one along the way, Yudhishthira has reached heaven's gate — where Indra tells him the dog cannot enter.",
+      body: `Yudhishthira refused. He told Indra, king of the gods, standing at the very threshold of the paradise his entire life's dharma had earned him, that he would not abandon a companion who had walked the whole punishing road at his side, asking nothing, offering only loyalty that had not wavered for a single mile. Heaven without the dog, he said, was not heaven he was willing to enter — he would rather turn away from paradise itself than complete his own reward by discarding the one being who had never once left him.
+
+It was, the tradition holds, the last and in some ways the most demanding test of Yudhishthira's entire life, arriving at the exact moment every other test seemed to have already been passed. The dog, at Yudhishthira's refusal, transformed before him into Dharma himself — the god of righteousness, revealed at last as the true father this library's readers already know fathered Yudhishthira through Kunti's mantra, who had walked the entire road disguised as an animal specifically to see whether his son's commitment to right conduct would hold even here, at the threshold of the one reward that might have tempted him to set it aside.
+
+Yudhishthira, having refused to abandon loyalty even for heaven, was welcomed in exactly as Indra had originally offered — his final test not a trap that punished his integrity but a confirmation that the integrity was genuine all the way through, tested one last time precisely because it was the one quality his whole life had been organized around proving. He entered heaven in his own living body, the tradition holds, the only one of the six travelers to complete the Mahaprasthanika without dying along the way — not because he was without flaw, but because the one flaw a lifetime's testing could never find in him was a willingness to abandon someone who depended on him.`,
+      significance: `That the final test is built around a dog rather than a grander trial matches this tradition's frequent, insistence that ultimate character reveals itself in exactly the moments least likely to be noticed or rewarded — Yudhishthira has no reason to expect that his loyalty to an unexplained animal is being watched or measured, which is precisely what makes his refusal the truest evidence available of who he actually is underneath every more visible test he has already passed.
+
+Dharma's disguise as the dog closes a circle this library's readers have watched from Yudhishthira's very birth: the god of righteousness fathered him, and the god of righteousness accompanies him, unrecognized, all the way to his life's final threshold, confirming in the last possible moment that the son had, across a lifetime of grief, compromise, and hard-won kingship, never actually stopped being what his own name had always promised he would be.`,
+    },
+  ],
+};

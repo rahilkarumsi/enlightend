@@ -10,6 +10,7 @@ import Login from "./pages/Login.tsx";
 import Signup from "./pages/Signup.tsx";
 import Profile from "./pages/Profile.tsx";
 import Home from "./pages/Home.tsx";
+import CollectionDetail from "./pages/CollectionDetail.tsx";
 import StoryDetail from "./pages/StoryDetail.tsx";
 import ChapterReader from "./pages/ChapterReader.tsx";
 import CharacterPage from "./pages/CharacterPage.tsx";
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
         element: <App />,
         children: [
           { path: "/", element: <Home /> },
+          { path: "/library/:epicSlug", element: <CollectionDetail /> },
           { path: "/journey", element: <Journey /> },
           { path: "/quizzes", element: <Quizzes /> },
           { path: "/quizzes/:storyId", element: <Quiz /> },

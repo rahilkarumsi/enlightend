@@ -340,6 +340,14 @@
       "css": ".ds-avatar-option { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid #e4dccc; background: #ffffff; font-size: 1.3rem; transition: border-color 180ms cubic-bezier(0.23,1,0.32,1), transform 130ms cubic-bezier(0.23,1,0.32,1); } .ds-avatar-option--selected { border-color: #b8741a; border-width: 1.5px; background: #f7ecd9; } @media (hover: hover) { .ds-avatar-option:hover { border-color: #b8741a; } } .ds-avatar-option:active { transform: scale(0.94); }"
     },
     {
+      "name": "Chat Widget",
+      "kind": "custom",
+      "refersTo": "chat-widget",
+      "description": "The one persistent overlay in the app: a floating diya (🪔) toggle, bottom-right, present on every authenticated page. Opens a panel in place (no navigation). Assistant bubbles are plain paper-raised with a hairline border; the reader's own bubbles stay literal Maroon with white text in both themes (the .button-primary exception — full Saffron under white text falls short of 4.5:1). Below ~26rem the panel goes full-height, flush to the top with no radius on the top corners, rather than a small anchored box.",
+      "html": "<div class=\"ds-chat-widget\"><button class=\"ds-chat-toggle\">🪔</button></div>",
+      "css": ".ds-chat-toggle { width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #ffffff; border: 1px solid #e4dccc; font-size: 1.4rem; } .ds-chat-bubble-user { background: #7a2e2e; color: #fff; border-radius: 10px; padding: 0.6rem 0.85rem; } .ds-chat-bubble-assistant { background: #faf6ee; border: 1px solid #e4dccc; border-radius: 10px; padding: 0.6rem 0.85rem; }"
+    },
+    {
       "name": "Atmospheric Hero",
       "kind": "custom",
       "refersTo": "lp-hero",
@@ -354,6 +362,22 @@
       "description": "Landing-only pinned moment: a full-viewport photograph (public/images/temple-band.jpg, swappable) whose top and bottom edges dissolve into the Kajal ground; two centered serif lines exchange while the section pins for ~1.6 viewports and the image slowly zooms 1 to 1.08. Under reduced motion nothing pins and both lines sit stacked, visible.",
       "html": "<section class=\"ds-lp-held\"><img src=\"/images/temple-band.jpg\" alt=\"\" /><div class=\"ds-lp-held-lines\"><p>Every chapter is told twice.</p><p>Once as story, once as meaning.</p></div></section>",
       "css": ".ds-lp-held { position: relative; min-height: 100dvh; display: flex; align-items: center; justify-content: center; overflow: hidden; } .ds-lp-held img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .ds-lp-held::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,11,0.95) 0%, rgba(23,17,11,0.62) 15%, rgba(23,17,11,0.62) 85%, rgba(23,17,11,0.95) 100%); } .ds-lp-held-lines { position: relative; z-index: 1; display: grid; gap: 1.25rem; text-align: center; font-family: Charter, Georgia, serif; } .ds-lp-held-lines p { font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.3; color: #faf6ee; }"
+    },
+    {
+      "name": "Proof Section",
+      "kind": "custom",
+      "refersTo": "lp-proof",
+      "description": "Landing-only, no photograph: a real excerpt from a written chapter (\"What happened\") sits above the app's real .significance callout, re-skinned for the Kajal ground (background #3d2810, the dark theme's saffron-wash value, hardcoded here since Landing sits outside the token system) rather than invented copy. The two small labels perform the Positioning line literally. A citation names the source chapter and states it is unedited.",
+      "html": "<section class=\"ds-lp-proof\"><p class=\"ds-lp-proof-kicker\">What happened</p><p class=\"ds-lp-proof-quote\">\"...\"</p><div class=\"ds-lp-proof-sig\"><p class=\"ds-lp-proof-kicker ds-lp-proof-kicker--saffron\">Why it matters</p><p>...</p></div><p class=\"ds-lp-proof-citation\">From a real chapter title, unedited.</p></section>",
+      "css": ".ds-lp-proof-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(250,246,238,0.55); } .ds-lp-proof-kicker--saffron { color: #b8741a; } .ds-lp-proof-quote { font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-style: italic; line-height: 1.6; color: rgba(250,246,238,0.88); } .ds-lp-proof-sig { margin-top: 2.25rem; background: #3d2810; border: 1px solid rgba(184,116,26,0.35); border-radius: 10px; padding: 1.3rem 1.4rem; font-family: Charter, Georgia, serif; } .ds-lp-proof-citation { margin-top: 1.5rem; font-size: 0.85rem; font-style: italic; color: rgba(250,246,238,0.5); }"
+    },
+    {
+      "name": "Invite Section",
+      "kind": "custom",
+      "refersTo": "lp-invite",
+      "description": "Landing-only: a short, direct, second-person address to a reader who may not know any of these stories yet, drawn from PRODUCT.md's Users note (fragments half-remembered, or none at all) without turning into a demographic pitch. Same centered one-idea shape as Statement, pitched quieter: a smaller heading scale since this beat is intimate rather than declarative.",
+      "html": "<section class=\"ds-lp-invite\"><h2>You do not need to already know these stories.</h2><p>Maybe you heard them as a child, in pieces...</p></section>",
+      "css": ".ds-lp-invite { max-width: 34rem; margin: 0 auto; text-align: center; font-family: Charter, Georgia, serif; } .ds-lp-invite h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 400; line-height: 1.35; letter-spacing: -0.01em; color: #faf6ee; } .ds-lp-invite p { margin-top: 1.25rem; font-size: 0.97rem; line-height: 1.85; color: rgba(250,246,238,0.72); }"
     },
     {
       "name": "Index Row",

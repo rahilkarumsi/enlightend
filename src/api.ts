@@ -1,5 +1,6 @@
 import type {
   Chapter,
+  ChatMessage,
   CharacterDetail,
   Journey,
   QuizAnswer,
@@ -80,4 +81,7 @@ export const api = {
       currentPassword,
       newPassword,
     }),
+
+  chat: (messages: ChatMessage[]) =>
+    send<{ message: ChatMessage }>("POST", "/chat", { messages }),
 };

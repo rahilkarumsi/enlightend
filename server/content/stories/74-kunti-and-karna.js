@@ -1,0 +1,31 @@
+// DRAFT — first-draft retelling based on Vyasa's Mahabharata (Udyoga
+// Parva). For human review before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "kunti-and-karna",
+  chapters: [
+    {
+      title: "The Mother Who Never Claimed Him",
+      body: `War was now certain, and Kunti — who had carried the truth of Karna's birth alone for the whole of both her sons' lives, telling no one, not even the sons she had raised, what she had done as a frightened, unmarried girl testing a boon she barely understood — could no longer bear the thought of that war being fought without at least attempting what shame had kept her from attempting for decades: to go to her firstborn son directly and ask him, mother to child, for something she had never earned the right to ask.
+
+She found him at the bank of the Ganga, where the tradition holds he prayed every morning without fail, standing in the water reciting the same devotions with a discipline that had never once lapsed regardless of what the rest of his life required of him. Kunti waited through the whole of his prayer rather than interrupt it, and when Karna finally turned and saw a woman he did not immediately recognize standing at the water's edge, she told him plainly, without softening any part of it, who she was and what she had done: that she was his mother, that she had set him adrift on this same river as an infant rather than face the shame of an unwed pregnancy, and that she had said nothing to him or to anyone across every year since, watching him grow up unclaimed and mocked for a birth she alone knew the truth of.
+
+Karna's reaction, by every account the tradition carries, was not the reunion a mother's confession might have hoped to produce. He heard her out in full, and what surfaced first was not tenderness but the accumulated grief of an entire childhood: the years of being called low-born, the tournament humiliation Bhima had thrown in his face precisely because no one, including the one person who could have prevented it, had ever stepped forward to correct the record. He did not turn her away. But he did not embrace her as the son she had come hoping to find, either.`,
+      significance: `Kunti's decades of silence, and the specific moment she finally breaks it — not out of tenderness ready to surface on its own timeline, but out of desperation as war becomes unavoidable — asks its reader to weigh a genuinely difficult question the tradition refuses to answer simply: whether a confession offered this late, for reasons this pragmatic, can carry the same weight as one offered freely, years earlier, for no reason but love.
+
+Karna's grief rather than joy at the revelation is the tradition's honest reckoning with what abandonment actually costs, regardless of the reasons behind it or the eventual confession that follows. The chapter does not ask its reader to condemn Kunti — her fear as an unmarried girl testing an untested boon is treated with real sympathy elsewhere in this library's telling of her youth — but it also refuses to let a mother's tears alone repair what an entire childhood of silence actually built.`,
+    },
+    {
+      title: "What He Could Give Her",
+      recap: "With war now certain, Kunti has finally revealed to Karna that she is his mother — and met not the reunion she hoped for, but the grief of a son who grew up unclaimed and mocked while she said nothing.",
+      body: `Kunti asked him directly for what she had truly come to ask: that he fight for his brothers rather than against them, that the throne and the family his birth entitled him to finally be claimed now, at the one moment it might prevent a war rather than simply justify one after the fact. Karna refused her exactly as he had refused Krishna before her, for exactly the same reasons — Duryodhana's friendship had been given freely when no one else, including his own mother, had offered him anything but silence, and he would not abandon that debt now merely because the woman who owed him an explanation had finally arrived to give one.
+
+But he did not send her away with nothing. Karna made his mother a vow the tradition holds as the single most generous act available to him within the narrow space his loyalty to Duryodhana still left open: he would not, he promised her, kill any of her other four sons in the fighting to come, reserving his full strength in battle for Arjuna alone, since Arjuna's death or his own was, in Karna's own reckoning, the one outcome the war's deeper logic had always been building toward regardless of what either of them chose. Whatever happened between himself and Arjuna, Kunti would still have five sons when the war ended — either the four he spared plus Arjuna, or the four he spared plus Karna himself, quietly, unclaimed to the end, taking Arjuna's place among her surviving children without ever having been introduced to them as her son at all.
+
+Kunti left the riverbank with the only promise Karna's loyalty would allow him to give her, and the tradition records that it was, in its own way, complete: a mother who had failed to protect her firstborn at birth received, from that same son grown into a man she had never raised, the one assurance that mattered most to her now — that whatever the war took, it would not take all five of the children she had actually raised.`,
+      significance: `Karna's vow — sparing four brothers, reserving himself only for Arjuna — is the tradition's precise measure of a man finding the exact width of generosity his prior commitments still leave him room to offer. He cannot give Kunti what she actually asked for, and the story does not pretend the vow is an adequate substitute for a son fighting beside his mother's family; it is simply the largest gift available to a man who has already, and irreversibly, given his loyalty elsewhere.
+
+That the promise still leaves Arjuna's fate — and by necessary implication, Karna's own — entirely open is the chapter's final, unresolved weight: Kunti leaves with real comfort and a real unresolved dread in the same breath, since sparing four sons still means either Arjuna or Karna himself will not survive what is coming. The tradition offers no way to make this outcome painless, only a mother's small, hard-won mercy inside a war that was never going to leave her family whole.`,
+    },
+  ],
+};

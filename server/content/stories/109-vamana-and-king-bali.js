@@ -1,0 +1,31 @@
+// DRAFT — first-draft retelling based on the Bhagavata Purana (Book
+// 8). For human review before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "vamana-and-king-bali",
+  chapters: [
+    {
+      title: "A King Too Generous for His Own Throne",
+      body: `Bali, grandson of Prahlada — whose own unshakeable devotion this library's readers have already followed to its conclusion — inherited from his grandfather a character the tradition treats with genuine respect despite the trouble it eventually causes him: generosity so complete and so consistently practiced that he had made himself, across a long and successful reign, the model of a king who denied no one who came to him with a genuine request. He had also, through considerable strength and considerable ambition, expanded his rule to encompass the three worlds entirely, displacing Indra from the heavens in the process — a conquest the gods experienced as a genuine crisis, whatever Bali's own personal virtue as an individual ruler.
+
+Indra and the assembled gods brought their trouble to Vishnu, and Vishnu's answer took a form the tradition treats as characteristically indirect rather than confrontational: he descended not as a warrior to challenge Bali's conquest by force, but as Vamana, a dwarf-formed brahmin, small and unassuming, arriving at a great sacrifice Bali was hosting specifically because the king's own famous generosity meant no genuine request made in that setting would ever be refused.
+
+Vamana approached Bali and asked for something so modest it barely registered as a request at all: only as much land as he could cover in three of his own small paces. Bali, amused by the modesty of the request from a king capable of granting entire kingdoms, agreed without hesitation — over the explicit warning of his own guru Shukracharya, this library's readers already familiar with him from Devayani's own story, who recognized something significant in the disguised dwarf's request and urged Bali to refuse it before the promise was formally sealed.`,
+      significance: `Bali's inherited generosity, direct from Prahlada's own devotion, is presented by the tradition as genuinely admirable even as it becomes the exact quality Vishnu's plan depends on — the story does not frame Bali as a villain whose conquest needs simple defeating, but as a fundamentally virtuous king whose one uncompromising quality happens to create the opening a subtler intervention requires.
+
+Shukracharya's warning, ignored despite coming from Bali's own trusted guru, sets up the chapter's central tension between two forms of integrity: a king's commitment to never refusing a genuine request, and a guru's more cautious wisdom about when a request might not be quite what it appears. Bali's choice to honor his word over his guru's caution will define everything the following chapter asks of him.`,
+    },
+    {
+      title: "Two Steps and a Third Place to Stand",
+      recap: "Disguised as the modest dwarf-brahmin Vamana, Vishnu has asked King Bali for only as much land as three of his own small paces can cover — a request Bali has agreed to grant despite his guru Shukracharya's explicit warning against it.",
+      body: `The instant Bali's promise was sealed, Vamana began to grow — expanding from his small, unassuming form into a being of truly cosmic scale, vast enough that his first step alone covered the entire earth, and his second step covered the whole of the heavens above it, the modest dwarf revealed as Vishnu himself in a form large enough to span all three worlds Bali had spent his reign conquering. Two paces, and the promise's letter was already satisfied entirely — Bali's kingdom, all of it, claimed in full by a request that had sounded, when first spoken, almost too small to be worth granting.
+
+Vamana turned to Bali and asked, with the same directness that had characterized the entire encounter, where he might place his third step, since the promise's terms specified three paces and only two had yet been taken. Bali, watching his entire conquered domain vanish beneath a single divine stride and understanding completely what had actually just happened to him, did not attempt to argue, negotiate, or retract a promise given freely and now revealed to cost him everything he possessed. He offered his own head as the place for the third step, choosing to keep his word in full even at the total cost of his kingdom rather than break a promise Shukracharya had rightly warned him not to make.
+
+Vishnu, moved by a generosity and an integrity this complete even in total defeat, did not take the third step where Bali had offered it. He placed his foot instead on Bali's own bowed head — not to crush or humiliate him, but as a gesture of blessing — and rather than leaving Bali with nothing, granted him rule over Sutala, a realm beneath the earth, along with a promise that he would one day, in a future age, become Indra himself. Bali descended to his new kingdom not as a defeated and diminished ruler but as one whose integrity had impressed the very god who had just taken everything else from him — proof, the tradition insists, that keeping faith with one's own word all the way to its full cost is a virtue Vishnu honors even when honoring it comes at his own opponent's total expense.`,
+      significance: `Bali's choice to offer his own head rather than break his word, even after fully understanding how completely he had been outmaneuvered, is the tradition's clearest statement about what genuine integrity actually costs — not merely inconvenience, but everything, offered without argument or resentment because the promise, once given, mattered more to him than the kingdom it turned out to require.
+
+Vishnu's decision to bless rather than crush completes the story's real argument: the three-step wager was never really about punishing Bali's conquest, it was a test of whether his famous generosity held all the way through to its full and genuinely painful cost — and having proven that it did, Bali receives not humiliation but a place, however humbled, and a promise of restoration in an age still to come, the same pattern this tradition uses elsewhere to reward integrity tested to its absolute limit.`,
+    },
+  ],
+};

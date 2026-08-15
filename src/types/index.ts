@@ -155,3 +155,8 @@ export interface QuizAttemptResult {
   score: number;
   total: number;
 }
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
