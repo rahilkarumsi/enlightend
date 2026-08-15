@@ -331,14 +331,10 @@ struct AppTour: View {
                     .tint(accent)
                     .onChange(of: previewDark) { newValue in
                         // Apply immediately for visual preview
-                        if newValue {
-                            UIApplication.shared.windows.first?.overrideUserInterfaceStyle = .dark
-                        } else {
-                            UIApplication.shared.windows.first?.overrideUserInterfaceStyle = .light
-                        }
+                        (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.windows.first?.overrideUserInterfaceStyle = newValue ? .dark : .light
                         // Persist to server if signed in
                         if case .signedIn = auth.status {
-                            Task { await auth.updateProfile(theme: newValue ? AppTheme.dark : AppTheme.light) }
+                            Task { try? await auth.updateProfile(theme: newValue ? AppTheme.dark : AppTheme.light) }
                         }
                     }
             }

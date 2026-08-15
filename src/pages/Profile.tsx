@@ -5,7 +5,7 @@ import { api } from "../api";
 import type { Journey } from "../types";
 import { resetTour } from "../components/tourUtils";
 
-const AVATARS = ["����", "�������", "����", "����", "����", "����", "����", "����"];
+const AVATARS = ["🪔", "🕉️", "🙏", "📿", "🌸", "🦚", "🐚", "🌙"];
 
 export default function Profile() {
   const { user, logout, updateProfile, changePassword } = useAuth();
