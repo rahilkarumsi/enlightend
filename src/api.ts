@@ -9,6 +9,7 @@ import type {
   QuizSummary,
   Story,
   StoryDetail,
+  TextSize,
   Theme,
   User,
 } from "./types";
@@ -74,8 +75,12 @@ export const api = {
   login: (email: string, password: string) =>
     send<{ user: User }>("POST", "/auth/login", { email, password }),
   logout: () => send<{ ok: true }>("POST", "/auth/logout"),
-  updateProfile: (updates: { displayName?: string; avatar?: string; theme?: Theme }) =>
-    send<{ user: User }>("PATCH", "/auth/me", updates),
+  updateProfile: (updates: {
+    displayName?: string;
+    avatar?: string;
+    theme?: Theme;
+    textSize?: TextSize;
+  }) => send<{ user: User }>("PATCH", "/auth/me", updates),
   changePassword: (currentPassword: string, newPassword: string) =>
     send<{ ok: true }>("POST", "/auth/change-password", {
       currentPassword,

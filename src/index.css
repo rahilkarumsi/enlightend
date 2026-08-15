@@ -902,6 +902,81 @@ button:focus-visible {
 
 /* ---------- Reader ---------- */
 
+/* A per-account preference (User.textSize, synced via PATCH /auth/me,
+   same pattern as dark mode) scoped to the actual passage text —
+   narrative, significance, and recap — not the surrounding UI chrome
+   (kicker, title, nav buttons stay fixed, matching how Kindle/Apple
+   Books only scale body text). Applied as a data attribute on .reader
+   rather than a class per size, so the multiplier lives in one place. */
+.reader {
+  --reader-text-scale: 1;
+}
+.reader[data-text-size="small"] {
+  --reader-text-scale: 0.88;
+}
+.reader[data-text-size="large"] {
+  --reader-text-scale: 1.22;
+}
+
+.reader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.text-size-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+}
+
+.text-size-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  line-height: 1;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+.text-size-option:nth-child(1) {
+  font-size: 0.7rem;
+}
+.text-size-option:nth-child(2) {
+  font-size: 0.9rem;
+}
+.text-size-option:nth-child(3) {
+  font-size: 1.1rem;
+}
+
+.text-size-option--active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-size-option:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.text-size-option:active {
+  transform: scale(0.94);
+}
+
 .reader-header {
   margin-bottom: 1.5rem;
 }
@@ -921,7 +996,7 @@ button:focus-visible {
 }
 
 .recap {
-  font-size: 0.92rem;
+  font-size: calc(0.92rem * var(--reader-text-scale));
   font-style: italic;
   color: var(--ink-soft);
   border-left: 3px solid var(--hairline);
@@ -940,7 +1015,7 @@ button:focus-visible {
 }
 
 .narrative {
-  font-size: 1.06rem;
+  font-size: calc(1.06rem * var(--reader-text-scale));
   line-height: 1.75;
 }
 
@@ -988,7 +1063,7 @@ button:focus-visible {
 }
 
 .significance-body {
-  font-size: 0.97rem;
+  font-size: calc(0.97rem * var(--reader-text-scale));
   line-height: 1.7;
 }
 

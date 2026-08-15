@@ -62,6 +62,7 @@ export function toPublicUser(row) {
     displayName: row.display_name,
     avatar: row.avatar,
     theme: row.theme ?? "light",
+    textSize: row.text_size ?? "medium",
     createdAt: row.created_at,
   };
 }

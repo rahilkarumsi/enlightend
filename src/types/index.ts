@@ -1,4 +1,5 @@
 export type Theme = "light" | "dark";
+export type TextSize = "small" | "medium" | "large";
 
 export interface User {
   id: string;
@@ -6,6 +7,7 @@ export interface User {
   displayName: string;
   avatar: string;
   theme: Theme;
+  textSize: TextSize;
   createdAt: string;
 }
 
