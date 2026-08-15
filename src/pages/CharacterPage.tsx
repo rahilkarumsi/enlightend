@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
 import type { CharacterDetail } from "../types";
+import { markStoryTransition } from "../storyTransition";
 
 export default function CharacterPage() {
   const { characterId } = useParams();
@@ -83,7 +84,12 @@ export default function CharacterPage() {
           <ul className="linked-story-list">
             {character.stories.map((s) => (
               <li key={s.id}>
-                <Link className="chapter-row" to={`/story/${s.id}`} viewTransition>
+                <Link
+      className="chapter-row"
+      to={`/story/${s.id}`}
+      viewTransition
+      onClick={markStoryTransition}
+    >
                   <span className="chapter-row-seq">{s.sequence}</span>
                   <span className="chapter-row-title">{s.title}</span>
                 </Link>

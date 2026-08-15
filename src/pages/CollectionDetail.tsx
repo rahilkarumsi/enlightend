@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { api } from "../api";
 import type { Story } from "../types";
 import { epicSlug } from "../epicSlug";
+import { markStoryTransition } from "../storyTransition";
 
 // Groups one collection's already-ordered stories into sections
 // (kanda/parva), preserving the API's order without re-sorting — the
@@ -104,6 +105,7 @@ export default function CollectionDetail() {
                     }
                     to={`/story/${story.id}`}
                     viewTransition
+                    onClick={markStoryTransition}
                   >
                     <div className="story-card-seq">{story.sequence}</div>
                     <div className="story-card-main">

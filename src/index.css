@@ -36,6 +36,9 @@
   --duration-base: 220ms;
   --duration-entrance: 260ms;
   --duration-page: 170ms;
+  /* The one deliberate exception to "everything stays under 300ms" —
+     see "Story transitions" further down. */
+  --duration-story: 380ms;
 
   /* z-index scale: nav sits above page content; the chat widget floats
      above the nav since it's the one persistent overlay in the app. */
@@ -152,6 +155,41 @@ button:focus-visible {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Story transitions: a deliberate, named exception to the "everything
+   stays under 300ms" rule above. Moving from one story to another is a
+   real change of place, not a high-frequency flip like chapter nav —
+   it earns a slower, weightier crossfade (fade + soft scale + a touch
+   of blur) instead of the flat, quick one used everywhere else.
+   markStoryTransition() (src/storyTransition.ts) sets [data-vt="story"]
+   on <html> right before the click's navigate() call; these rules only
+   apply while that attribute is present, so they never touch chapter
+   navigation, tab switches, or any other route change. Reduced-motion
+   is already covered by the wildcard rule above (`*` matches `root`
+   too), so no separate override is needed here. */
+html[data-vt="story"]::view-transition-old(root) {
+  animation: story-exit var(--duration-story) var(--ease-out) both;
+}
+
+html[data-vt="story"]::view-transition-new(root) {
+  animation: story-enter var(--duration-story) var(--ease-out) both;
+}
+
+@keyframes story-exit {
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+    filter: blur(3px);
+  }
+}
+
+@keyframes story-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.025) translateY(-6px);
+    filter: blur(3px);
   }
 }
 

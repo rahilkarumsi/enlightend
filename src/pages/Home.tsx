@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api";
 import type { Story } from "../types";
 import { epicSlug } from "../epicSlug";
+import { markStoryTransition } from "../storyTransition";
 
 // Same brief, evocative line used on the signed-out Landing page, kept
 // in sync deliberately so a reader sees one consistent voice describing
@@ -114,6 +115,7 @@ export default function Home() {
               : `/story/${continueReading.id}`
           }
           viewTransition
+          onClick={markStoryTransition}
         >
           <span className="continue-card-label">Continue reading</span>
           <span className="continue-card-title">{continueReading.title}</span>
