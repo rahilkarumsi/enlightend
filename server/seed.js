@@ -238,8 +238,8 @@ for (const id of quizzesByStoryId.keys()) {
 // so nothing here can be stale the way progress rows can.
 for (const row of saved.users) {
   db.prepare(
-    `INSERT INTO users (id, email, password_hash, password_salt, display_name, avatar, theme, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO users (id, email, password_hash, password_salt, display_name, avatar, theme, text_size, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     row.id,
     row.email,
@@ -248,6 +248,7 @@ for (const row of saved.users) {
     row.display_name,
     row.avatar,
     row.theme ?? "light",
+    row.text_size ?? "medium",
     row.created_at,
   );
 }

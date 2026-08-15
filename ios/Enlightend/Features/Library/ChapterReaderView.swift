@@ -22,13 +22,33 @@ struct ChapterReaderView: View {
     let chapterId: String
     @Binding var navPath: [LibraryRoute]
 
+    @EnvironmentObject private var auth: AuthStore
     @State private var chapter: Chapter?
     @State private var loadError = false
     @State private var isFinishing = false
     @State private var showStoryComplete = false
     @State private var completedStoryId = ""
     @State private var completedStoryTitle = ""
+    // Local, optimistic copy of the account's textSize — switching size
+    // should feel instant mid-chapter, not wait on a round trip. Seeded
+    // from the signed-in user on appear and persisted in the background
+    // on pick, same pattern as the web reader.
+    @State private var textSize: TextSize = .medium
     @Environment(\.dismiss) private var dismiss
+
+    private var textScale: CGFloat {
+        switch textSize {
+        case .small: 0.88
+        case .medium: 1.0
+        case .large: 1.22
+        }
+    }
+
+    private func pickTextSize(_ size: TextSize) {
+        guard size != textSize else { return }
+        textSize = size
+        Task { try? await auth.updateTextSize(size) }
+    }
 
     var body: some View {
         ZStack {
@@ -54,6 +74,9 @@ struct ChapterReaderView: View {
                 loadError = true
             }
         }
+        .onAppear {
+            if case .signedIn(let user) = auth.status { textSize = user.textSize }
+        }
         .fullScreenCover(isPresented: $showStoryComplete) {
             StoryCompleteView(
                 storyId: completedStoryId,
@@ -73,7 +96,7 @@ struct ChapterReaderView: View {
     private func content(_ chapter: Chapter) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                breadcrumb(chapter)
+                topRow(chapter)
                 header(chapter)
 
                 if let recap = chapter.recap, !recap.isEmpty {
@@ -83,7 +106,7 @@ struct ChapterReaderView: View {
                 CharacterLinkedText(
                     text: chapter.body,
                     characters: chapter.characters,
-                    font: LibraryPalette.Font.interRegular(15.5),
+                    font: LibraryPalette.Font.interRegular(15.5 * textScale),
                     textColor: LibraryPalette.textPrimary,
                     highlightColor: LibraryPalette.accent,
                     lineSpacing: 7
@@ -100,13 +123,57 @@ struct ChapterReaderView: View {
         }
     }
 
+    private func topRow(_ chapter: Chapter) -> some View {
+        HStack(alignment: .center) {
+            breadcrumb(chapter)
+            Spacer(minLength: 12)
+            textSizePicker
+        }
+    }
+
     private func breadcrumb(_ chapter: Chapter) -> some View {
         Button { dismiss() } label: {
             Text("← \(chapter.story.title)")
                 .font(LibraryPalette.Font.frauncesRegular(15.5))
                 .foregroundStyle(LibraryPalette.textSecondary)
+                .lineLimit(1)
         }
         .padding(.vertical, 16)
+    }
+
+    // Three progressively larger "A" circles, matching web's picker —
+    // deliberately scoped to passage text only (narrative, significance,
+    // recap), not this chrome or the chapter title/kicker.
+    private var textSizePicker: some View {
+        HStack(spacing: 6) {
+            ForEach(TextSize.allCases, id: \.self) { size in
+                let active = size == textSize
+                Button {
+                    pickTextSize(size)
+                } label: {
+                    Text("A")
+                        .font(LibraryPalette.Font.frauncesMedium(aSize(for: size)))
+                        .foregroundStyle(active ? LibraryPalette.accent : LibraryPalette.textSecondary)
+                        .frame(width: 30, height: 30)
+                        .background(LibraryPalette.bgCardRaised)
+                        .overlay(
+                            Circle().stroke(active ? LibraryPalette.accent : LibraryPalette.hairlineStrong, lineWidth: 1)
+                        )
+                        .clipShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(size.rawValue.capitalized) text")
+                .accessibilityAddTraits(active ? [.isSelected] : [])
+            }
+        }
+    }
+
+    private func aSize(for size: TextSize) -> CGFloat {
+        switch size {
+        case .small: 11
+        case .medium: 14
+        case .large: 17
+        }
     }
 
     private func header(_ chapter: Chapter) -> some View {
@@ -127,7 +194,7 @@ struct ChapterReaderView: View {
                 .font(LibraryPalette.Font.interSemiBold(13))
                 .foregroundStyle(LibraryPalette.textPrimary)
             + Text(recap)
-                .font(LibraryPalette.Font.frauncesMediumItalic(14.5))
+                .font(LibraryPalette.Font.frauncesMediumItalic(14.5 * textScale))
                 .foregroundStyle(LibraryPalette.textSecondary)
         )
         .lineSpacing(5)
@@ -145,7 +212,7 @@ struct ChapterReaderView: View {
             CharacterLinkedText(
                 text: chapter.significance,
                 characters: chapter.characters,
-                font: LibraryPalette.Font.interRegular(13.5),
+                font: LibraryPalette.Font.interRegular(13.5 * textScale),
                 textColor: LibraryPalette.textSecondary,
                 highlightColor: LibraryPalette.accent,
                 lineSpacing: 6

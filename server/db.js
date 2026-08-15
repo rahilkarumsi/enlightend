@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS users (
   display_name TEXT NOT NULL,
   avatar TEXT NOT NULL DEFAULT '🪔',
   theme TEXT NOT NULL DEFAULT 'light',
+  text_size TEXT NOT NULL DEFAULT 'medium',
   created_at TEXT NOT NULL
 );
 
