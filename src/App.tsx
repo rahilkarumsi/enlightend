@@ -2,9 +2,23 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "./auth";
 import ChatWidget from "./components/ChatWidget";
 import BrandMark from "./components/BrandMark";
+import AppTour from "./components/AppTour";
+import { hasCompletedTour } from "./components/tourUtils";
+import { useEffect, useState } from "react";
 
 function App() {
   const { user } = useAuth();
+  const [showTour, setShowTour] = useState(false);
+
+  useEffect(() => {
+    if (user && !hasCompletedTour()) {
+      // Small delay so the app UI settles first
+      const timer = setTimeout(() => setShowTour(true), 600);
+      return () => clearTimeout(timer);
+    }
+  }, [user]);
+
+  const handleTourComplete = () => setShowTour(false);
 
   return (
     <>
@@ -63,6 +77,7 @@ function App() {
       </nav>
       <Outlet />
       <ChatWidget />
+      {showTour && <AppTour onComplete={handleTourComplete} />}
     </>
   );
 }
