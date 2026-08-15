@@ -14,6 +14,25 @@ export function openDb() {
 // Schema is deliberately plain SQL with generic types so it ports to
 // Postgres with minimal edits (INTEGER PRIMARY KEY -> SERIAL, etc.).
 export const SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  password_salt TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  avatar TEXT NOT NULL DEFAULT '🪔',
+  theme TEXT NOT NULL DEFAULT 'light',
+  text_size TEXT NOT NULL DEFAULT 'medium',
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS stories (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
@@ -44,7 +63,7 @@ CREATE TABLE IF NOT EXISTS characters (
   role TEXT NOT NULL,
   dharma TEXT NOT NULL,
   bio TEXT NOT NULL,
-  related_character_ids TEXT NOT NULL DEFAULT '[]'
+  relations TEXT NOT NULL DEFAULT '[]'
 );
 
 CREATE TABLE IF NOT EXISTS story_characters (
@@ -75,6 +94,27 @@ CREATE TABLE IF NOT EXISTS reading_days (
   PRIMARY KEY (user_id, day)
 );
 
+CREATE TABLE IF NOT EXISTS quiz_questions (
+  id TEXT PRIMARY KEY,
+  story_id TEXT NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+  sequence INTEGER NOT NULL,
+  prompt TEXT NOT NULL,
+  choices TEXT NOT NULL,
+  correct_index INTEGER NOT NULL,
+  explanation TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  story_id TEXT NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+  score INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  completed_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_chapters_story ON chapters(story_id, sequence);
 CREATE INDEX IF NOT EXISTS idx_story_characters_char ON story_characters(character_id);
+CREATE INDEX IF NOT EXISTS idx_quiz_questions_story ON quiz_questions(story_id, sequence);
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user_story ON quiz_attempts(user_id, story_id);
 `;

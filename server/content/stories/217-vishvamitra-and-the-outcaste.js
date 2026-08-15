@@ -1,0 +1,31 @@
+// DRAFT — first-draft retelling based on the Shanti Parva of the
+// Mahabharata (the Vishvamitra apad-dharma episode). For human review
+// before publication. See CONTENT_NOTES.md. Apad-dharma (ethics in
+// extremity) content; the story's caste framing has been kept close
+// to the source but a reviewer should weigh the language carefully,
+// particularly the chandala's own dignity and voice in the debate.
+
+export default {
+  id: "vishvamitra-and-the-outcaste",
+  chapters: [
+    {
+      title: "A Famine With No Food Left to Refuse",
+      body: `Vishvamitra, whose long transformation from king to brahmarishi this library has already told across an earlier story, found himself in a stretch of that same transformation caught in a famine severe enough that the whole region around him had been stripped of anything a wandering ascetic could gather, beg, or forage — no grain left standing, no roots left in the ground, no household with enough surplus to spare a beggar's portion. He wandered for days on the edge of starvation, his own considerable discipline no defense against a hunger that had emptied the entire countryside rather than merely his own bowl, until he came at last upon the hut of a chandala, a man whose trade and birth placed him, by the era's own rigid classification, at the very furthest edge of ritual society from a brahmin sage of Vishvamitra's standing and ambition.
+
+Inside the hut, hanging to cure, Vishvamitra found meat from a dog — food considered, by every convention of his own caste and training, among the most polluting a brahmin could possibly touch, let alone eat, an act that would by ordinary reckoning cost him everything his years of austerity had built toward. Starving past the point his own principles could comfortably hold, he resolved to take it anyway, reasoning that a dead ascetic practices no dharma at all, and that survival itself must stand as the first and most basic obligation beneath every other rule built on top of it. The chandala, waking to find a stranger attempting to make off with meat from his own hard-kept stores, confronted him directly — and found, to his evident surprise, that the stranger reaching for his food was no ordinary thief but a brahmin sage of considerable fame, caught in an act that violated nearly everything his caste was supposed to represent.`,
+      significance: `The famine's totality — not a shortage Vishvamitra alone suffers but one that has stripped an entire region bare — matters to the story's own logic, since it removes any suggestion that Vishvamitra might simply have begged more persistently or searched further; the text wants his extremity read as genuine and complete before it asks its harder question.
+
+That the confrontation happens in the chandala's own home, over food he has kept for his own family's survival rather than food offered freely, sets up a debate the tradition refuses to make easy in either direction: neither man is straightforwardly right, and the story is about to give the chandala a real argument rather than treating him as a silent obstacle for the sage to simply overcome.`,
+    },
+    {
+      title: "The Argument Over What Survival Permits",
+      recap: "Starving in a total famine, the sage Vishvamitra has been caught attempting to take forbidden dog meat from the stores of a chandala — an outcaste hunter — who now confronts him directly.",
+      body: `The chandala's challenge to Vishvamitra was sharp and, the tradition is careful to record, genuinely reasoned rather than merely aggrieved: how could a brahmin of his fame justify both theft and the eating of forbidden meat at once, two violations any student of dharma would recognize as serious on their own and catastrophic in combination, and what did it say about the whole caste order that a starving sage would rather break every rule his own birth was supposed to embody than simply ask the chandala directly for help? Vishvamitra's answer, delivered as the core of the apad-dharma teaching the whole episode exists to illustrate, held that dharma's rules are built to serve life, not the other way around, and that in genuine extremity — a famine that threatens survival itself, not mere discomfort or inconvenience — the ordinary hierarchy of purity and pollution must yield to the more basic obligation to remain alive long enough to practice dharma at all afterward. A dead sage, he argued, keeps no vows and performs no further austerities; only a living one can eventually atone, through whatever penance the transgression requires, for what extremity forced him to do.
+
+The chandala, hearing the argument in full, is held by most tellings to have ultimately yielded the meat freely rather than continue resisting a starving man's genuine need, even as he pressed his own sharper point one final time: that a system claiming his own trade and birth as permanently and inherently impure, while simultaneously excusing a brahmin's identical act the moment desperation made it convenient, revealed something uncomfortable about whose rules were actually fixed and whose were merely situational. Vishvamitra ate, survived the famine, and continued the path toward the brahmarishi status this library has already told him eventually achieving — but the tradition does not let the episode close without the chandala's challenge left standing, unanswered in full, as a genuine crack in the caste logic the story otherwise assumes throughout.`,
+      significance: `Vishvamitra's apad-dharma argument — that survival is the precondition for every other dharma, and that rules of purity must bend rather than kill — is one of the tradition's clearest statements of situational ethics overriding rigid rule-following, and the Shanti Parva returns to this same logic in several of its other teaching tales told across this collection.
+
+The chandala's counter-argument, left standing without a full rebuttal within the text itself, is the part of this story a reviewer should weigh most carefully: the episode as preserved genuinely lets an outcaste character point out the inconsistency in a caste system that treats identical acts differently depending on the actor's birth, and how sharply or gently that observation is framed in the retelling will shape how the whole story reads to a contemporary audience.`,
+    },
+  ],
+};

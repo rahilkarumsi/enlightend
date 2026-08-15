@@ -1,3 +1,16 @@
+export type Theme = "light" | "dark";
+export type TextSize = "small" | "medium" | "large";
+
+export interface User {
+  id: string;
+  email: string;
+  displayName: string;
+  avatar: string;
+  theme: Theme;
+  textSize: TextSize;
+  createdAt: string;
+}
+
 export interface StoryProgress {
   totalChapters: number;
   openedChapters: number;
@@ -98,4 +111,54 @@ export interface Chapter {
 export interface CharacterDetail extends Character {
   stories: Omit<Story, "progress">[];
   relatedCharacters: Character[];
+}
+
+export interface QuizSummary {
+  storyId: string;
+  title: string;
+  epic: string;
+  section: string;
+  sequence: number;
+  questionCount: number;
+  attemptsCount: number;
+  bestScore: number | null;
+  bestTotal: number | null;
+  lastAttemptAt: string | null;
+}
+
+export interface QuizQuestion {
+  id: string;
+  sequence: number;
+  prompt: string;
+  choices: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface QuizDetail {
+  storyId: string;
+  title: string;
+  epic: string;
+  section: string;
+  sourceAttribution: string;
+  reviewFlag: string | null;
+  questions: QuizQuestion[];
+  attemptsCount: number;
+  bestScore: number | null;
+  bestTotal: number | null;
+}
+
+export interface QuizAnswer {
+  questionId: string;
+  choiceIndex: number;
+}
+
+export interface QuizAttemptResult {
+  score: number;
+  total: number;
+}
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
 }

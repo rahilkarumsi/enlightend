@@ -1,0 +1,27 @@
+// DRAFT — first-draft retelling based on the Mahabharata (Adi Parva).
+// For human review before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "arjuna-and-ulupi",
+  chapters: [
+    {
+      title: "Pulled Beneath the River",
+      body: `Arjuna, serving the year of pilgrimage and exile he had accepted after intruding, by accident, on Yudhishthira and Draupadi's private time together — a breach of the brothers' own agreed household rules this library has already told, whose penalty Arjuna insisted on paying in full despite Yudhishthira's own willingness to forgive it — was traveling along the course of the Ganga when a serpent princess named Ulupi, daughter of the naga king of the river's own underwater realm, saw him bathing and was struck immediately by both his beauty and his renown. Rather than simply admiring from a distance, Ulupi pulled him bodily beneath the water's surface into Nagaloka, the serpent kingdom that existed, by the tradition's own cosmology, in a realm layered beneath the visible river.
+
+Arjuna, finding himself abruptly transported to an underwater kingdom by a princess who had a clear proposal in mind, listened as Ulupi explained herself plainly: she desired him as a husband, and had brought him to her own realm specifically to make that desire known directly rather than leave it to chance encounter on the riverbank above. Arjuna's own year of exile, he pointed out to her in response, had been undertaken partly as an act of celibate penance — a condition that seemed, on its face, difficult to reconcile with the marriage she was proposing.`,
+      significance: `Ulupi's directness — pursuing what she wants rather than waiting to be noticed — is a characterization the tradition offers without apology or correction; the epic's women, this library has shown across many earlier stories, are frequently permitted an agency and a forthrightness rarely softened for the comfort of later, more conservative retellings.
+
+Arjuna's genuine hesitation, grounded in the specific terms of his own vow rather than in any lack of regard for Ulupi herself, sets up the chapter's real question honestly: not whether he finds her desirable, but whether a penance undertaken for one clear purpose can accommodate an exception this specific without undermining the vow's whole point.`,
+    },
+    {
+      title: "A Vow Reframed as Rescue",
+      recap: "Pulled beneath the Ganga into the serpent kingdom of Nagaloka by the naga princess Ulupi, Arjuna has explained that his year of pilgrimage was undertaken partly as a vow of celibacy — a condition her proposal of marriage seems to sit uneasily against.",
+      body: `Ulupi answered Arjuna's hesitation with an argument the tradition holds as both clever and, on its own terms, entirely sound: the purpose of his exile-year's celibacy, she pointed out, was to protect Draupadi's own position and the household's peace during the year Arjuna spent away from his shared wife and brothers — a purpose that had nothing to do with any other woman he might encounter along the way, and that his vow, properly understood, restricted only his conduct in relation to that specific household arrangement rather than forbidding every possible union for the whole year regardless of context. Beyond the argument itself, she added a further and more urgent claim: refusing a woman who had come to him with an honest and respectful request for marriage would itself be a form of adharma, since a dutiful man was expected to protect and honor women who sought him out in good faith rather than turn them away for the sake of a technical reading of his own vow.
+
+Arjuna, persuaded by the reasoning and, the tradition suggests, not entirely resistant to being persuaded, married Ulupi in Nagaloka and stayed with her for a period before continuing the rest of his pilgrimage — a union that produced a son, Iravan, whose own story this library has not yet told in full, and who would return to matter significantly, and tragically, in the war still years away. Ulupi herself would resurface once more in Arjuna's own life long after this meeting, in circumstances tied to Babruvahana, another son from this same pilgrimage year, in a story this library has also not yet told — but her role in this chapter closes with a marriage entered not by accident, as Chitrangada's own story elsewhere in this library will show happening to Arjuna once more, but by her own clear-eyed pursuit of exactly what she wanted.`,
+      significance: `Ulupi's argument that Arjuna's vow was never meant to exclude every union for the entire year, only conduct specifically threatening to Draupadi's household peace, is the kind of close textual reasoning the tradition frequently uses to let its heroes honor the letter of a vow while making room for exactly the exception the story wants to grant them — a reminder that even the epic's most binding promises are rarely read by its own characters as absolute in every conceivable circumstance.
+
+That this marriage produces Iravan, a son whose own sacrifice this library has not yet told but whose story looms ahead in the war ahead, gives this otherwise light and almost playful riverbank encounter a quiet weight it does not announce at the time — one more instance of the epic's habit of planting, early and gently, seeds whose full cost will not be paid until many chapters later.`,
+    },
+  ],
+};
