@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import type { Journey as JourneyData, JourneyStory } from "../types";
+import { markStoryTransition } from "../storyTransition";
 
 function storyLink(story: JourneyStory) {
   // In-progress stories resume where the reader left off; others open the
@@ -140,6 +141,7 @@ export default function Journey() {
                       className={`journey-story journey-story--${story.state}`}
                       to={storyLink(story)}
                       viewTransition
+                      onClick={markStoryTransition}
                     >
                       <span
                         className="journey-story-mark"
