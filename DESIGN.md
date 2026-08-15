@@ -10,6 +10,7 @@ colors:
   maroon: "#7a2e2e"
   maroon-dark: "#5f2323"
   saffron: "#b8741a"
+  saffron-text: "#8d5914"
   saffron-wash: "#f7ecd9"
   hairline: "#e4dccc"
 typography:
@@ -104,7 +105,7 @@ This explicitly rejects the gamified-habit-tracker aesthetic (no streaks, badges
 - One serif typeface for the entire system — no display/body split, no sans-serif anywhere
 - Flat by design: zero shadows, all depth from background tone and 1px hairlines
 - Two named accents (maroon "ink", saffron "marigold") used with restraint, never both at full saturation on the same element
-- A single signature pattern — the left-bordered, saffron-washed "significance" callout — reserved for the app's core promise (dharmic meaning, not just plot)
+- A single signature pattern — the warm-filled, quietly bordered "significance" callout — reserved for the app's core promise (dharmic meaning, not just plot)
 - Muted, dashed, or reduced-opacity treatments for "planned"/not-yet-written content, so the full catalog stays visible without competing with what's actually readable
 
 ## 2. Colors
@@ -116,7 +117,8 @@ The palette reads as manuscript, not screen: warm paper, ink-dark text, two ritu
 - **Ink Maroon, Deep** (`#5f2323`): hover/active state for maroon surfaces only. Never used at rest.
 
 ### Secondary
-- **Marigold Saffron** (`#b8741a`): the "offering" accent — collection labels, source attributions, hover borders on cards, the active nav underline, and the left-border/heading color on every significance and dharma callout. Used as a marker of meaning, never as a large fill.
+- **Marigold Saffron** (`#b8741a`): the "offering" accent — hover/active borders on cards, the active nav underline, the significance/dharma heading color. Used as a marker of meaning, never as a large fill. This value is for borders, fills, and large-text/icon use only — see the Named Rule below for small text.
+- **Marigold Saffron, Text** (`#8d5914`): a darkened variant of Saffron reserved for small text specifically — collection labels, source attributions, significance/recap headings, journey state labels. `#b8741a` reads at 3.2–3.8:1 against Paper/Paper Raised/Marigold Wash, short of the 4.5:1 WCAG AA floor for text under 18px; this value clears 5:1 against all three while staying recognizably the same hue.
 - **Marigold Wash** (`#f7ecd9`): the tint version of saffron, used only as a background — significance callouts, dharma cards, completed-story states in My Journey. This is the one place color covers real surface area, and it's reserved for content the system wants to mark as spiritually significant.
 
 ### Neutral
@@ -132,6 +134,8 @@ The palette reads as manuscript, not screen: warm paper, ink-dark text, two ritu
 
 **The No-Shadow Rule.** `box-shadow` does not appear anywhere in this system. Every surface distinction is a background-tone step (Paper → Paper Raised → Marigold Wash) plus a 1px Hairline border. If something needs to feel elevated, lighten its background and add the border — do not reach for a shadow.
 
+**The Saffron Text-Contrast Rule.** `--saffron` is never used as small text color — only as a border, a fill, or on text large enough to qualify for the 3:1 large-text threshold (≥18px, or ≥14px bold). Any small uppercase label, caption, or state text that wants the saffron hue uses `--saffron-text` instead. `#b8741a` reads at 3.2–3.8:1 against Paper/Paper Raised/Marigold Wash — short of the 4.5:1 floor for text under 18px; `#8d5914` clears 5:1 against all three while staying recognizably the same hue. This rule exists because the original palette shipped with this exact violation in five places (collection labels, source attributions, significance headings, chapter/journey state text) before an audit caught it.
+
 ## 3. Typography
 
 **Display/Body Font:** Charter, with `"Iowan Old Style", Georgia, "Times New Roman", serif` fallbacks
@@ -140,7 +144,7 @@ The palette reads as manuscript, not screen: warm paper, ink-dark text, two ritu
 **Character:** A single literary serif carries every role in the app, from the 2rem home title to a 0.72rem collection tag. There is no second typeface anywhere — the system trusts one well-chosen serif to flex across display, body, and label duty rather than layering in a sans for "UI chrome."
 
 ### Hierarchy
-- **Display** (600, 2rem, letter-spacing 0.02em): the app title on Home only. The single largest text in the system.
+- **Display** (600, 2rem, letter-spacing -0.015em): the app title on Home only. Also the smallest of the system's display scale — the Landing page hero headline runs much larger (clamp up to 4.4rem) since it's brand register, not product register; see "One system, two registers" in the Overview and the Landing Hero notes under Components.
 - **Headline** (400, 1.6–1.7rem, line-height 1.25): story titles, chapter titles, character names — one per page, always the first thing read.
 - **Title** (600, 1.15–1.3rem): collection group titles, story-card titles, journey epic titles. Section-level, not page-level.
 - **Body** (400, 1.06rem, line-height 1.75, max ~65ch via `.page` max-width 42rem): the narrative reading text — the app's actual product. Line-height is deliberately generous for long-form reading.
@@ -197,7 +201,7 @@ The system's one deliberate high-contrast pattern, used for the app's core promi
 - Right-aligned account chip: a 2.1rem circle showing the signed-in user's avatar emoji, Hairline border at rest shifting to Saffron on hover/press, linking to Profile. Same interactive vocabulary as everything else — no separate treatment invented for "account."
 
 ### Public Header (signed-out only)
-Landing, Login, and Signup share a lighter header, not the app nav: the wordmark on the left (links to Landing), "Sign in" as a plain text link and "Create an account" as the standard primary button on the right. No tab underline, no account chip — there's no account yet. The two CTA labels here are used verbatim everywhere else on signed-out surfaces; never "Sign up," "Log in," "Get started," or any other phrasing for the same two intents.
+A floating island pill, not a flat bar: detached from the viewport edge (`1.25rem` top margin), centered, full-pill radius, the same translucent Paper material as the app nav (`backdrop-filter: blur(20px) saturate(180%)`). Wordmark on the left (links to Landing), "Sign in" as a plain text link and "Create an account" as the standard primary button on the right, both nested inside the pill with tighter padding than the button's normal size. No tab underline, no account chip — there's no account yet. The two CTA labels here are used verbatim everywhere else on signed-out surfaces; never "Sign up," "Log in," "Get started," or any other phrasing for the same two intents.
 
 ### Auth Card
 Login and Signup share one shape: a Paper Raised card, 12px radius, 1px Hairline border, centered in the viewport, `25rem` max width. Heading in Maroon, one-line subtext in Ink Soft below it, then the form. No illustration, no marketing copy inside the card — the Landing page already made the pitch; the card's only job is collecting the two or four fields it needs.
@@ -205,8 +209,20 @@ Login and Signup share one shape: a Paper Raised card, 12px radius, 1px Hairline
 ### Form Fields
 Label above input, always (never a placeholder standing in for a label). Input: Paper background (one step down from the card's Paper Raised, so the field reads as a hole to fill, not another surface), 1px Hairline border, 8px radius, Saffron border plus a 2px Saffron focus-visible outline on focus. Helper text below in Ink Soft; validation errors below in Maroon. A form-level error (wrong password, duplicate email) renders as a Marigold Wash banner above the fields, not a toast — the user is still on the form and needs the message to stay put.
 
+### The Bezel (Landing only)
+A "double bezel": an outer shell in Hairline (or Marigold Wash for the accent variant), generous squircle radius (`1.75rem`), thin padding (`0.4rem`), holding an inner core in Paper Raised at a smaller, concentric radius (`1.4rem`) with its own 1px border. Every major container on the Landing page — the hero's lamp illustration, each collection tile, the significance demo frame, each step, the closing CTA band — uses this shape. It's the system's answer to "haptic depth": real layered dimensionality from tone-stepping and concentric radii alone, never from a shadow or a blur-glass panel, because the No-Shadow Rule holds even when the page is allowed to be more expressive. Nothing inside a bezel core is restyled by the bezel itself — when the significance component sits inside one, it keeps 100% of its own real styling (Marigold Wash fill, its own border, its own radius); the bezel is a frame around it, not a replacement for it.
+
 ### Landing Hero
-The one place the system allows itself scale: a two-column asymmetric split (copy left, illustrated mark right; single column on mobile), headline up to `3.3rem`, no eyebrow above it. The lamp illustration on the right is the system's one hand-drawn asset — concentric Saffron rings suggesting radiating light, behind a simple Maroon-stroked diya bowl and a Saffron flame. It exists because a generic stock photo would be actively wrong for this content, not because the system suddenly likes illustration; nowhere else in the app has one.
+The one place the system allows itself real scale: a two-column asymmetric split (copy left, illustrated mark right; single column on mobile), headline clamped up to `4.4rem` (Impeccable's global ceiling is 6rem; this stays well under it), one eyebrow pill above it — the system's only page with an eyebrow at all, which is what keeps it earning its place instead of becoming per-section wallpaper. The lamp illustration sits inside an accent Bezel — the system's one hand-drawn asset: four concentric Saffron rings suggesting radiating light, a Maroon-stroked diya bowl, and a Saffron flame that idles with a slow 3.4s flicker (opacity and a subtle vertical scale, `prefers-reduced-motion` turns it off entirely). It exists because a generic stock photo would be actively wrong for this content, not because the system suddenly likes illustration; nowhere else in the app has one.
+
+### Collections Bento (Landing only)
+Six collections, six real story counts (152 total, verified against the catalog, never rounded or invented), arranged as a genuinely asymmetric grid rather than six equal cards: Ramayana — the only collection with written content — takes a 2×2 featured Bezel tile; the other five fill the remaining five cells of a 3×3 grid exactly, so there's never an empty cell. Collapses to a single-column stack on mobile, Ramayana first.
+
+### Nested CTA
+The Landing page's primary buttons (hero, closing band) add a small circular icon chip nested flush against the button's trailing edge — a translucent white circle holding a `↗`, standard `button-primary` underneath. It's a Landing-only variant (`.landing-cta`), not a change to the global primary button used throughout the reading app; the reading app's CTAs ("Continue Reading," "Next: …") stay exactly as they are.
+
+### Scroll Reveal (Landing only)
+Sections fade up through a slight blur as they enter the viewport (`translateY(28px)` + `blur(6px)` → resolved, `700ms`, `var(--ease-out)`), via a small `IntersectionObserver` component rather than a scroll listener. This is the one motion budget in the whole app that can run this heavy, because Landing is the one page in the app seen rarely — once at signup, maybe again if a visitor logs out — where Emil Kowalski's frequency rule says the delight budget actually lives. Content is never gated behind the reveal: reduced-motion users, and anyone whose browser lacks `IntersectionObserver`, get the section visible immediately instead of waiting on a transition that might not fire.
 
 ### Page Transitions
 Every internal navigation (`<Link viewTransition>` / `navigate(to, { viewTransition: true })`, React Router 7's native wrapper around the browser's View Transitions API) crossfades the outgoing and incoming page instead of hard-cutting. One uniform duration, `--duration-page: 170ms`, on `var(--ease-out)` — tuned to the *reader's* chapter-to-chapter navigation, the highest-frequency route change in the app, since a fast crossfade also reads fine on pages visited only occasionally but a leisurely one would drag on the reader. `prefers-reduced-motion` disables the transition's own animation entirely (content still swaps, just without motion); it does not touch the `.enter`/`.enter-stagger` content-settle animations that follow.
@@ -239,6 +255,8 @@ Durations stay under 300ms everywhere: 130ms press feedback, 170ms page transiti
 - **Do** give large display/headline text slightly negative letter-spacing (`-0.01` to `-0.015em`); leave body and label text at their existing values. Tracking is size-specific, never one number for the whole scale.
 - **Do** use one CTA label per intent, everywhere it appears: "Create an account" for signup, "Sign in" for login. Never introduce a synonym ("Get started," "Sign up," "Log in") for an intent that already has a label.
 - **Do** show real numbers and real content in marketing copy — the Landing page states the actual catalog size (152 stories, 12 written) and quotes an actual chapter's significance text, not an invented statistic or a fabricated testimonial.
+- **Do** use `--saffron-text` (`#8d5914`), never `--saffron` (`#b8741a`), for any small text under 18px. Check new saffron-colored text against this rule before shipping — it's the specific mistake that shipped five times before an audit caught it.
+- **Do** let the Landing page's brand register run bigger and richer than the product register (larger type, the Bezel system, the asymmetric bento, scroll reveal) — composition and scale are where brand register is allowed to diverge from product register; palette, type family, and the No-Shadow Rule are not.
 
 ### Don't:
 - **Don't** introduce a third accent hue. Maroon and Saffron are the entire color vocabulary; a new state is a tone or opacity shift of one of the two, never a new color.
