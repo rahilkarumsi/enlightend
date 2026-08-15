@@ -13,6 +13,7 @@ colors:
   saffron-text: "#8d5914"
   saffron-wash: "#f7ecd9"
   hairline: "#e4dccc"
+  kajal: "#17110b"
 typography:
   display:
     fontFamily: "Charter, 'Iowan Old Style', Georgia, 'Times New Roman', serif"
@@ -128,6 +129,7 @@ The palette reads as manuscript, not screen: warm paper, ink-dark text, two ritu
 - **Ink Soft** (`#6b5d4f`): secondary text — descriptions, subtitles, recap text, journey stat labels.
 - **Ink Faint** (`#9c8d7c`): tertiary text — sequence numbers, faint labels, placeholder-adjacent copy. Reserved for genuinely de-emphasized content, not body text.
 - **Hairline** (`#e4dccc`): the only border color in the system. Every card, nav, divider, and dashed "planned" outline uses this one value.
+- **Kajal** (`#17110b`): lamp-black, the soot of a burning diya. The landing page's ground and the system's only dark surface; it never appears inside the reading app. On Kajal the text tiers are Paper (17:1) and Paper at 78% / 60% alpha (10.8:1 / 6.7:1), hairlines are Paper at 16% alpha, and the accent duty passes from Maroon (2:1 on Kajal, unusable) to full-strength Saffron (4.9:1) — the flame against the dark.
 
 ### Named Rules
 **The Two-Accent Rule.** Only maroon and saffron ever carry color. No third hue enters the palette — not for success/error states, not for data viz, not for decoration. If a new state needs a color, it is expressed as an opacity or tone shift of these two, never a new hue.
@@ -210,13 +212,13 @@ Login and Signup share one shape: a Paper Raised card, 12px radius, 1px Hairline
 Label above input, always (never a placeholder standing in for a label). Input: Paper background (one step down from the card's Paper Raised, so the field reads as a hole to fill, not another surface), 1px Hairline border, 8px radius, Saffron border plus a 2px Saffron focus-visible outline on focus. Helper text below in Ink Soft; validation errors below in Maroon. A form-level error (wrong password, duplicate email) renders as a Marigold Wash banner above the fields, not a toast — the user is still on the form and needs the message to stay put.
 
 ### The Landing: the atmospheric register
-The signed-out landing page runs a deliberately different rhythm from everything else in the app: extremely minimal, one idea per screen, full-bleed photography carrying the dark moments, long quiet gaps of Paper between them. Same tokens, same single serif, same two accents; only the pacing changes. Its pieces:
+The signed-out landing page runs a deliberately different rhythm from everything else in the app: extremely minimal, one idea per screen, and fully dark — the whole page sits on Kajal so the photography and the quiet Paper text share one continuous night, and the full-bleed images melt into the ground at their edges instead of ending at hard seams. Same single serif, same honesty; the accent on this ground is Saffron (see the Kajal entry under Colors). Its pieces:
 
 - **Hero.** One full-viewport photograph (lit diyas against dark stone, credited), a soft top-and-bottom Ink-tinted scrim, and one line of Paper-colored serif in the lower left: "You have heard these stories before." with an italic sub-line. Two quiet CTAs. The nav is absolute over the hero (light wordmark, "Sign in" text link, "Create an account" outline pill) and simply scrolls away; the page body carries the CTAs from there on.
-- **Statement.** A near-full-viewport centered section on Paper: one large light-weight serif thought (18ch max) and one short supporting paragraph. Nothing else on the screen.
+- **Statement.** A near-full-viewport centered section on Kajal: one large light-weight serif thought in Paper (18ch max) and one short supporting paragraph. Nothing else on the screen.
 - **The held section.** A full-viewport photograph (temple pillars at Lepakshi, credited) that pins for about 1.6 viewports while two lines exchange: "Every chapter is told twice." gives way to "Once as story, once as meaning." The photograph slowly closes in (scale 1 to 1.08) across the pin. Under reduced motion the section does not pin and both lines simply sit stacked, visible.
-- **Index.** The six collections as a quiet ruled list (name, one-line note, real count), not cards, not a bento. Hover shifts the name to Maroon. The honest catalog note (152 catalogued, twelve written) sits below in Ink Faint.
-- **Close + footer.** One centered line, the standard primary/secondary buttons, then the draft-status note and the photo credits.
+- **Index.** The six collections as a quiet ruled list (name, one-line note, real count), not cards, not a bento. Paper names on Kajal, hairlines at 16% Paper alpha; hover shifts the name to Saffron. The honest catalog note (152 catalogued, twelve written) sits below at 60% Paper alpha.
+- **Close + footer.** One centered line, then the light-on-dark CTA pair (Paper-filled button with Maroon text, underlined light link — the same vocabulary as the hero), then the draft-status note and the photo credits.
 
 Both photographs are swappable art slots: replace the files under `public/images/` and the page re-skins without touching code.
 
@@ -268,7 +270,7 @@ Durations stay under 300ms everywhere: 130ms press feedback, 170ms page transiti
 - **Do** use `--saffron-text` (`#8d5914`), never `--saffron` (`#b8741a`), for any small text under 18px. Check new saffron-colored text against this rule before shipping — it's the specific mistake that shipped five times before an audit caught it.
 - **Do** let the Landing page's brand register run at its own pace (full-bleed photography, one idea per screen, Lenis + GSAP scroll choreography) — composition, pacing, and scale are where brand register is allowed to diverge from product register; palette, type family, and the No-Shadow Rule are not.
 - **Do** self-host real photography under `public/images/` (never hotlink to a third-party CDN) and credit the photographer by name, linked to their profile, whenever an image is a real photo rather than an illustration.
-- **Do** keep the landing's dark, image-led moments to the two that structure the page (the hero and the held section). They are the page's atmospheric spine, a deliberate system; they are not a precedent for dark sections inside the reading app, which stays on Paper everywhere.
+- **Do** keep the theme split absolute: the landing is dark (Kajal) end to end, the reading app is light (Paper) end to end. One theme per page, never sections flipping mid-scroll, and Kajal never leaks into the app.
 
 ### Don't:
 - **Don't** introduce a third accent hue. Maroon and Saffron are the entire color vocabulary; a new state is a tone or opacity shift of one of the two, never a new color.
