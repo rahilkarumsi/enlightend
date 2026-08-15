@@ -2,6 +2,7 @@ import type {
   Chapter,
   ChatMessage,
   CharacterDetail,
+  FlameStatus,
   Journey,
   QuizAnswer,
   QuizAttemptResult,
@@ -59,6 +60,7 @@ export const api = {
   chapter: (id: string) => get<Chapter>(`/chapters/${id}`),
   character: (id: string) => get<CharacterDetail>(`/characters/${id}`),
   journey: () => get<Journey>("/journey"),
+  flame: () => get<FlameStatus>("/flame"),
   markOpened: (chapterId: string) =>
     send<{ ok: true }>("POST", "/progress/opened", { chapterId }),
   markCompleted: (chapterId: string) =>

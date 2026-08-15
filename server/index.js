@@ -458,6 +458,44 @@ app.get("/api/journey", (req, res) => {
   });
 });
 
+// ---------- Engagement flame ----------
+// A single ambient number, not a streak dashboard: PRODUCT.md's anti-
+// reference explicitly rules out badges/streak counters ("this isn't
+// Duolingo for scripture"), so this stays a lone 0..1 intensity with no
+// exposed day-count, quiz-count, or level number attached — clients turn
+// it into a bigger, warmer flame, nothing else. Reading days already
+// requires an explicit chapter open/complete, and quiz attempts require
+// finishing a quiz, so all three inputs reflect real engagement, not
+// just app opens.
+function computeFlameIntensity(userId) {
+  const chaptersCompleted = Number(
+    db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM reading_progress WHERE user_id = ? AND completed_at IS NOT NULL",
+      )
+      .get(userId).n,
+  );
+  const daysActive = Number(
+    db.prepare("SELECT COUNT(*) AS n FROM reading_days WHERE user_id = ?").get(userId).n,
+  );
+  const quizzesTaken = Number(
+    db.prepare("SELECT COUNT(*) AS n FROM quiz_attempts WHERE user_id = ?").get(userId).n,
+  );
+  // Days and quizzes are weighted above raw chapter count since they're
+  // more deliberate signals (returning on a separate day, finishing a
+  // whole quiz) than passively finishing whatever chapter is next.
+  const points = chaptersCompleted * 2 + daysActive * 3 + quizzesTaken * 6;
+  // Asymptotic rather than capped: intensity keeps inching toward 1 with
+  // continued reading instead of hitting a hard "maxed out" ceiling,
+  // which fits a practice that's meant to deepen indefinitely rather
+  // than a game that's meant to be beaten.
+  return 1 - Math.exp(-points / 60);
+}
+
+app.get("/api/flame", (req, res) => {
+  res.json({ intensity: computeFlameIntensity(req.user.id) });
+});
+
 // ---------- Quizzes ----------
 // Comprehension quizzes exist only for stories that have been written —
 // a story with no quiz_questions rows simply doesn't appear in this list

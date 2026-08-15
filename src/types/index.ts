@@ -11,6 +11,10 @@ export interface User {
   createdAt: string;
 }
 
+export interface FlameStatus {
+  intensity: number;
+}
+
 export interface StoryProgress {
   totalChapters: number;
   openedChapters: number;

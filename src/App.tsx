@@ -1,14 +1,16 @@
+import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "./auth";
+import { api } from "./api";
 import ChatWidget from "./components/ChatWidget";
-import BrandMark from "./components/BrandMark";
 import AppTour from "./components/AppTour";
 import { hasCompletedTour } from "./components/tourUtils";
-import { useEffect, useState } from "react";
+import EngagementFlame from "./components/EngagementFlame";
 
 function App() {
   const { user } = useAuth();
   const [showTour, setShowTour] = useState(false);
+  const [flameIntensity, setFlameIntensity] = useState(0);
 
   useEffect(() => {
     if (user && !hasCompletedTour()) {
@@ -23,12 +25,19 @@ function App() {
 
   const handleTourComplete = () => setShowTour(false);
 
+  useEffect(() => {
+    api
+      .flame()
+      .then((f) => setFlameIntensity(f.intensity))
+      .catch(() => {});
+  }, []);
+
   return (
     <>
       <nav className="app-nav">
         <NavLink to="/" end viewTransition className="app-nav-brand" aria-label="enlightend, Library">
           <span className="app-nav-brand-badge" aria-hidden="true">
-            <BrandMark size={16} />
+            <EngagementFlame size={16} intensity={flameIntensity} />
           </span>
         </NavLink>
         <span className="app-nav-links">

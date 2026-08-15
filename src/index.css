@@ -1150,6 +1150,12 @@ html[data-vt="story"]::view-transition-new(root) {
   color: var(--accent);
 }
 
+.journey-flame {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+
 .journey-summary {
   display: flex;
   justify-content: center;
