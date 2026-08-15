@@ -1,0 +1,30 @@
+// DRAFT — first-draft retelling based on the Shiva Purana and wider
+// Puranic tradition. For human review before publication. See
+// CONTENT_NOTES.md. Direct prequel to this library's earlier telling
+// of "Somnath," which already recaps this curse briefly — review the
+// two together.
+
+export default {
+  id: "the-waning-of-the-moon",
+  chapters: [
+    {
+      title: "Twenty-Seven Wives and One Favorite",
+      body: `Chandra, the moon god, married all twenty-seven daughters of the sage-patriarch Daksha — the same Daksha this library has already told clashing catastrophically with Shiva over his daughter Sati's own marriage — each of the twenty-seven representing one of the lunar mansions the moon passes through across its monthly circuit of the sky, a marriage arrangement meant to bind Chandra's own movement to all twenty-seven equally, spending time and attention with each in fair and predictable rotation. Chandra, however, grew so attached to Rohini specifically, the tradition holding her the most beautiful and most beloved among her sisters, that he began neglecting the other twenty-six almost entirely, lavishing on Rohini alone the devotion and companionship every one of his wives had equal claim to by the terms of their shared marriage.
+
+The neglected wives, wounded by a favoritism that left them each waiting indefinitely for a husband who spent nearly all his time with only one among them, brought their grievance to their father, and Daksha, already inclined by temperament this library has already shown elsewhere toward sharp and uncompromising judgment, cursed Chandra without softening the sentence: he would waste away, his own light and substance diminishing steadily, until nothing at all remained of him — a punishment matched precisely to the crime, since a husband who had made himself scarce for twenty-six wives would now, by the curse's own logic, become scarce to the entire world that depended on his light.`,
+      significance: `Chandra's favoritism, unlike many of the tradition's more dramatic offenses, is a genuinely ordinary failure — inequitable attention among many obligations, a fault any reader might recognize in smaller form from their own life — and the tradition's willingness to curse so relatable a flaw this severely signals how seriously it takes fairness owed across multiple, equally legitimate claims on a person's care.
+
+Daksha's curse arriving swift and total, with no attempt at mediation or lesser correction first, continues this library's established characterization of him as a figure whose judgments run to extremity — a pattern that will, in stories this collection has already told, eventually cost him considerably more than it costs Chandra here.`,
+    },
+    {
+      title: "A Curse Turned Into a Cycle",
+      recap: "Cursed by Daksha for neglecting twenty-six of his twenty-seven wives in favor of Rohini alone, Chandra has begun steadily wasting away, threatening to vanish from the sky entirely.",
+      body: `Chandra, watching his own light diminish night after night and understanding that unchecked the curse would eventually erase him from the sky altogether — a catastrophe the tradition notes would have disrupted far more than his own personal fate, since the moon's own cycle governs tides, plant growth, and the timing of countless rites across the whole of creation — sought refuge at last in worship of Shiva, undertaking penance at the site this library has already told becoming Prabhasa, where the story of Somnath's own founding recaps this same curse briefly as its own opening context. Shiva, moved by a devotion sincere enough to answer even so serious a transgression, could not simply erase Daksha's curse outright — the tradition holds curses of this weight as binding even against a god's own wish to overturn them entirely, a debt that must be paid rather than merely forgiven — but found instead a resolution that honored both the curse's own binding force and Chandra's own genuine remorse.
+
+Rather than let Chandra vanish permanently, Shiva decreed that the curse would run its course only partially before reversing: Chandra would wane, exactly as Daksha's curse demanded, across the dark half of each month, diminishing steadily toward nothing — and would then wax again, restored across the bright half of the same month by Shiva's own countervailing grace, an endless cycle rather than a single terminal decline. Shiva sealed this resolution by taking the moon's own slender crescent, the sliver that remains at its thinnest point in the cycle, and wearing it thereafter in his own matted hair as a permanent mark of the mercy he had shown — a detail the wider tradition holds explains one of Shiva's own most recognizable epithets, Chandrashekhara, "he who wears the moon as his crest." Chandra, restored to a fate considerably gentler than the curse's own original terms, learned in the process to divide his attention properly among all twenty-seven of his wives in turn, the monthly cycle itself becoming, in some tellings, a lasting reminder built into the sky of the fairness his earlier favoritism had so badly failed to practice.`,
+      significance: `Shiva's resolution — honoring the curse's binding force while transforming its outcome from permanent erasure into an endless cycle — is one of the tradition's clearest illustrations of a principle this library has already shown at work in other stories: divine grace here does not override consequence but works within and alongside it, finding room for mercy without simply canceling the debt a genuine wrongdoing incurred.
+
+That the moon's own waxing and waning becomes, by the story's own telling, a permanent monthly reminder of both Chandra's failure and his correction gives the sky's most familiar cycle a moral weight worth naming explicitly in the retelling — a detail a reviewer should confirm sits comfortably alongside the astronomical reality without overstating the tale's own explanatory claim on it.`,
+    },
+  ],
+};

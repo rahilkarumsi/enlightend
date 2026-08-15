@@ -117,7 +117,7 @@ const insertChapter = db.prepare(
    VALUES (?, ?, ?, ?, ?, ?, ?)`,
 );
 const insertCharacter = db.prepare(
-  `INSERT INTO characters (id, name, aliases, role, dharma, bio, related_character_ids)
+  `INSERT INTO characters (id, name, aliases, role, dharma, bio, relations)
    VALUES (?, ?, ?, ?, ?, ?, ?)`,
 );
 const insertStoryCharacter = db.prepare(
@@ -138,7 +138,7 @@ for (const c of characters) {
     c.role,
     c.dharma,
     c.bio,
-    JSON.stringify(c.relatedCharacterIds ?? []),
+    JSON.stringify(c.relations ?? []),
   );
 }
 
