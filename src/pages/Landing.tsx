@@ -150,7 +150,7 @@ export default function Landing() {
 
       <section className="lp-hero">
         <div className="lp-hero-media" aria-hidden="true">
-          <img src="/images/diya-hero.jpg" alt="" />
+          <img src="/images/india.jpg" alt="" />
         </div>
         <div className="lp-hero-text">
           <h1>You have heard these stories before.</h1>
@@ -177,7 +177,7 @@ export default function Landing() {
 
       <section className="lp-held">
         <div className="lp-held-media" aria-hidden="true">
-          <img src="/images/temple-band.jpg" alt="" />
+          <img src="/images/black.jpg" alt="" />
         </div>
         <div className="lp-held-lines">
           <p className="lp-held-line lp-held-line--first">
@@ -201,7 +201,7 @@ export default function Landing() {
           ))}
         </ul>
         <p className="lp-index-note">
-503 stories are catalogued. Twenty-two are written in full today, across
+503 stories are catalogued. Sixty-two are written in full today, across
           every collection. The rest are shown honestly as coming soon while
           the library grows.
         </p>
@@ -223,24 +223,6 @@ export default function Landing() {
         <p>
           Every retelling here is a first draft awaiting human review for
           accuracy and faithfulness.
-        </p>
-        <p className="lp-footer-credits">
-          Photographs by{" "}
-          <a
-            href="https://unsplash.com/@dilipr_13"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Dilip Rathod
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://unsplash.com/@suhashanjar"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Suhas Hanjar
-          </a>
         </p>
       </footer>
     </div>
