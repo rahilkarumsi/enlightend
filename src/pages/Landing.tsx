@@ -2,36 +2,6 @@ import { Link } from "react-router-dom";
 import PublicHeader from "../components/PublicHeader";
 import Reveal from "../components/Reveal";
 
-function LampMark() {
-  return (
-    <svg
-      className="landing-lamp"
-      viewBox="0 0 240 240"
-      fill="none"
-      role="img"
-      aria-label="An oil lamp, illustrated"
-    >
-      <circle cx="120" cy="112" r="52" className="landing-lamp-ring" />
-      <circle cx="120" cy="112" r="76" className="landing-lamp-ring" />
-      <circle cx="120" cy="112" r="100" className="landing-lamp-ring" />
-      <circle cx="120" cy="112" r="118" className="landing-lamp-ring landing-lamp-ring--faint" />
-      <path
-        d="M120 64c-20 27-22 48 0 62 22-14 20-35 0-62Z"
-        className="landing-lamp-flame"
-      />
-      <path
-        d="M36 150c0 23 38 36 84 36s84-13 84-36"
-        className="landing-lamp-bowl"
-      />
-      <path
-        d="M36 150c0-10 38-17 84-17s84 7 84 17"
-        className="landing-lamp-bowl"
-      />
-      <path d="M92 150c0-8 12-14 28-14s28 6 28 14" className="landing-lamp-bowl-inner" />
-    </svg>
-  );
-}
-
 const COLLECTIONS = [
   {
     name: "Ramayana",
@@ -74,7 +44,11 @@ export default function Landing() {
       <section className="landing-hero">
         <Reveal className="landing-hero-copy">
           <span className="landing-eyebrow">Itihasa &amp; Purana</span>
-          <h1>What happened, and why it matters.</h1>
+          <h1>
+            What happened,
+            <br />
+            and why it <em>matters</em>.
+          </h1>
           <p className="landing-hero-sub">
             Chapter-by-chapter retellings of the Ramayana, Mahabharata, and
             more, each paired with the dharma behind it.
@@ -90,11 +64,21 @@ export default function Landing() {
           </div>
         </Reveal>
         <Reveal className="landing-hero-asset" delay={120}>
-          <div className="bezel bezel--accent landing-hero-bezel" aria-hidden="true">
+          <div className="bezel bezel--accent landing-hero-bezel">
             <div className="bezel-core landing-hero-bezel-core">
-              <LampMark />
+              <img
+                src="/images/diya-hero.jpg"
+                alt="Lit oil lamps glowing against the dark, on stone steps"
+                className="landing-hero-photo"
+              />
             </div>
           </div>
+          <p className="landing-photo-credit">
+            Photo by{" "}
+            <a href="https://unsplash.com/@dilipr_13" target="_blank" rel="noopener noreferrer">
+              Dilip Rathod
+            </a>
+          </p>
         </Reveal>
       </section>
 
@@ -177,15 +161,28 @@ export default function Landing() {
       </Reveal>
 
       <Reveal className="landing-cta-band">
-        <div className="bezel bezel--accent landing-cta-bezel">
-          <div className="bezel-core landing-cta-core">
+        <div
+          className="landing-photo-band"
+          style={{ backgroundImage: "url(/images/temple-band.jpg)" }}
+        >
+          <div className="landing-photo-band-scrim">
             <h2>Begin with a single chapter.</h2>
-            <Link to="/signup" className="button-primary landing-cta" viewTransition>
+            <Link
+              to="/signup"
+              className="button-primary landing-cta landing-cta--on-dark"
+              viewTransition
+            >
               Create an account
               <span className="landing-cta-icon" aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
+        <p className="landing-photo-credit landing-photo-credit--band">
+          Temple pillars at Lepakshi. Photo by{" "}
+          <a href="https://unsplash.com/@suhashanjar" target="_blank" rel="noopener noreferrer">
+            Suhas Hanjar
+          </a>
+        </p>
       </Reveal>
 
       <footer className="landing-footer">
