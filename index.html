@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>enlightend</title>
+    <script>
+      // Anti-flash: applies a cached dark-theme choice before first paint,
+      // so a returning user never sees a flash of the light theme while
+      // the account itself is still loading. auth.tsx reconciles this
+      // cache with the server's value once /api/auth/me resolves.
+      try {
+        if (localStorage.getItem("enlightend-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

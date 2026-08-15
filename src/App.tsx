@@ -1,29 +1,68 @@
-import { NavLink, Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-import StoryDetail from "./pages/StoryDetail";
-import ChapterReader from "./pages/ChapterReader";
-import CharacterPage from "./pages/CharacterPage";
-import Journey from "./pages/Journey";
+import { NavLink, Outlet } from "react-router-dom";
+import { useAuth } from "./auth";
+import ChatWidget from "./components/ChatWidget";
+import BrandMark from "./components/BrandMark";
 
 function App() {
+  const { user } = useAuth();
+
   return (
     <>
       <nav className="app-nav">
-        <NavLink to="/" end>
-          Library
+        <NavLink to="/" end viewTransition className="app-nav-brand" aria-label="enlightend, Library">
+          <span className="app-nav-brand-badge" aria-hidden="true">
+            <BrandMark size={16} />
+          </span>
         </NavLink>
-        <NavLink to="/journey">My Journey</NavLink>
+        <span className="app-nav-links">
+          <NavLink to="/" end viewTransition>
+            {({ isActive }) => (
+              <>
+                Library
+                {isActive && (
+                  <span
+                    className="app-nav-mark"
+                    style={{ viewTransitionName: "nav-indicator" }}
+                  />
+                )}
+              </>
+            )}
+          </NavLink>
+          <NavLink to="/journey" viewTransition>
+            {({ isActive }) => (
+              <>
+                My Journey
+                {isActive && (
+                  <span
+                    className="app-nav-mark"
+                    style={{ viewTransitionName: "nav-indicator" }}
+                  />
+                )}
+              </>
+            )}
+          </NavLink>
+          <NavLink to="/quizzes" viewTransition>
+            {({ isActive }) => (
+              <>
+                Quizzes
+                {isActive && (
+                  <span
+                    className="app-nav-mark"
+                    style={{ viewTransitionName: "nav-indicator" }}
+                  />
+                )}
+              </>
+            )}
+          </NavLink>
+        </span>
+        <NavLink to="/profile" viewTransition className="app-nav-account" aria-label="Profile">
+          <span className="app-nav-account-avatar" aria-hidden="true">
+            {user?.avatar}
+          </span>
+        </NavLink>
       </nav>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/journey" element={<Journey />} />
-        <Route path="/story/:storyId" element={<StoryDetail />} />
-        <Route
-          path="/story/:storyId/chapter/:chapterId"
-          element={<ChapterReader />}
-        />
-        <Route path="/character/:characterId" element={<CharacterPage />} />
-      </Routes>
+      <Outlet />
+      <ChatWidget />
     </>
   );
 }

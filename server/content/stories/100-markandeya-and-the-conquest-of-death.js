@@ -1,0 +1,31 @@
+// DRAFT — first-draft retelling based on the Shiva Purana and Skanda
+// Purana. For human review before publication. See CONTENT_NOTES.md.
+
+export default {
+  id: "markandeya-and-the-conquest-of-death",
+  chapters: [
+    {
+      title: "A Life Measured in Advance",
+      body: `Mrikandu and his wife, a sage and his devoted wife who had spent years in prayer for a son, were given a choice by Shiva rather than a simple, unqualified gift: they could have a son who would live a long, undistinguished life, or a son of extraordinary virtue and wisdom who would die at only sixteen. They chose, without much hesitation, the second — a child worth having fully, however briefly, over a longer life that promised nothing remarkable in it — and their son Markandeya grew exactly as the boon had promised: brilliant, devoted, and marked from birth with a lifespan his own parents had knowingly agreed to on his behalf.
+
+Markandeya himself learned of the arrangement as he grew older, and rather than spending his remaining years in dread of the date already fixed for him, he turned that knowledge into the same total devotion his parents had prayed for in the first place — worshipping Shiva with an intensity that only deepened as his sixteenth year approached, understanding with total clarity exactly how little time remained and choosing to spend every bit of it in prayer rather than in fear.
+
+When the day arrived, Markandeya was in a temple, seated before a Shiva-linga in the depths of worship, when Yama, lord of death, appeared exactly on schedule to claim the life the original boon had promised would end precisely here. Markandeya, seeing death itself arrive to take him, did not flee the temple or beg for an extension he had already known, his whole life, was never going to be offered. He wrapped his arms around the linga before him and continued his prayer without interruption, meeting the appointed hour in the middle of the exact devotion that had defined his entire short life.`,
+      significance: `The parents' choice — brilliance and virtue over length, knowingly and deliberately — sets up a story that is, from its very first scene, about the relationship between a life's duration and its actual worth, a question the tradition does not treat as rhetorical: sixteen years lived in total devotion is offered as a real, defensible choice against a longer life spent on nothing in particular, not merely a tragic bargain regretted in hindsight.
+
+Markandeya's own composure as the appointed day approaches — devotion deepening rather than fear taking over — models the same acceptance this library has already traced in Bhishma's chosen death and Parikshit's final week: knowing exactly when death is coming does not have to produce despair. It can, the tradition insists across each of these examples, produce instead a clarity about how the remaining time is actually spent.`,
+    },
+    {
+      title: "Shiva Steps Out of the Stone",
+      recap: "Raised knowing his life was fated to end at sixteen, Markandeya has spent his final years in deepening devotion to Shiva — and on the appointed day, Yama, lord of death, has arrived at the temple exactly on schedule to claim him.",
+      body: `Yama cast his noose toward the boy still wrapped around the linga in unbroken prayer, and the tradition holds that the noose, in some tellings, caught Markandeya and the stone image together — an embrace so complete between devotee and deity that death's own instrument could not easily separate the worshipper from the object of his worship. It was in that same instant, the boundary between the stone and the god it represented dissolving at the exact moment death reached for both, that Shiva emerged from within the linga itself, no longer contained in stone but standing fully present before Yama's claim could be completed.
+
+Shiva's response to death arriving for his devotee was neither negotiation nor argument. He struck Yama down — some tellings render it as a direct blow, others as a kick delivered with an ease that made clear how little effort the confrontation actually required — interrupting death's own authority at the exact threshold where it had come to collect on a debt fixed since before Markandeya was even born. Yama, lord of death across the whole of creation, found himself overpowered by a single god's direct intervention on behalf of one devotee's unwavering worship.
+
+Shiva granted Markandeya what the original boon had never promised: not merely the completion of his fated sixteen years but release from death's claim entirely, becoming, by the tradition's account, eternally youthful and chiranjivi — one of a small number of beings granted freedom from ordinary mortality altogether. Yama's authority was restored shortly after, the natural order of death resuming its work across the rest of creation, but Markandeya himself remained the one exception the whole episode had been fought to secure — proof, carried forward in his own unaging person, that devotion complete enough could, in this one instance, reach further than even death's own fixed appointments.`,
+      significance: `Shiva's intervention does not argue that death is wrong or that Yama's authority is illegitimate — death continues its ordinary work for everyone else in creation the moment the confrontation ends. What the story insists on instead is that complete, unwavering devotion can, in rare and specific circumstances, move even the most fixed and universal law this tradition recognizes, a claim made carefully rather than as a general promise that faith exempts anyone from mortality as a rule.
+
+Markandeya's transformation into a chiranjivi — one who lives on, ageless, as a kind of living witness — matters for how later tradition uses him: a sage who appears across other stories and other ages, carrying forward the memory of what devotion accomplished for him at sixteen. The story closes not on a return to ordinary life extended indefinitely, but on something stranger and more particular: a single life, meant to be brief, made permanent instead, entirely on the strength of how completely it had been given over to worship in the time it was originally allotted.`,
+    },
+  ],
+};

@@ -1,0 +1,64 @@
+// DRAFT — comprehension quiz for "Hanuman and Sugriva's Alliance".
+// Written alongside the story; carries the same review status. See
+// CONTENT_NOTES.md.
+
+export default {
+  storyId: "hanuman-and-sugriva-alliance",
+  questions: [
+    {
+      prompt: "In what form does Hanuman first approach Ram and Lakshman?",
+      choices: ["A wandering brahmin", "His true vanara form", "A deer", "An old hermit woman"],
+      correctIndex: 0,
+      explanation:
+        "Hanuman tests the strangers' intentions disguised as a humble brahmin before dropping the disguise once Ram's eloquence convinces him of who they are.",
+    },
+    {
+      prompt: "What caused the rift between Sugriva and his brother Vali?",
+      choices: [
+        "Vali, presumed dead in a sealed cave, returned to find Sugriva ruling and his wife taken in",
+        "They fought over their father's throne directly",
+        "Vali accused Sugriva of allying with Ravana",
+        "Sugriva stole Vali's kingdom while he was on pilgrimage",
+      ],
+      correctIndex: 0,
+      explanation:
+        "After a year of silence from the cave where Vali chased the demon Mayavi, Sugriva sealed the entrance and took the throne in grief — and Vali, alive, returned to read it as betrayal.",
+    },
+    {
+      prompt: "What does Sugriva ask of Ram before fully committing to their alliance?",
+      choices: [
+        "Proof of Ram's strength, since he must risk everything against Vali",
+        "A written treaty",
+        "Ram's bow as collateral",
+        "That Lakshman stay behind as a hostage",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Having already been betrayed once by someone he loved, Sugriva asks for proof rather than take the friendship purely on faith.",
+    },
+    {
+      prompt: "How does Ram prove his strength to Sugriva?",
+      choices: [
+        "He kicks a demon's bones ten times farther than Vali once threw them, then shoots an arrow through seven sal trees",
+        "He lifts Mount Rishyamukha",
+        "He defeats Hanuman in a wrestling match",
+        "He recites the Vedas from memory",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Ram first sends Dundubhi's bones flying farther than Vali's legendary throw, then, at Sugriva's continued doubt, looses a single arrow through seven sal trees.",
+    },
+    {
+      prompt: "What do Ram and Sugriva pledge to each other around a ritual fire?",
+      choices: [
+        "Ram will help Sugriva reclaim his throne; Sugriva will help search for Sita",
+        "Sugriva will fight in Ram's war against Ravana directly",
+        "Ram will marry into Sugriva's family",
+        "Sugriva will guard Ayodhya while Ram is in exile",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Their fire-sealed friendship binds each to supply what the other needs: Ram's help restoring Sugriva's throne, in exchange for the vanara kingdom's help finding Sita.",
+    },
+  ],
+};
