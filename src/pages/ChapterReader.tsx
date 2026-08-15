@@ -65,16 +65,20 @@ export default function ChapterReader() {
   const finishChapter = async () => {
     await api.markCompleted(chapter.id).catch(() => {});
     if (chapter.next) {
-      navigate(`/story/${chapter.storyId}/chapter/${chapter.next.id}`);
+      navigate(`/story/${chapter.storyId}/chapter/${chapter.next.id}`, {
+        viewTransition: true,
+      });
     } else {
-      navigate(`/story/${chapter.storyId}`);
+      navigate(`/story/${chapter.storyId}`, { viewTransition: true });
     }
   };
 
   return (
-    <div className="page reader reader-fade" key={chapter.id}>
+    <div className="page reader">
       <nav className="breadcrumb">
-        <Link to={`/story/${chapter.storyId}`}>← {chapter.story.title}</Link>
+        <Link to={`/story/${chapter.storyId}`} viewTransition>
+          ← {chapter.story.title}
+        </Link>
       </nav>
 
       <header className="reader-header">
@@ -110,6 +114,7 @@ export default function ChapterReader() {
           <Link
             className="button-secondary"
             to={`/story/${chapter.storyId}/chapter/${chapter.prev.id}`}
+            viewTransition
           >
             ← {chapter.prev.title}
           </Link>
