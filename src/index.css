@@ -1159,15 +1159,20 @@ button:focus-visible {
 }
 
 .landing-hero-copy h1 {
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: var(--ink);
   text-wrap: balance;
 }
 
+.landing-hero-copy h1 em {
+  font-style: italic;
+  color: var(--maroon);
+}
+
 .landing-hero-sub {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   font-size: 1.15rem;
   line-height: 1.65;
   color: var(--ink-soft);
@@ -1183,7 +1188,8 @@ button:focus-visible {
 
 .landing-hero-asset {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
 .landing-hero-bezel {
@@ -1193,69 +1199,36 @@ button:focus-visible {
 }
 
 .landing-hero-bezel-core {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2.5rem 2rem;
+  overflow: hidden;
+  padding: 0;
 }
 
-.landing-lamp {
+.landing-hero-photo {
+  display: block;
   width: 100%;
-  max-width: 15rem;
-  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
-.landing-lamp-ring {
-  fill: none;
-  stroke: var(--saffron);
-  stroke-opacity: 0.28;
-  stroke-width: 1;
+.landing-photo-credit {
+  margin-top: 0.7rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
 }
 
-.landing-lamp-ring--faint {
-  stroke-opacity: 0.14;
+.landing-photo-credit a {
+  color: var(--ink-faint);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 2px;
 }
 
-.landing-lamp-flame {
-  fill: var(--saffron-wash);
-  stroke: var(--saffron);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  transform-origin: 120px 126px;
-  animation: lamp-flicker 3.4s var(--ease-in-out) infinite;
-}
-
-@keyframes lamp-flicker {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scaleY(1);
+@media (hover: hover) and (pointer: fine) {
+  .landing-photo-credit a:hover {
+    color: var(--ink-soft);
   }
-  50% {
-    opacity: 0.88;
-    transform: scaleY(0.96);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .landing-lamp-flame {
-    animation: none;
-  }
-}
-
-.landing-lamp-bowl {
-  fill: none;
-  stroke: var(--maroon);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.landing-lamp-bowl-inner {
-  fill: none;
-  stroke: var(--maroon);
-  stroke-opacity: 0.4;
-  stroke-width: 1.5;
-  stroke-linecap: round;
 }
 
 .landing-section {
@@ -1460,17 +1433,69 @@ button:focus-visible {
   padding: 1.5rem 1.5rem 5rem;
 }
 
-.landing-cta-core {
-  padding: 3.5rem 2rem;
-  text-align: center;
+/* The one deliberate "color block" moment in the system: a real
+   photograph with a warm dark scrim, once per page, right before the
+   footer. Everywhere else stays on the light Paper theme; this is the
+   single, intentional exception, not a drift toward a second palette. */
+.landing-photo-band {
+  position: relative;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  min-height: 22rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: 15% 40%;
 }
 
-.landing-cta-core h2 {
-  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-  letter-spacing: -0.015em;
-  color: var(--ink);
+.landing-photo-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(43, 33, 24, 0.5) 0%,
+    rgba(43, 33, 24, 0.8) 100%
+  );
+}
+
+.landing-photo-band-scrim {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 3.5rem 2rem;
+}
+
+.landing-photo-band-scrim h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+  color: var(--paper);
   margin-bottom: 1.75rem;
   text-wrap: balance;
+}
+
+.landing-cta--on-dark {
+  background: var(--paper-raised);
+  color: var(--maroon);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-cta--on-dark:hover {
+    background: var(--paper);
+  }
+}
+
+.landing-cta--on-dark:active {
+  background: var(--paper);
+}
+
+.landing-cta--on-dark .landing-cta-icon {
+  background: rgba(122, 46, 46, 0.12);
+}
+
+.landing-photo-credit--band {
+  margin-top: 0.75rem;
 }
 
 .landing-cta {
