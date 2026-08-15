@@ -10,6 +10,10 @@
   --saffron-text: #8d5914;
   --saffron-wash: #f7ecd9;
   --hairline: #e4dccc;
+
+  /* Kajal: lamp-black, the soot of a burning diya. The landing page's
+     ground and the system's only dark surface; never used in the app. */
+  --kajal: #17110b;
   --serif: "Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
 
   /* Motion: strong custom curves, never a bare CSS default.
@@ -1075,14 +1079,17 @@ button:focus-visible {
 }
 
 /* ---------- Landing: the atmospheric register ---------- */
-/* Calm, reverent, one idea per screen. Full-bleed photography carries
-   the dark moments; everything between stays on Paper. Motion (Lenis
-   smooth scroll, GSAP reveals, the pinned held-section) lives in
-   Landing.tsx and switches off entirely under prefers-reduced-motion,
-   so every rule here must read correctly with zero JS motion. */
+/* Calm, reverent, one idea per screen, and the system's one dark
+   surface: the whole page sits on Kajal so the photography and the
+   quiet Paper text share a single continuous night. On this ground the
+   accent duty passes from Maroon (2:1 here, unusable) to full Saffron
+   (4.9:1), the color of the lamp flame itself. Motion (Lenis, GSAP
+   reveals, the pinned held-section) lives in Landing.tsx and switches
+   off entirely under prefers-reduced-motion, so every rule here must
+   read correctly with zero JS motion. */
 
 .lp {
-  background: var(--paper);
+  background: var(--kajal);
   min-height: 100dvh;
 }
 
@@ -1161,7 +1168,8 @@ button:focus-visible {
     180deg,
     rgba(23, 17, 11, 0.45) 0%,
     rgba(23, 17, 11, 0.1) 40%,
-    rgba(23, 17, 11, 0.55) 100%
+    rgba(23, 17, 11, 0.6) 88%,
+    var(--kajal) 100%
   );
 }
 
@@ -1247,9 +1255,9 @@ button:focus-visible {
 .lp-statement h2 {
   font-size: clamp(1.9rem, 4vw, 3.1rem);
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--paper);
   max-width: 18ch;
   text-wrap: balance;
 }
@@ -1257,8 +1265,8 @@ button:focus-visible {
 .lp-statement p {
   margin-top: 1.75rem;
   font-size: 1rem;
-  line-height: 1.85;
-  color: var(--ink-soft);
+  line-height: 1.9;
+  color: rgba(250, 246, 238, 0.78);
   max-width: 46ch;
 }
 
@@ -1288,7 +1296,13 @@ button:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(23, 17, 11, 0.62);
+  background: linear-gradient(
+    180deg,
+    rgba(23, 17, 11, 0.95) 0%,
+    rgba(23, 17, 11, 0.62) 15%,
+    rgba(23, 17, 11, 0.62) 85%,
+    rgba(23, 17, 11, 0.95) 100%
+  );
 }
 
 .lp-held-lines {
@@ -1327,12 +1341,12 @@ button:focus-visible {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--paper);
   margin-bottom: clamp(2.5rem, 6vh, 4rem);
 }
 
 .lp-index-list {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid rgba(250, 246, 238, 0.16);
 }
 
 .lp-index-row {
@@ -1341,7 +1355,7 @@ button:focus-visible {
   align-items: baseline;
   gap: 0.4rem 2rem;
   padding: 1.6rem 0.25rem;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid rgba(250, 246, 238, 0.16);
 }
 
 @media (min-width: 44rem) {
@@ -1352,19 +1366,19 @@ button:focus-visible {
 
 .lp-index-name {
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-  color: var(--ink);
+  color: var(--paper);
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .lp-index-row:hover .lp-index-name {
-    color: var(--maroon);
+    color: var(--saffron);
   }
 }
 
 .lp-index-desc {
   font-size: 0.92rem;
-  color: var(--ink-soft);
+  color: rgba(250, 246, 238, 0.72);
   grid-column: 1;
 }
 
@@ -1378,7 +1392,7 @@ button:focus-visible {
   grid-column: 2;
   grid-row: 1;
   font-size: 0.85rem;
-  color: var(--ink-faint);
+  color: rgba(250, 246, 238, 0.6);
 }
 
 @media (min-width: 44rem) {
@@ -1392,7 +1406,7 @@ button:focus-visible {
   margin-top: 2.25rem;
   font-size: 0.9rem;
   line-height: 1.7;
-  color: var(--ink-faint);
+  color: rgba(250, 246, 238, 0.6);
   max-width: 52ch;
 }
 
@@ -1407,7 +1421,7 @@ button:focus-visible {
   font-size: clamp(1.7rem, 3.4vw, 2.5rem);
   font-weight: 400;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--paper);
   margin-bottom: 1.75rem;
   text-wrap: balance;
 }
@@ -1415,7 +1429,8 @@ button:focus-visible {
 .lp-close-ctas {
   display: flex;
   justify-content: center;
-  gap: 0.9rem;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .lp-footer {
@@ -1423,13 +1438,13 @@ button:focus-visible {
   margin: 0 auto;
   padding: 2.5rem 1.5rem 3.5rem;
   text-align: center;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid rgba(250, 246, 238, 0.16);
 }
 
 .lp-footer p {
   font-size: 0.82rem;
   font-style: italic;
-  color: var(--ink-faint);
+  color: rgba(250, 246, 238, 0.6);
 }
 
 .lp-footer-credits {
@@ -1438,15 +1453,15 @@ button:focus-visible {
 }
 
 .lp-footer-credits a {
-  color: var(--ink-faint);
+  color: rgba(250, 246, 238, 0.6);
   text-decoration: underline;
-  text-decoration-color: var(--hairline);
+  text-decoration-color: rgba(250, 246, 238, 0.3);
   text-underline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .lp-footer-credits a:hover {
-    color: var(--ink-soft);
+    color: var(--paper);
   }
 }
 

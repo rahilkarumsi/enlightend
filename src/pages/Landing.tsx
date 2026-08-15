@@ -210,10 +210,10 @@ export default function Landing() {
       <section className="lp-close">
         <h2>Begin with a single chapter.</h2>
         <div className="lp-close-ctas">
-          <Link to="/signup" className="button-primary" viewTransition>
+          <Link to="/signup" className="lp-btn-light" viewTransition>
             Create an account
           </Link>
-          <Link to="/login" className="button-secondary" viewTransition>
+          <Link to="/login" className="lp-link-light" viewTransition>
             Sign in
           </Link>
         </div>
