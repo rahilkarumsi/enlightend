@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import BrandMark from "./BrandMark";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../auth";
+import { api } from "../api";
 
 /**
  * App Tour — a premium, animated onboarding for first-time users.
- * Matches the app's design system: Charter serif, Paper/Maroon/Saffron,
- * flat elevation, significance-callout treatment, spring-physics motion.
+ * Features: swipe gestures, keyboard nav, inline reader excerpt,
+ * working dark-mode toggle, and "Start Reading" deep-links to
+ * the first chapter of the first story.
  * Shown once per device via localStorage; user can reopen from Profile.
  */
 
@@ -13,150 +16,48 @@ interface TourStep {
   title: string;
   body: string;
   significance?: string;
-  illustration: React.ReactNode;
   cta?: { label: string; to?: string; action?: () => void; primary?: boolean };
-  spotlight?: string; // CSS selector to highlight (optional future enhancement)
 }
 
 const STEPS: TourStep[] = [
   {
     id: 1,
     title: "Welcome to enlightend",
-    body: "A mobile-first reading app for Hindu sacred stories — itihasa and Puranic narrative — presented as chapter-based, ebook-style experiences. The catalog spans 503 stories across 6 collections; 212 have full prose today, and the rest are shown honestly as \"Coming soon\" while the library grows.",
-    significance: "Story and meaning, together. Every chapter pairs its narrative with a dedicated significance section — the dharmic or spiritual meaning, never optional, never folded into the story text. Other retellings give you what happened; enlightend also tells you why it matters.",
-    illustration: (
-      <div className="tour-illustration tour-illustration--welcome" aria-hidden="true">
-        <span className="tour-brand-mark" aria-hidden="true">
-          <BrandMark size={56} />
-        </span>
-      </div>
-    ),
-    cta: { label: "Begin", primary: true },
+    body: "A mobile-first reading app for Hindu sacred stories — Ramayana, Mahabharata, Krishna, Shiva, Devi, and the Sages. 503 stories across 6 collections, with new prose added regularly. Stories without full text yet are shown honestly as \"Coming soon.\"",
+    significance: "Every chapter pairs its narrative with a dedicated significance section — the dharmic meaning, never folded into the story. Other retellings give you what happened; enlightend also tells you why it matters.",
+    cta: { label: "Let's go", primary: true },
   },
   {
     id: 2,
     title: "The Library",
-    body: "Home groups stories by epic — Ramayana, Mahabharata, Krishna, Shiva, Devi, Sages & Devotees — in the traditional reading order. Each card shows the section (kanda/parva), title, description, and your reading progress. Stories without prose yet are muted with a \"Coming soon\" pill so the full scope of the tradition stays visible, not hidden.",
-    significance: "Progress always reads against the whole tradition, not just what's written. This is a physical library metaphor, not a feed — you see the full shelf, the gaps, and your place on it.",
-    illustration: (
-      <div className="tour-illustration tour-illustration--library" aria-hidden="true">
-        <div className="tour-demo-cards">
-          <div className="tour-demo-card">
-            <span className="tour-demo-seq">1</span>
-            <div className="tour-demo-main">
-              <span className="tour-demo-epic">Bala Kanda</span>
-              <strong>Ram's Birth and Youth</strong>
-              <p>Covers: the birth of Ram and his brothers...</p>
-              <div className="tour-demo-progress">
-                <div className="tour-demo-track"><div className="tour-demo-fill" style={{ width: "60%" }} /></div>
-                <span>3 of 5 chapters</span>
-              </div>
-            </div>
-          </div>
-          <div className="tour-demo-card tour-demo-card--planned">
-            <span className="tour-demo-seq">2</span>
-            <div className="tour-demo-main">
-              <span className="tour-demo-epic">Ayodhya Kanda</span>
-              <strong>The Exile Begins</strong>
-              <p>Covers: Kaikeyi's two boons, Dasharatha's grief...</p>
-              <span className="tour-demo-planned">Coming soon</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
+    body: "Stories are grouped by epic in traditional reading order. Each card shows the section, title, description, and your reading progress. Tap any story to open its chapters.",
+    significance: "Progress always reads against the whole tradition, not just what's written. This is a physical library metaphor — you see the full shelf, the gaps, and your place on it.",
     cta: { label: "Continue", primary: true },
   },
   {
     id: 3,
     title: "The Reading Experience",
-    body: "Chapters open in a distraction-free reader. The narrative text uses a generous line-height and a drop cap on the first paragraph — it reads like a well-set book. Character names are tappable links to their pages. Chapters after the first show a one-line recap so you never lose the thread.",
-    significance: "The Significance callout (saffron wash, left border) is the app's signature component — reserved exclusively for dharmic meaning. It carries the same visual weight as the narrative itself, never an afterthought.",
-    illustration: (
-      <div className="tour-illustration tour-illustration--reader" aria-hidden="true">
-        <div className="tour-demo-reader">
-          <p className="tour-demo-recap"><span className="tour-demo-recap-label">Previously</span> Hanuman, reminded of his forgotten powers by Jambavan, has launched himself from Mount Mahendra toward Lanka.</p>
-          <p className="tour-demo-narrative">He flew like an arrow loosed from the bow of the wind itself, his shadow racing across the waves beneath him...</p>
-          <aside className="tour-demo-significance">
-            <span className="tour-demo-sig-heading">Significance</span>
-            <p>The three encounters over the ocean are traditionally read as a complete teaching on obstacles...</p>
-          </aside>
-        </div>
-      </div>
-    ),
+    body: "Chapters open in a distraction-free reader with generous line-height and a drop cap. Character names are tappable links. Later chapters show a one-line recap so you never lose the thread.",
+    significance: "The Significance callout (saffron wash, left border) is the app's signature component — reserved exclusively for dharmic meaning, with the same visual weight as the narrative itself.",
     cta: { label: "Continue", primary: true },
   },
   {
     id: 4,
     title: "My Journey",
-    body: "Journey tracks your path through the tradition — epic by epic, section by section, story by story. Each story shows a state marker: unread (hairline dot), in-progress (half-filled saffron), completed (solid maroon), or planned (dashed). Summary stats show stories completed, in progress, chapters read, and days you've returned this month.",
-    significance: "No streaks, badges, or confetti — this isn't Duolingo for scripture. My Journey tracks progress the way a bookmark does, with the warmth and reverence of a well-worn shelf.",
-    illustration: (
-      <div className="tour-illustration tour-illustration--journey" aria-hidden="true">
-        <div className="tour-demo-journey">
-          <div className="tour-demo-journey-stats">
-            <div className="tour-demo-stat"><span className="tour-demo-stat-value">7</span><span className="tour-demo-stat-label">stories journeyed through</span></div>
-            <div className="tour-demo-stat"><span className="tour-demo-stat-value">3</span><span className="tour-demo-stat-label">stories on the path</span></div>
-            <div className="tour-demo-stat"><span className="tour-demo-stat-value">24</span><span className="tour-demo-stat-label">chapters read</span></div>
-          </div>
-          <div className="tour-demo-journey-grid">
-            <div className="tour-demo-journey-card tour-demo-journey-card--completed">
-              <span className="tour-demo-journey-mark" />
-              <span className="tour-demo-journey-title">Hanuman's Leap to Lanka</span>
-              <span className="tour-demo-journey-state">Journeyed through</span>
-            </div>
-            <div className="tour-demo-journey-card tour-demo-journey-card--in-progress">
-              <span className="tour-demo-journey-mark" />
-              <span className="tour-demo-journey-title">The War with Ravana</span>
-              <span className="tour-demo-journey-state">On the path · chapter 2 of 5</span>
-            </div>
-            <div className="tour-demo-journey-card tour-demo-journey-card--planned">
-              <span className="tour-demo-journey-mark" />
-              <span className="tour-demo-journey-title">Sita's Exile to the Forest</span>
-              <span className="tour-demo-journey-state">Coming soon</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
+    body: "Journey tracks your path through the tradition — story by story. Each shows a state marker: unread, in-progress, completed, or planned. Summary stats show stories completed, chapters read, and days returned this month.",
+    significance: "No streaks, badges, or confetti. My Journey tracks progress the way a bookmark does — with the warmth and reverence of a well-worn shelf.",
     cta: { label: "Continue", primary: true },
   },
   {
     id: 5,
     title: "Your Space",
-    body: "Profile is your personal corner: choose an avatar, toggle dark mode (read by lamp-light instead of paper), adjust text size (Small / Medium / Large), and change your password. The chat assistant (diya button, bottom-right) answers questions about stories, characters, or where to start — it won't remember your reading history, only what you type.",
-    significance: "Every preference is per-account and intentional — no system-detected dark mode, no auto-scaling. You choose how you read; the app adapts to you, not the other way around.",
-    illustration: (
-      <div className="tour-illustration tour-illustration--profile" aria-hidden="true">
-        <div className="tour-demo-profile">
-          <div className="tour-demo-avatar-picker" role="group" aria-label="Choose an avatar">
-            {["����", "�������", "����", "����", "����"].map((a) => (
-              <button key={a} className="tour-demo-avatar" aria-pressed="false">{a}</button>
-            ))}
-          </div>
-          <div className="tour-demo-theme-row">
-            <div>
-              <p className="tour-demo-theme-label">Dark mode</p>
-              <p className="tour-demo-theme-desc">Read by lamp-light instead of paper.</p>
-            </div>
-            <button className="tour-demo-theme-switch" aria-label="Dark mode" role="switch" aria-checked="false">
-              <span className="tour-demo-theme-thumb" />
-            </button>
-          </div>
-          <div className="tour-demo-text-size">
-            <p className="tour-demo-theme-label">Text size</p>
-            <div className="tour-demo-size-options">
-              <button className="tour-demo-size-btn">Small</button>
-              <button className="tour-demo-size-btn tour-demo-size-btn--active">Medium</button>
-              <button className="tour-demo-size-btn">Large</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
+    body: "Profile is your personal corner: choose an avatar, adjust text size, and change your password. The chat assistant — the diya button at the bottom-right — answers questions about stories, characters, or where to start. It won't remember your reading history, only what you type.",
+    significance: "Every preference is per-account and intentional — no system-detected dark mode, no auto-scaling. You choose how you read; the app adapts to you.",
     cta: { label: "Start Reading", to: "/", primary: true },
   },
 ];
+
+const SWIPE_THRESHOLD = 50; // px — minimum distance to register a swipe
 
 export default function AppTour({
   onComplete,
@@ -165,48 +66,147 @@ export default function AppTour({
   onComplete: () => void;
   startStep?: number;
 }) {
+  const navigate = useNavigate();
+  const { user, updateProfile } = useAuth();
   const [step, setStep] = useState(startStep);
   const [direction, setDirection] = useState<"forward" | "backward">("forward");
-  const [mounted, setMounted] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const prevStepRef = useRef(step);
 
-  // Trigger entrance animation on mount and step change
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const dir: "forward" | "backward" = step > prevStepRef.current ? "forward" : "backward";
-    setDirection(dir);
-    prevStepRef.current = step;
-  }, [step, mounted]);
-
-  const goNext = () => {
-    if (step < STEPS.length) setStep(step + 1);
-    else {
-      localStorage.setItem("enlightend-tour-completed", "true");
-      onComplete();
-    }
-  };
-
-  const goPrev = () => {
-    if (step > 1) setStep(step - 1);
-  };
+  // Dark mode preview state — reflects the actual <html data-theme> attribute
+  const [previewDark, setPreviewDark] = useState(
+    () => document.documentElement.dataset.theme === "dark",
+  );
 
   const current = STEPS[step - 1];
   const isLast = step === STEPS.length;
   const progress = (step / STEPS.length) * 100;
 
-  if (!mounted) return null;
+  const goNext = () => {
+    if (step < STEPS.length) {
+      setDirection("forward");
+      setStep(step + 1);
+    } else {
+      finishTour();
+    }
+  };
+
+  const goPrev = () => {
+    if (step > 1) {
+      setDirection("backward");
+      setStep(step - 1);
+    }
+  };
+
+  const skip = () => {
+    localStorage.setItem("enlightend-tour-completed", "true");
+    onComplete();
+  };
+
+  /** On tour completion, deep-link to the first chapter of the first story. */
+  const finishTour = async () => {
+    localStorage.setItem("enlightend-tour-completed", "true");
+    onComplete();
+    try {
+      const stories = await api.stories();
+      const firstWithContent = stories.find(
+        (s) => s.contentStatus === "reviewed" || s.contentStatus === "generated",
+      );
+      if (firstWithContent) {
+        const detail = await api.story(firstWithContent.id);
+        if (detail.chapters.length > 0) {
+          navigate(
+            `/story/${firstWithContent.id}/chapter/${detail.chapters[0].id}`,
+          );
+          return;
+        }
+      }
+    } catch {
+      // If anything fails, the user just stays on the home page — fine.
+    }
+  };
+
+  // Keep a ref so the keyboard handler always calls the latest finishTour
+  const finishTourRef = useRef(finishTour);
+  finishTourRef.current = finishTour;
+
+  // ── Keyboard navigation ──────────────────────────────────────────────
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") {
+        if (step < STEPS.length) {
+          setDirection("forward");
+          setStep((s) => s + 1);
+        } else {
+          finishTourRef.current();
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (step > 1) {
+          setDirection("backward");
+          setStep((s) => s - 1);
+        }
+      } else if (e.key === "Escape") {
+        localStorage.setItem("enlightend-tour-completed", "true");
+        onComplete();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [step, onComplete]);
+
+  // ── Dark mode toggle (step 5) ────────────────────────────────────────
+  const toggleDarkPreview = async () => {
+    const next = !previewDark;
+    setPreviewDark(next);
+    // Apply visually so the user sees the theme change in real-time
+    if (next) {
+      document.documentElement.dataset.theme = "dark";
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    // Persist to the server so it sticks after the tour ends
+    if (user) {
+      try {
+        await updateProfile({ theme: next ? "dark" : "light" });
+      } catch {
+        // If the API call fails, the visual preview still showed — fine.
+      }
+    }
+  };
+
+  // ── Touch / swipe handlers ───────────────────────────────────────────
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStart.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStart.current.x;
+    const dy = t.clientY - touchStart.current.y;
+    touchStart.current = null;
+    // Only register horizontal swipes (ignore vertical scrolling)
+    if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  };
 
   return (
-    <div className="tour-overlay" role="dialog" aria-modal="true" aria-label="App tour">
+    <div
+      className="tour-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="App tour"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
       <div
         className={`tour-panel ${direction}`}
         ref={panelRef}
-        style={{ animationDirection: direction === "backward" ? "reverse" : "normal" }}
+        style={{ animationDirection: "normal" }}
       >
         {/* Progress indicator */}
         <div className="tour-progress" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={STEPS.length} aria-label="Tour progress">
@@ -224,10 +224,7 @@ export default function AppTour({
         <button
           type="button"
           className="tour-close"
-          onClick={() => {
-            localStorage.setItem("enlightend-tour-completed", "true");
-            onComplete();
-          }}
+          onClick={skip}
           aria-label="Skip tour"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -238,10 +235,6 @@ export default function AppTour({
 
         {/* Step content */}
         <div className="tour-content enter-stagger">
-          <div className="tour-illustration-wrapper">
-            {current.illustration}
-          </div>
-
           <header className="tour-header">
             <span className="tour-step-label">Step {step} of {STEPS.length}</span>
             <h1 className="tour-title">{current.title}</h1>
@@ -249,6 +242,40 @@ export default function AppTour({
 
           <div className="tour-body">
             <p className="tour-narrative">{current.body}</p>
+
+            {/* Step 3 — inline reader excerpt showing the actual design */}
+            {step === 3 && (
+              <div className="tour-excerpt" aria-label="Example chapter excerpt">
+                <div className="tour-excerpt-narrative">
+                  <p>He flew like an arrow loosed from the bow of the wind itself, his shadow racing across the waves beneath him. The ocean trembled at his approach, and the fishes scattered from his path like stars from a comet.</p>
+                </div>
+                <aside className="tour-excerpt-significance">
+                  <span className="tour-excerpt-sig-heading">Significance</span>
+                  <p>The leap across the ocean is traditionally read as the power that awakens when one remembers one's own forgotten divinity.</p>
+                </aside>
+              </div>
+            )}
+
+            {/* Step 5 — working dark mode toggle */}
+            {step === 5 && (
+              <div className="tour-dark-toggle-row">
+                <div>
+                  <p className="tour-dark-label">Dark mode</p>
+                  <p className="tour-dark-desc">Read by lamp-light instead of paper. Try it — the whole app changes right now.</p>
+                </div>
+                <button
+                  type="button"
+                  className="tour-dark-switch"
+                  role="switch"
+                  aria-checked={previewDark}
+                  aria-label="Toggle dark mode"
+                  onClick={toggleDarkPreview}
+                >
+                  <span className="tour-dark-thumb" />
+                </button>
+              </div>
+            )}
+
             {current.significance && (
               <aside className="tour-significance" role="complementary" aria-label="Why this matters">
                 <span className="tour-significance-heading">Significance</span>
@@ -259,15 +286,26 @@ export default function AppTour({
 
           {/* Navigation */}
           <footer className="tour-footer">
-            {!isLast && step > 1 && (
-              <button
-                type="button"
-                className="button-secondary tour-nav-prev"
-                onClick={goPrev}
-              >
-                ← Back
-              </button>
-            )}
+            <div className="tour-footer-left">
+              {!isLast && step > 1 && (
+                <button
+                  type="button"
+                  className="button-secondary tour-nav-prev"
+                  onClick={goPrev}
+                >
+                  ← Back
+                </button>
+              )}
+              {!isLast && (
+                <button
+                  type="button"
+                  className="tour-nav-skip"
+                  onClick={skip}
+                >
+                  Skip tour
+                </button>
+              )}
+            </div>
             <button
               type="button"
               className={`button-primary tour-nav-next ${isLast ? "tour-nav-finish" : ""}`}
