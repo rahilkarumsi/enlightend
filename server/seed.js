@@ -41,12 +41,22 @@ async function loadContentModules() {
 }
 
 // Recreate the database from scratch so seeding is idempotent — but carry
-// reading progress and any manually-set "reviewed" status over, so
-// re-seeding content doesn't erase the user's place or lose review work.
-let saved = { progress: [], lastRead: [], days: [], reviewed: new Set() };
+// accounts, sessions, reading progress, and any manually-set "reviewed"
+// status over, so re-seeding content doesn't sign everyone out, erase a
+// user's place, or lose review work.
+let saved = {
+  users: [],
+  sessions: [],
+  progress: [],
+  lastRead: [],
+  days: [],
+  reviewed: new Set(),
+};
 if (fs.existsSync(DB_PATH)) {
   try {
     const old = openDb();
+    saved.users = old.prepare("SELECT * FROM users").all();
+    saved.sessions = old.prepare("SELECT * FROM sessions").all();
     saved.progress = old.prepare("SELECT * FROM reading_progress").all();
     saved.lastRead = old.prepare("SELECT * FROM last_read").all();
     saved.days = old.prepare("SELECT * FROM reading_days").all();
@@ -163,6 +173,28 @@ for (const id of contentById.keys()) {
   }
 }
 
+// Restore accounts and sessions untouched — they don't reference content,
+// so nothing here can be stale the way progress rows can.
+for (const row of saved.users) {
+  db.prepare(
+    `INSERT INTO users (id, email, password_hash, password_salt, display_name, avatar, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+  ).run(
+    row.id,
+    row.email,
+    row.password_hash,
+    row.password_salt,
+    row.display_name,
+    row.avatar,
+    row.created_at,
+  );
+}
+for (const row of saved.sessions) {
+  db.prepare(
+    "INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
+  ).run(row.token, row.user_id, row.created_at, row.expires_at);
+}
+
 // Restore progress rows whose chapters/stories still exist.
 const chapterExists = db.prepare("SELECT 1 FROM chapters WHERE id = ?");
 for (const row of saved.progress) {
@@ -188,3 +220,6 @@ console.log(
   `Seeded ${catalog.length} stories (${generatedCount} with content, ${plannedCount} planned), ` +
     `${chapterCount} chapters, ${characters.length} characters -> ${DB_PATH}`,
 );
+if (saved.users.length > 0) {
+  console.log(`Carried over ${saved.users.length} account(s) and ${saved.sessions.length} session(s).`);
+}

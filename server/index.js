@@ -1,6 +1,18 @@
 import express from "express";
 import fs from "node:fs";
+import { randomUUID } from "node:crypto";
 import { openDb, DB_PATH } from "./db.js";
+import {
+  hashPassword,
+  verifyPassword,
+  createSession,
+  setSessionCookie,
+  clearSessionCookie,
+  parseCookies,
+  requireAuth,
+  toPublicUser,
+  SESSION_COOKIE,
+} from "./auth.js";
 
 if (!fs.existsSync(DB_PATH)) {
   console.error("Database not found. Run `npm run seed` first.");
@@ -11,8 +23,9 @@ const db = openDb();
 const app = express();
 app.use(express.json());
 
-const GUEST = "guest";
 const parse = (json) => JSON.parse(json ?? "[]");
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const AVATARS = ["🪔", "🕉️", "🙏", "📿", "🌸", "🦚", "🐚", "🌙"];
 
 // Fixed display order for epics/collections — "epic" is free text in the DB
 // (so adding a new collection is just a content change), but the reading
@@ -30,7 +43,7 @@ const epicRank = (epic) => {
   return i === -1 ? EPIC_ORDER.length : i;
 };
 
-function storyProgress(storyId) {
+function storyProgress(userId, storyId) {
   const totals = db
     .prepare(
       `SELECT
@@ -42,12 +55,12 @@ function storyProgress(storyId) {
          ON rp.chapter_id = c.id AND rp.user_id = ?
        WHERE c.story_id = ?`,
     )
-    .get(GUEST, storyId);
+    .get(userId, storyId);
   const last = db
     .prepare(
       "SELECT chapter_id FROM last_read WHERE user_id = ? AND story_id = ?",
     )
-    .get(GUEST, storyId);
+    .get(userId, storyId);
   return {
     totalChapters: Number(totals.total),
     openedChapters: Number(totals.opened ?? 0),
@@ -70,10 +83,10 @@ function toStory(row) {
   };
 }
 
-function recordReadingDay(now) {
+function recordReadingDay(userId, now) {
   db.prepare(
     "INSERT OR IGNORE INTO reading_days (user_id, day) VALUES (?, ?)",
-  ).run(GUEST, now.slice(0, 10));
+  ).run(userId, now.slice(0, 10));
 }
 
 function toCharacter(row) {
@@ -88,7 +101,117 @@ function toCharacter(row) {
   };
 }
 
-app.get("/api/stories", (_req, res) => {
+// ---------- Auth ----------
+// Signup and login are the only public data routes; everything else is
+// gated by requireAuth below. Passwords are hashed with scrypt (Node's
+// built-in, no dependency) — never stored or logged in plain text.
+
+app.post("/api/auth/signup", (req, res) => {
+  const email = String(req.body?.email ?? "").trim().toLowerCase();
+  const password = String(req.body?.password ?? "");
+  const displayName = String(req.body?.displayName ?? "").trim();
+
+  if (!EMAIL_RE.test(email)) {
+    return res.status(400).json({ error: "Enter a valid email address" });
+  }
+  if (password.length < 8) {
+    return res.status(400).json({ error: "Password must be at least 8 characters" });
+  }
+  if (!displayName) {
+    return res.status(400).json({ error: "Enter a name" });
+  }
+  if (db.prepare("SELECT 1 FROM users WHERE email = ?").get(email)) {
+    return res.status(409).json({ error: "An account with this email already exists" });
+  }
+
+  const { salt, hash } = hashPassword(password);
+  const id = randomUUID();
+  const now = new Date().toISOString();
+  const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+  db.prepare(
+    `INSERT INTO users (id, email, password_hash, password_salt, display_name, avatar, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+  ).run(id, email, hash, salt, displayName, avatar, now);
+
+  const { token, expires } = createSession(db, id);
+  setSessionCookie(res, token, expires);
+  const user = db.prepare("SELECT * FROM users WHERE id = ?").get(id);
+  res.status(201).json({ user: toPublicUser(user) });
+});
+
+app.post("/api/auth/login", (req, res) => {
+  const email = String(req.body?.email ?? "").trim().toLowerCase();
+  const password = String(req.body?.password ?? "");
+
+  const row = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
+  if (!row || !verifyPassword(password, row.password_salt, row.password_hash)) {
+    return res.status(401).json({ error: "Invalid email or password" });
+  }
+
+  const { token, expires } = createSession(db, row.id);
+  setSessionCookie(res, token, expires);
+  res.json({ user: toPublicUser(row) });
+});
+
+app.post("/api/auth/logout", (req, res) => {
+  const cookies = parseCookies(req.headers.cookie);
+  const token = cookies[SESSION_COOKIE];
+  if (token) db.prepare("DELETE FROM sessions WHERE token = ?").run(token);
+  clearSessionCookie(res);
+  res.json({ ok: true });
+});
+
+// Everything below requires a valid session.
+app.use(requireAuth(db));
+
+app.get("/api/auth/me", (req, res) => {
+  res.json({ user: toPublicUser(req.user) });
+});
+
+app.patch("/api/auth/me", (req, res) => {
+  const updates = {};
+  if (req.body?.displayName !== undefined) {
+    const displayName = String(req.body.displayName).trim();
+    if (!displayName) return res.status(400).json({ error: "Enter a name" });
+    updates.display_name = displayName;
+  }
+  if (req.body?.avatar !== undefined) {
+    const avatar = String(req.body.avatar).trim();
+    if (!avatar || [...avatar].length > 4) {
+      return res.status(400).json({ error: "Invalid avatar" });
+    }
+    updates.avatar = avatar;
+  }
+  const keys = Object.keys(updates);
+  if (keys.length === 0) {
+    return res.json({ user: toPublicUser(req.user) });
+  }
+  db.prepare(
+    `UPDATE users SET ${keys.map((k) => `${k} = ?`).join(", ")} WHERE id = ?`,
+  ).run(...keys.map((k) => updates[k]), req.user.id);
+  const updated = db.prepare("SELECT * FROM users WHERE id = ?").get(req.user.id);
+  res.json({ user: toPublicUser(updated) });
+});
+
+app.post("/api/auth/change-password", (req, res) => {
+  const currentPassword = String(req.body?.currentPassword ?? "");
+  const newPassword = String(req.body?.newPassword ?? "");
+  if (!verifyPassword(currentPassword, req.user.password_salt, req.user.password_hash)) {
+    return res.status(401).json({ error: "Current password is incorrect" });
+  }
+  if (newPassword.length < 8) {
+    return res.status(400).json({ error: "New password must be at least 8 characters" });
+  }
+  const { salt, hash } = hashPassword(newPassword);
+  db.prepare("UPDATE users SET password_hash = ?, password_salt = ? WHERE id = ?").run(
+    hash,
+    salt,
+    req.user.id,
+  );
+  res.json({ ok: true });
+});
+
+app.get("/api/stories", (req, res) => {
   // `sequence` is only unique within a section, so order by section first —
   // then bring epics into the app's fixed reading order (JS sort is stable,
   // so the SQL-provided section/sequence order survives within each epic).
@@ -99,7 +222,10 @@ app.get("/api/stories", (_req, res) => {
     .all();
   rows.sort((a, b) => epicRank(a.epic) - epicRank(b.epic));
   res.json(
-    rows.map((row) => ({ ...toStory(row), progress: storyProgress(row.id) })),
+    rows.map((row) => ({
+      ...toStory(row),
+      progress: storyProgress(req.user.id, row.id),
+    })),
   );
 });
 
@@ -119,7 +245,7 @@ app.get("/api/stories/:id", (req, res) => {
         .prepare(
           "SELECT opened_at, completed_at FROM reading_progress WHERE user_id = ? AND chapter_id = ?",
         )
-        .get(GUEST, c.id);
+        .get(req.user.id, c.id);
       return {
         id: c.id,
         title: c.title,
@@ -142,7 +268,7 @@ app.get("/api/stories/:id", (req, res) => {
     ...toStory(row),
     chapters,
     characters,
-    progress: storyProgress(row.id),
+    progress: storyProgress(req.user.id, row.id),
   });
 });
 
@@ -189,7 +315,7 @@ app.get("/api/chapters/:id", (req, res) => {
 
 // Hierarchical progress view: epic -> section -> stories, one aggregate
 // query over all stories so it stays cheap as the library grows.
-app.get("/api/journey", (_req, res) => {
+app.get("/api/journey", (req, res) => {
   const rows = db
     .prepare(
       `SELECT s.id, s.title, s.epic, s.section, s.section_sequence, s.sequence,
@@ -203,12 +329,12 @@ app.get("/api/journey", (_req, res) => {
        GROUP BY s.id
        ORDER BY s.epic, s.section_sequence, s.sequence`,
     )
-    .all(GUEST);
+    .all(req.user.id);
 
   const lastReadByStory = new Map(
     db
       .prepare("SELECT story_id, chapter_id FROM last_read WHERE user_id = ?")
-      .all(GUEST)
+      .all(req.user.id)
       .map((r) => [r.story_id, r.chapter_id]),
   );
 
@@ -265,7 +391,7 @@ app.get("/api/journey", (_req, res) => {
       .prepare(
         "SELECT COUNT(*) AS n FROM reading_days WHERE user_id = ? AND day >= ?",
       )
-      .get(GUEST, monthStart).n,
+      .get(req.user.id, monthStart).n,
   );
 
   res.json({
@@ -328,14 +454,14 @@ app.post("/api/progress/opened", (req, res) => {
      VALUES (?, ?, ?)
      ON CONFLICT(user_id, chapter_id)
      DO UPDATE SET opened_at = COALESCE(opened_at, excluded.opened_at)`,
-  ).run(GUEST, chapter.id, now);
+  ).run(req.user.id, chapter.id, now);
   db.prepare(
     `INSERT INTO last_read (user_id, story_id, chapter_id, updated_at)
      VALUES (?, ?, ?, ?)
      ON CONFLICT(user_id, story_id)
      DO UPDATE SET chapter_id = excluded.chapter_id, updated_at = excluded.updated_at`,
-  ).run(GUEST, chapter.story_id, chapter.id, now);
-  recordReadingDay(now);
+  ).run(req.user.id, chapter.story_id, chapter.id, now);
+  recordReadingDay(req.user.id, now);
   res.json({ ok: true });
 });
 
@@ -350,8 +476,8 @@ app.post("/api/progress/completed", (req, res) => {
      DO UPDATE SET
        opened_at = COALESCE(opened_at, excluded.opened_at),
        completed_at = COALESCE(completed_at, excluded.completed_at)`,
-  ).run(GUEST, chapter.id, now, now);
-  recordReadingDay(now);
+  ).run(req.user.id, chapter.id, now, now);
+  recordReadingDay(req.user.id, now);
   res.json({ ok: true });
 });
 

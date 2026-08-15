@@ -74,6 +74,16 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: "1rem 1.1rem"
+  auth-card:
+    backgroundColor: "{colors.paper-raised}"
+    textColor: "{colors.ink}"
+    rounded: "12px"
+    padding: "2.25rem 2rem"
+  field-input:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "0.65rem 0.8rem"
 ---
 
 # Design System: enlightend
@@ -87,6 +97,8 @@ enlightend is the moment of stepping from ordinary life into sacred space — no
 The system is deliberately quiet. There are no shadows anywhere in the app — depth comes from tone shifts (paper → paper-raised → saffron-wash) and hairline borders, never elevation tricks. Typography carries almost the entire weight of the hierarchy: one serif family, Charter, used at every size from the 2rem home title down to 0.72rem collection labels, so the app never feels like it's borrowing a second voice.
 
 This explicitly rejects the gamified-habit-tracker aesthetic (no streaks, badges, or confetti), the soft-gradient wellness-app look (no pastel cards, no stock-calm iconography), the dense reference-site clutter of older religious sites, and the card-grid news-feed treatment that would flatten 152 stories into interchangeable content units.
+
+**One system, two registers.** The reading app itself (Library, Journey, Story, Chapter, Character) is product register: quiet, consistent, task-focused. The signed-out surfaces (Landing, Login, Signup) are brand register: the same exact tokens — Ink Maroon, Marigold Saffron, Paper, Charter, no shadows — composed more expressively (an asymmetric hero, larger display type, an illustrated lamp mark). The two never diverge in palette or type; only in composition. A visitor should never feel like they walked from one product into a different one when they sign in.
 
 **Key Characteristics:**
 - One serif typeface for the entire system — no display/body split, no sans-serif anywhere
@@ -179,9 +191,22 @@ The system's one deliberate high-contrast pattern, used for the app's core promi
 - **Journey state markers:** an 8px dot per story — unread (Hairline outline), in-progress (half-filled Saffron gradient, card also gets the persistent Saffron border described above), completed (solid Maroon), planned (dashed outline, matches card treatment).
 
 ### Navigation
-- Centered link row, sticky to top, translucent Paper material (`rgba` + `backdrop-filter: blur(20px) saturate(180%)`, solid Paper fallback via `@supports`) — content scrolls underneath a soft frosted bar instead of a hard-edged opaque one, with a low-opacity Hairline as the only remaining division.
+- Three-column grid (`1fr auto auto`... actually `1fr auto 1fr`, spacer / links / account), sticky to top, translucent Paper material (`rgba` + `backdrop-filter: blur(20px) saturate(180%)`, solid Paper fallback via `@supports`) — content scrolls underneath a soft frosted bar instead of a hard-edged opaque one, with a low-opacity Hairline as the only remaining division.
 - Default link: Ink Soft text, 0.88rem, letter-spacing 0.04em.
 - Active link: Maroon text plus a 2px Saffron underline rendered by a separate, absolutely-positioned mark element — not a static `border-bottom`. That element carries a stable `view-transition-name`, so switching tabs morphs the underline from its old position to its new one instead of snapping (see Page Transitions below). No background pill, no icon — text color and the sliding mark are the entire active-state vocabulary.
+- Right-aligned account chip: a 2.1rem circle showing the signed-in user's avatar emoji, Hairline border at rest shifting to Saffron on hover/press, linking to Profile. Same interactive vocabulary as everything else — no separate treatment invented for "account."
+
+### Public Header (signed-out only)
+Landing, Login, and Signup share a lighter header, not the app nav: the wordmark on the left (links to Landing), "Sign in" as a plain text link and "Create an account" as the standard primary button on the right. No tab underline, no account chip — there's no account yet. The two CTA labels here are used verbatim everywhere else on signed-out surfaces; never "Sign up," "Log in," "Get started," or any other phrasing for the same two intents.
+
+### Auth Card
+Login and Signup share one shape: a Paper Raised card, 12px radius, 1px Hairline border, centered in the viewport, `25rem` max width. Heading in Maroon, one-line subtext in Ink Soft below it, then the form. No illustration, no marketing copy inside the card — the Landing page already made the pitch; the card's only job is collecting the two or four fields it needs.
+
+### Form Fields
+Label above input, always (never a placeholder standing in for a label). Input: Paper background (one step down from the card's Paper Raised, so the field reads as a hole to fill, not another surface), 1px Hairline border, 8px radius, Saffron border plus a 2px Saffron focus-visible outline on focus. Helper text below in Ink Soft; validation errors below in Maroon. A form-level error (wrong password, duplicate email) renders as a Marigold Wash banner above the fields, not a toast — the user is still on the form and needs the message to stay put.
+
+### Landing Hero
+The one place the system allows itself scale: a two-column asymmetric split (copy left, illustrated mark right; single column on mobile), headline up to `3.3rem`, no eyebrow above it. The lamp illustration on the right is the system's one hand-drawn asset — concentric Saffron rings suggesting radiating light, behind a simple Maroon-stroked diya bowl and a Saffron flame. It exists because a generic stock photo would be actively wrong for this content, not because the system suddenly likes illustration; nowhere else in the app has one.
 
 ### Page Transitions
 Every internal navigation (`<Link viewTransition>` / `navigate(to, { viewTransition: true })`, React Router 7's native wrapper around the browser's View Transitions API) crossfades the outgoing and incoming page instead of hard-cutting. One uniform duration, `--duration-page: 170ms`, on `var(--ease-out)` — tuned to the *reader's* chapter-to-chapter navigation, the highest-frequency route change in the app, since a fast crossfade also reads fine on pages visited only occasionally but a leisurely one would drag on the reader. `prefers-reduced-motion` disables the transition's own animation entirely (content still swaps, just without motion); it does not touch the `.enter`/`.enter-stagger` content-settle animations that follow.
@@ -212,6 +237,8 @@ Durations stay under 300ms everywhere: 130ms press feedback, 170ms page transiti
 - **Do** show skeleton placeholders shaped like the real content while loading, with an `aria-busy` region and a visually-hidden status label for screen readers.
 - **Do** wrap every internal navigation in a View Transition (`<Link viewTransition>` / `navigate(to, { viewTransition: true })`) at the single shared `--duration-page: 170ms`, tuned to the reader's high-frequency chapter navigation so the same value stays comfortable everywhere else too.
 - **Do** give large display/headline text slightly negative letter-spacing (`-0.01` to `-0.015em`); leave body and label text at their existing values. Tracking is size-specific, never one number for the whole scale.
+- **Do** use one CTA label per intent, everywhere it appears: "Create an account" for signup, "Sign in" for login. Never introduce a synonym ("Get started," "Sign up," "Log in") for an intent that already has a label.
+- **Do** show real numbers and real content in marketing copy — the Landing page states the actual catalog size (152 stories, 12 written) and quotes an actual chapter's significance text, not an invented statistic or a fabricated testimonial.
 
 ### Don't:
 - **Don't** introduce a third accent hue. Maroon and Saffron are the entire color vocabulary; a new state is a tone or opacity shift of one of the two, never a new color.
@@ -224,3 +251,6 @@ Durations stay under 300ms everywhere: 130ms press feedback, 170ms page transiti
 - **Don't** stack uppercase-tracked labels above every section as a repeating marketing eyebrow — the label style exists for structural tags (collection name, significance heading), not decoration.
 - **Don't** leave a `:hover` rule ungated by `@media (hover: hover)` — an ungated hover sticks on screen after a touch tap.
 - **Don't** use the current `public/favicon.svg` (a generic purple abstract mark) as a brand reference — it predates this design system and should be replaced with something drawn from the Ink/Marigold palette.
+- **Don't** fabricate testimonials, "trusted by" logos, or precise-sounding statistics on the Landing page. This is a personal project with no user base to cite yet; honesty about scale (152 catalogued, 12 written) is the brand's own stated principle, not just a marketing-copy rule.
+- **Don't** use an em dash anywhere in user-visible copy. Restructure the sentence with a period or comma instead.
+- **Don't** reach for a stock photo or a fake div-built "product screenshot" to fill a visual slot. The Landing hero uses a simple hand-drawn line-art mark instead, and the "significance" demo section reuses the real `.significance` component with a real quoted excerpt — both because generic stock photography of unrelated subjects would misrepresent sacred content, not because illustration is the house style.
