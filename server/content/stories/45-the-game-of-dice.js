@@ -1,0 +1,36 @@
+// DRAFT — first-draft retelling based on the Sabha Parva of the
+// Mahabharata. For human review before publication. See CONTENT_NOTES.md.
+// Note: Yudhishthira's inability to refuse the challenge, and his
+// escalating wagers, are presented as the text presents them — a real
+// flaw in an otherwise exemplary man, not softened into inevitability.
+
+export default {
+  id: "the-game-of-dice",
+  chapters: [
+    {
+      title: "An Invitation Dressed as Courtesy",
+      body: `Duryodhana returned from his humiliation at Indraprastha with a plan his uncle Shakuni was uniquely suited to execute. Shakuni was, by every account the tradition preserves, unbeatable at dice — some tellings hold his very dice were carved from the bones of his own father, animated by a grief turned to purpose, unfailingly obedient to his will in a way no honest game could ever be — and Duryodhana understood, watching his uncle's easy mastery of the game, that here at last was a contest that required no army, no open war, no risk to himself at all.
+
+The plan turned on a single, well-known fact about Yudhishthira's character: a kshatriya of his standing could not honorably refuse a formal challenge to a game of chance, any more than he could refuse a challenge to single combat. It was not weakness in him but a code he held to with the same absolute consistency that governed every other choice he made — and Shakuni, understanding that code as precisely as he understood his dice, proposed to Dhritarashtra that the Pandavas be invited to Hastinapura for a friendly game, nothing more, an occasion for the divided family to sit together without armies between them.
+
+Vidura saw the trap for exactly what it was and said so, in the plainest terms his position allowed him, warning Dhritarashtra that a game arranged by Shakuni on Duryodhana's behalf could end in nothing but disaster for the whole family, his own sons included. Dhritarashtra heard the warning and set it aside — the same blind indulgence the omens at Duryodhana's birth had once met, repeating itself now at a moment when the stakes had grown considerably larger than a single father's misplaced love could safely absorb. The invitation was sent. Yudhishthira, bound by the code that had never once let him decline a proper challenge, accepted it exactly as everyone who understood him had known he would.`,
+      significance: `The trap Shakuni builds is not physical but characterological — he does not need to defeat the Pandavas in battle because he has correctly identified the one lever in Yudhishthira's own code of honor that a rigged game can pull without any risk of open conflict. The tradition treats this as a particular kind of cruelty: exploiting a good man's consistency, using his own honor as the instrument of his ruin, rather than attacking any weakness in the ordinary sense.
+
+Vidura's unheeded warning, and Dhritarashtra's repeated pattern of setting aside good counsel where his own son is concerned, complete a portrait the epic has been building since Duryodhana's birth: a father whose love cannot discipline itself, presented now at the exact moment when that failure of discipline is about to cost far more than it has cost before. The chapter closes on an acceptance that feels, to any reader who has watched Yudhishthira's character established across the preceding stories, entirely in keeping with who he is — which is precisely what makes it so difficult to watch unfold.`,
+    },
+    {
+      title: "Everything on the Board",
+      recap: "Invited to a game of dice he cannot honorably refuse, Yudhishthira has arrived at Hastinapura to play against Shakuni, whose skill — and whose dice — no honest contest could match.",
+      body: `The game began with wagers modest enough to look, for a while, like the friendly occasion it had been announced as: gold, jewels, cattle, fine cloth, the ordinary movable wealth of a great household. Yudhishthira lost each throw, and staked again, and lost again, the pattern repeating with a consistency that should have been its own warning and instead seemed only to draw him further in — the tradition suggests, without excusing him for it, that a certain fatalism took hold, the sense that having lost this much already, stopping now would only make the loss meaningless, and continuing might yet recover it.
+
+Vidura, watching from beside the hall, begged him more than once to stop, and Yudhishthira, bound by the very code that had brought him to the board in the first place, would not withdraw from a challenge he had accepted, however plainly it was ruining him. The stakes climbed past mere wealth: his kingdom, staked and lost. His brothers, one by one — Nakula, Sahadeva, Arjuna, Bhima — each named as a wager in turn and each lost to the same unerring dice, until four of the five Pandava brothers sat in the hall as men who no longer, by the game's own terms, belonged to themselves.
+
+Finally, having nothing else of his own left to stake, Yudhishthira wagered himself — and lost that too, becoming, in the game's cold accounting, Duryodhana's property along with everything and everyone he had already lost before him. It was at this point, with the Pandavas entirely undone and the hall watching in a silence the tradition does not let its readers mistake for comfortable, that Shakuni — sensing the game's true prize still uncollected — suggested one further wager, framed with a courtesy that made its cruelty almost worse than open malice would have been: Yudhishthira still possessed, he observed, one thing of value he had not yet staked. Draupadi.
+
+Yudhishthira, whether from the same fatalism that had carried him through every previous loss, or from some desperate hope that this final throw might somehow recover everything already lost, staked her. The dice fell as they had fallen every time before. Draupadi, queen of Indraprastha, wife to all five Pandava brothers, was lost on a rigged board by a husband who had, by the game's own logic, no longer even possessed the right to call himself his own master when he named her as the wager.`,
+      significance: `The escalation from wealth to kingdom to brothers to self to wife is staged by the tradition with a deliberate, almost unbearable rhythm — each loss making the next stake both more desperate and more inevitable, until the reader understands, well before the final wager is named, exactly where the pattern is heading and exactly why Yudhishthira's own code will not let him stop it from getting there. The text does not soften his responsibility into pure victimhood; his inability to walk away is presented as a real flaw, the underside of the same rigid honor that makes him elsewhere the epic's most trusted moral compass.
+
+That Draupadi is staked at all — a person, wagered by a husband whose own right to wager anything had already been forfeited in the preceding throw — is the chapter's central, unresolved wound, and the question of whether Yudhishthira possessed any legitimate claim to stake her once he had already lost himself is not answered here; it becomes, in the chapter that follows, the very question Draupadi herself puts to the entire assembled court, a question the epic's most respected elders will prove unable to answer cleanly.`,
+    },
+  ],
+};

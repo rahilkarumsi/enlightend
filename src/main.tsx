@@ -14,6 +14,8 @@ import StoryDetail from "./pages/StoryDetail.tsx";
 import ChapterReader from "./pages/ChapterReader.tsx";
 import CharacterPage from "./pages/CharacterPage.tsx";
 import Journey from "./pages/Journey.tsx";
+import Quizzes from "./pages/Quizzes.tsx";
+import Quiz from "./pages/Quiz.tsx";
 
 // A data router (rather than plain <BrowserRouter>) is required for
 // react-router's `viewTransition` prop to actually wrap navigations in
@@ -35,6 +37,8 @@ const router = createBrowserRouter([
         children: [
           { path: "/", element: <Home /> },
           { path: "/journey", element: <Journey /> },
+          { path: "/quizzes", element: <Quizzes /> },
+          { path: "/quizzes/:storyId", element: <Quiz /> },
           { path: "/story/:storyId", element: <StoryDetail /> },
           {
             path: "/story/:storyId/chapter/:chapterId",

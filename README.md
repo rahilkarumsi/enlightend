@@ -2,7 +2,7 @@
 
 A mobile-first reading app for Hindu sacred stories (itihasa and Puranic narrative), presented as chapter-based, ebook-style reading experiences.
 
-The catalog spans 503 stories across 6 collections — Ramayana, Mahabharata, Krishna & the Bhagavata Purana, Shiva & the Shiva Purana, Devi & the Devi Mahatmyam, and Sages & Devotees — designed to grow toward a much larger library over time. 22 stories (61 chapters) currently have full prose content; the rest are catalogued and shown as "Coming soon."
+The catalog spans 503 stories across 6 collections — Ramayana, Mahabharata, Krishna & the Bhagavata Purana, Shiva & the Shiva Purana, Devi & the Devi Mahatmyam, and Sages & Devotees — designed to grow toward a much larger library over time. 62 stories (147 chapters) currently have full prose content; the rest are catalogued and shown as "Coming soon."
 
 > **Content status:** everything in `server/content/` is a first draft awaiting human review. See [CONTENT_NOTES.md](CONTENT_NOTES.md) for the full list of flagged uncertainties, sourcing notes, and editorial choices — including a priority fact-check list.
 
