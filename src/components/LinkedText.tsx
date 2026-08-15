@@ -41,7 +41,12 @@ export default function LinkedText({ text, characters, className }: Props) {
             {parts.map((part, i) => {
               const id = lookup.get(part.toLowerCase());
               return id ? (
-                <Link key={i} className="char-link" to={`/character/${id}`}>
+                <Link
+                  key={i}
+                  className="char-link"
+                  to={`/character/${id}`}
+                  viewTransition
+                >
                   {part}
                 </Link>
               ) : (

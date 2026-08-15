@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-21T05:10:00Z",
+  "generatedAt": "2026-07-21T05:45:00Z",
   "title": "Design System: enlightend",
   "extensions": {
     "colorMeta": {
@@ -79,8 +79,8 @@
       { "name": "duration-press", "value": "130ms", "purpose": "Button/card :active scale feedback." },
       { "name": "duration-fast", "value": "180ms", "purpose": "Hover and color-swap transitions (border, background, text color)." },
       { "name": "duration-base", "value": "220ms", "purpose": "General-purpose transitions." },
-      { "name": "duration-entrance", "value": "260ms", "purpose": "Page-header and list-item entrance (.enter / .enter-stagger)." },
-      { "name": "reader-fade", "value": "150ms ease-out, opacity only", "purpose": "Chapter-to-chapter transition — deliberately the shortest, subtlest motion in the system since it repeats tens of times per session." },
+      { "name": "duration-entrance", "value": "260ms", "purpose": "Page-header and list-item entrance (.enter / .enter-stagger), played once real content replaces the loading skeleton on every page including the reader." },
+      { "name": "duration-page", "value": "170ms", "purpose": "View Transitions API crossfade for every internal navigation (react-router `viewTransition`), tuned to the reader's high-frequency chapter navigation." },
       { "name": "skeleton-pulse", "value": "1.6s ease-in-out infinite, opacity 0.5<->1", "purpose": "Loading-state placeholder blocks, shaped like the real content." }
     ],
     "breakpoints": [
@@ -132,9 +132,9 @@
       "name": "Nav Link",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "Top sticky nav item, default and active state.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Library</a><a class=\"ds-nav-link\" href=\"#\">My Journey</a></nav>",
-      "css": ".ds-nav { display: flex; justify-content: center; gap: 1.75rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid #e4dccc; background: #faf6ee; } .ds-nav-link { font-family: Charter, Georgia, serif; font-size: 0.88rem; letter-spacing: 0.04em; color: #6b5d4f; text-decoration: none; padding-bottom: 0.1rem; border-bottom: 2px solid transparent; transition: color 180ms cubic-bezier(0.23,1,0.32,1), border-color 180ms cubic-bezier(0.23,1,0.32,1); } .ds-nav-link--active { color: #7a2e2e; border-bottom-color: #b8741a; } .ds-nav-link:focus-visible { outline: 2px solid #b8741a; outline-offset: 2px; border-radius: 4px; }"
+      "description": "Top sticky nav item. Translucent frosted bar; the active tab's underline is a separate element named for the View Transitions API so it slides between tabs instead of snapping.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Library<span class=\"ds-nav-mark\"></span></a><a class=\"ds-nav-link\" href=\"#\">My Journey</a></nav>",
+      "css": ".ds-nav { display: flex; justify-content: center; gap: 1.75rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid rgba(228,220,204,0.7); background: rgba(250,246,238,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); } .ds-nav-link { position: relative; display: inline-block; font-family: Charter, Georgia, serif; font-size: 0.88rem; letter-spacing: 0.04em; color: #6b5d4f; text-decoration: none; padding-bottom: 0.1rem; transition: color 180ms cubic-bezier(0.23,1,0.32,1); } .ds-nav-link--active { color: #7a2e2e; } .ds-nav-mark { position: absolute; left: 0; right: 0; bottom: -0.1rem; height: 2px; background: #b8741a; border-radius: 1px; view-transition-name: nav-indicator; } .ds-nav-link:focus-visible { outline: 2px solid #b8741a; outline-offset: 2px; border-radius: 4px; }"
     },
     {
       "name": "Progress Bar",
@@ -163,7 +163,9 @@
       "A single signature pattern — the warm-filled, quietly bordered \"significance\" callout — reserved for the app's core promise",
       "Muted, dashed, or reduced-opacity treatments for not-yet-written content, so the full catalog stays visible",
       "Every pressable element gets focus-visible, hover (mouse-gated), and press-scale states built on two custom cubic-bezier curves, all under 300ms",
-      "Motion frequency scales inversely with how often it's seen: full entrances on per-navigation pages, a bare 150ms opacity fade on the chapter reader"
+      "Every internal navigation crossfades via the native View Transitions API at one shared 170ms duration, tuned to the reader's high-frequency chapter navigation",
+      "The nav's active-tab underline is a separately view-transition-named element that morphs between tabs instead of snapping",
+      "Large display/headline text carries slightly negative letter-spacing; tracking tightens with size instead of staying fixed"
     ],
     "rules": [
       { "name": "The Two-Accent Rule", "body": "Only maroon and saffron ever carry color. No third hue enters the palette. A new state is expressed as an opacity or tone shift of these two, never a new hue.", "section": "colors" },
@@ -172,7 +174,8 @@
       { "name": "The First-Letter Rule", "body": "The first paragraph of every chapter's narrative gets a 3.1em drop cap in Maroon — the one decorative typographic flourish, reserved for that single moment.", "section": "typography" },
       { "name": "The Flat-By-Default Rule", "body": "No box-shadow declarations anywhere. If a component needs to signal interactivity, animate border-color toward Saffron plus a subtle :active scale.", "section": "elevation" },
       { "name": "The No-Stripe Rule", "body": "Never use a colored border-left/border-right as a callout or card-state accent. Significance content is marked by warm fill and a quiet full border; 'in progress' state is a persistent full Saffron border, not a one-edge stripe.", "section": "elevation" },
-      { "name": "The Frequency Rule", "body": "The more often a user sees a transition, the shorter and subtler it must be. Per-navigation pages (Home, Story, Character, Journey) get a full 260ms fade-and-rise entrance; the chapter reader, seen tens of times per session, gets only a 150ms opacity fade.", "section": "elevation" }
+      { "name": "The One-Duration-Page Rule", "body": "Every internal navigation crossfades via the View Transitions API at one shared 170ms duration, chosen to suit the reader's high-frequency chapter navigation. The same value is used everywhere else too, rather than a slower duration for occasional pages.", "section": "elevation" },
+      { "name": "The No-Fake-Morph Rule", "body": "Never give view-transition-name to an element whose destination content loads asynchronously — the destination is still its loading skeleton when the transition's snapshot is taken, so the morph silently never fires. Reserve shared-element transitions for state that's synchronous with the route, like the nav's active indicator.", "section": "elevation" }
     ],
     "dos": [
       "Do keep every surface distinction to a tone step (Paper/Paper Raised/Marigold Wash) plus a 1px Hairline border.",
@@ -181,7 +184,8 @@
       "Do use Charter for every text role, from the 2rem display title down to 0.72rem labels.",
       "Do pair every hover with a focus-visible equivalent and every card/button with a subtle :active press scale (0.96-0.985), built on the two custom cubic-bezier curves, always under 300ms, never ease-in.",
       "Do show skeleton placeholders shaped like the real content while loading, with aria-busy and a visually-hidden status label.",
-      "Do scale motion down on high-frequency actions — chapter-to-chapter navigation gets a 150ms opacity-only fade, not a full entrance."
+      "Do wrap every internal navigation in a View Transition at the single shared 170ms duration.",
+      "Do give large display/headline text slightly negative letter-spacing (-0.01 to -0.015em); leave body and label text alone."
     ],
     "donts": [
       "Don't introduce a third accent hue.",
@@ -192,6 +196,7 @@
       "Don't flatten the catalog into a dense, uniform card grid the way a news/blog feed would.",
       "Don't stack uppercase-tracked labels above every section as a repeating marketing eyebrow.",
       "Don't leave a :hover rule ungated by @media (hover: hover) — it sticks on screen after a touch tap.",
+      "Don't give view-transition-name to an element whose destination content loads async (e.g. a per-story card-to-header morph) — the destination is still its skeleton when the snapshot is taken, so the morph never fires.",
       "Don't use the current public/favicon.svg (a generic purple abstract mark) as a brand reference — it predates this design system."
     ]
   }

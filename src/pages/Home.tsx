@@ -78,6 +78,7 @@ export default function Home() {
                       "story-card" + (planned ? " story-card--planned" : "")
                     }
                     to={`/story/${story.id}`}
+                    viewTransition
                   >
                     <div className="story-card-seq">{story.sequence}</div>
                     <div className="story-card-main">
