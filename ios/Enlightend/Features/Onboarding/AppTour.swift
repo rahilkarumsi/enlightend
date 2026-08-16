@@ -204,7 +204,7 @@ struct AppTour: View {
                 // Step header
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Step \(step) of \(steps.count)")
-                        .font(current.usesLibraryPalette ? LibraryPalette.Font.interSemiBold(11) : Theme.Font.caption())
+                        .font(current.usesLibraryPalette ? LibraryPalette.Font.interSemiBold(11) : Theme.Font.label())
                         .tracking(1.2)
                         .foregroundStyle(textMuted)
 
@@ -298,7 +298,7 @@ struct AppTour: View {
                 .padding(.bottom, 4)
 
             Text("Significance")
-                .font(current.usesLibraryPalette ? LibraryPalette.Font.interSemiBold(10.5) : Theme.Font.caption())
+                .font(current.usesLibraryPalette ? LibraryPalette.Font.interSemiBold(10.5) : Theme.Font.label())
                 .tracking(1.2)
                 .foregroundStyle(sigHeading)
 
@@ -321,7 +321,7 @@ struct AppTour: View {
                         .font(current.usesLibraryPalette ? LibraryPalette.Font.interSemiBold(15) : Theme.Font.body())
                         .foregroundStyle(textPrimary)
                     Text("Read by lamp-light instead of paper. Try it — the whole app changes right now.")
-                        .font(current.usesLibraryPalette ? LibraryPalette.Font.interRegular(12.5) : Theme.Font.caption())
+                        .font(current.usesLibraryPalette ? LibraryPalette.Font.interRegular(12.5) : Theme.Font.label())
                         .foregroundStyle(textMuted)
                 }
                 Spacer()
@@ -375,10 +375,16 @@ struct AppTour: View {
         Task {
             do {
                 let stories = try await APIClient.shared.stories()
-                let first = stories.first { $0.contentStatus != .planned }
-                if let first, let chapter = first.progress.lastReadChapterId ?? first.chapters.first?.id {
+                guard let first = stories.first(where: { $0.contentStatus != .planned }) else { return }
+                if let chapter = first.progress.lastReadChapterId {
                     navPath = [.chapter(id: chapter)]
                     deepLink.pendingRoute = nil
+                } else {
+                    let detail = try await APIClient.shared.story(id: first.id)
+                    if let chapter = detail.chapters.first?.id {
+                        navPath = [.chapter(id: chapter)]
+                        deepLink.pendingRoute = nil
+                    }
                 }
             } catch {
                 // Stay on LibraryHub — fine
