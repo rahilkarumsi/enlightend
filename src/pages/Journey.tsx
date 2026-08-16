@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api";
 import type { Journey as JourneyData, JourneyStory } from "../types";
 import { markStoryTransition } from "../storyTransition";
+import EngagementFlame from "../components/EngagementFlame";
 
 function storyLink(story: JourneyStory) {
   // In-progress stories resume where the reader left off; others open the
@@ -23,9 +24,14 @@ const STATE_LABEL: Record<JourneyStory["state"], string> = {
 export default function Journey() {
   const [journey, setJourney] = useState<JourneyData | null>(null);
   const [error, setError] = useState(false);
+  const [flameIntensity, setFlameIntensity] = useState(0);
 
   useEffect(() => {
     api.journey().then(setJourney).catch(() => setError(true));
+    api
+      .flame()
+      .then((f) => setFlameIntensity(f.intensity))
+      .catch(() => {});
   }, []);
 
   if (error)
@@ -78,6 +84,9 @@ export default function Journey() {
   return (
     <div className="page">
       <header className="journey-header enter">
+        <div className="journey-flame" aria-hidden="true">
+          <EngagementFlame size={44} intensity={flameIntensity} />
+        </div>
         <h1>My Journey</h1>
         <p className="app-subtitle">Your path through the tradition so far</p>
       </header>
