@@ -29,6 +29,7 @@ struct LibraryHubView: View {
     @State private var currentSegmentID: String?
     @State private var navPath: [LibraryRoute] = []
     @State private var showTour = false
+    @State private var flameIntensity: Double = 0
 
     private static let epicDescriptions: [String: String] = [
         "Ramayana": "Ram's fourteen years in exile, the abduction of Sita, and the war fought to bring her home — the story that shaped how an entire civilization understands duty, loyalty, and love.",
@@ -138,68 +139,68 @@ struct LibraryHubView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: LibraryRoute.self) { route in
-                            switch route {
-                            case .collection(let epic):
-                                CollectionDetailView(epic: epic, allStories: stories ?? [])
-                            case .story(let id):
-                                StoryDetailView(storyId: id)
-                            case .chapter(let id):
-                                ChapterReaderView(chapterId: id, navPath: $navPath)
-                            case .character(let id):
-                                CharacterDetailView(characterId: id)
-                            case .profile:
-                                ProfileView(stories: stories ?? [])
-                            case .quizzes:
-                                QuizzesListView()
-                            case .quiz(let storyId):
-                                QuizView(storyId: storyId)
-                            case .accountDetails:
-                                AccountDetailsView()
-                            case .notifications:
-                                NotificationsView()
-                            case .about:
-                                AboutView(stories: stories ?? [])
-                            case .tour:
-                                Color.clear.onAppear {
-                                    UserDefaults.hasCompletedTour = false
-                                    showTour = true
-                                    navPath.removeLast()
-                                }
-                            }
-                        }
-        }
-                // Attached to the NavigationStack itself (outside its trailing
-                // closure), not the Hub's own inner ZStack — a pushed destination
-                // replaces the ZStack's content entirely, so an overlay attached
-                // there would have vanished the moment a reader left the Hub.
-                // Anchored here it stays visible across every pushed screen, the
-                // same way ChatWidget.tsx stays mounted alongside <Outlet> in
-                // App.tsx for the whole signed-in web app.
-                .overlay(alignment: .bottomTrailing) {
-                    ChatToggleButton()
-                }
-                .overlay(alignment: .center) {
-                    if showTour {
-                        AppTour(
-                            isPresented: $showTour,
-                            navPath: $navPath
-                        )
-                        .environmentObject(auth)
-                        .environmentObject(deepLink)
+                switch route {
+                case .collection(let epic):
+                    CollectionDetailView(epic: epic, allStories: stories ?? [])
+                case .story(let id):
+                    StoryDetailView(storyId: id)
+                case .chapter(let id):
+                    ChapterReaderView(chapterId: id, navPath: $navPath)
+                case .character(let id):
+                    CharacterDetailView(characterId: id)
+                case .profile:
+                    ProfileView(stories: stories ?? [], flameIntensity: flameIntensity)
+                case .quizzes:
+                    QuizzesListView()
+                case .quiz(let storyId):
+                    QuizView(storyId: storyId)
+                case .accountDetails:
+                    AccountDetailsView()
+                case .notifications:
+                    NotificationsView()
+                case .about:
+                    AboutView(stories: stories ?? [])
+                case .tour:
+                    Color.clear.onAppear {
+                        UserDefaults.hasCompletedTour = false
+                        showTour = true
+                        navPath.removeLast()
                     }
                 }
-                .task { await load() }
-                        .onAppear {
-                            consumePendingDeepLink()
-                            if !UserDefaults.hasCompletedTour {
-                                // Small delay so the launch animation can finish first
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
-                                    showTour = true
-                                }
-                            }
-                        }
-                        .onChange(of: deepLink.pendingRoute) { consumePendingDeepLink() }
             }
+            // Attached to the NavigationStack itself (outside its trailing
+            // closure), not the Hub's own inner ZStack — a pushed destination
+            // replaces the ZStack's content entirely, so an overlay attached
+            // there would have vanished the moment a reader left the Hub.
+            // Anchored here it stays visible across every pushed screen, the
+            // same way ChatWidget.tsx stays mounted alongside <Outlet> in
+            // App.tsx for the whole signed-in web app.
+            .overlay(alignment: .bottomTrailing) {
+                ChatToggleButton()
+            }
+            .overlay(alignment: .center) {
+                if showTour {
+                    AppTour(
+                        isPresented: $showTour,
+                        navPath: $navPath
+                    )
+                    .environmentObject(auth)
+                    .environmentObject(deepLink)
+                }
+            }
+            .task { await load() }
+            .onAppear {
+                consumePendingDeepLink()
+                if !UserDefaults.hasCompletedTour {
+                    // Small delay so the launch animation can finish first
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                        showTour = true
+                    }
+                }
+            }
+            .onChange(of: deepLink.pendingRoute) { consumePendingDeepLink() }
+        }
+    }
 
     // Handles both a cold launch via the widget (the route is already
     // set by the time this view first appears) and an already-running
@@ -227,7 +228,7 @@ struct LibraryHubView: View {
                     .fill(LibraryPalette.bgCardRaised)
                     .overlay(Circle().stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
                     .frame(width: 34, height: 34)
-                    .overlay(DiyaIcon().frame(width: 18, height: 18))
+                    .overlay(EngagementFlame(size: 18, intensity: flameIntensity))
             }
         }
         .padding(.vertical, 18)
@@ -338,6 +339,11 @@ struct LibraryHubView: View {
             updateContinueReadingWidget()
         } catch {
             loadError = error.localizedDescription
+        }
+        if let intensity = try? await APIClient.shared.flame().intensity {
+            flameIntensity = intensity
+            SharedStore.saveFlame(FlameSnapshot(intensity: intensity))
+            WidgetCenter.shared.reloadTimelines(ofKind: "EngagementFlameWidget")
         }
     }
 

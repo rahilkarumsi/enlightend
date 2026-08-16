@@ -5,5 +5,7 @@ import SwiftUI
 struct EnlightendWidgetBundle: WidgetBundle {
     var body: some Widget {
         ContinueReadingWidget()
+        QuoteWidget()
+        EngagementFlameWidget()
     }
 }

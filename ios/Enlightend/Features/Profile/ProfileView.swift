@@ -13,8 +13,10 @@ import SwiftUI
 // destinations — see AccountDetailsView, NotificationsView, AboutView.
 struct ProfileView: View {
     let stories: [Story]
+    let flameIntensity: Double
 
     @EnvironmentObject private var auth: AuthStore
+    @Environment(\.dismiss) private var dismiss
     @State private var isSigningOut = false
 
     private var user: User? {
@@ -115,7 +117,18 @@ struct ProfileView: View {
     }
 
     private var topBar: some View {
-        HStack(alignment: .center) {
+        HStack(alignment: .center, spacing: 14) {
+            Button { dismiss() } label: {
+                Circle()
+                    .fill(LibraryPalette.bgCardRaised)
+                    .overlay(Circle().stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
+                    .frame(width: 32, height: 32)
+                    .overlay(
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(LibraryPalette.textPrimary)
+                    )
+            }
             Text("My journey")
                 .font(LibraryPalette.Font.frauncesMedium(17))
                 .foregroundStyle(LibraryPalette.textPrimary)
@@ -148,7 +161,7 @@ struct ProfileView: View {
                 )
                 .overlay(Circle().stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
                 .frame(width: 60, height: 60)
-                .overlay(DiyaIcon().frame(width: 24, height: 24))
+                .overlay(EngagementFlame(size: 26, intensity: flameIntensity))
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(user?.displayName ?? "")
