@@ -9,7 +9,17 @@ final class AuthStore: ObservableObject {
         case signedIn(User)
     }
 
-    @Published private(set) var status: Status = .checking
+    @Published private(set) var status: Status = .checking {
+        didSet {
+            // Kept in sync here, in one place, rather than after every
+            // individual call site that assigns `status` — this fires
+            // for login, signup, checkSession, and every profile update,
+            // including theme changes themselves.
+            if case .signedIn(let user) = status {
+                LibraryPalette.isDark = user.theme == .dark
+            }
+        }
+    }
 
     func checkSession() async {
         do {
