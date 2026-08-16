@@ -12,7 +12,7 @@ struct AppTour: View {
     @Binding var navPath: [LibraryRoute]
 
     // Dark mode preview state — reflects the actual app theme
-    @State private var previewDark = false
+    @State private var previewDark = LibraryPalette.isDark
 
     @State private var step = 1
     @State private var direction: Direction = .forward
@@ -68,38 +68,73 @@ struct AppTour: View {
     private var isLast: Bool { step == steps.count }
     private var progress: Double { Double(step) / Double(steps.count) }
 
+    // Every non-libraryPalette step now follows LibraryPalette.isDark
+    // (the app's real theme flag, see LibraryPalette.swift) instead of
+    // being permanently dark-styled via a hardcoded Theme.Colors.kajal —
+    // otherwise the dark-mode toggle on step 5 would persist the theme
+    // but never actually show it changing anywhere in the tour itself.
     private var bgColor: Color {
-        current.usesLibraryPalette ? LibraryPalette.bgScreen : Theme.Colors.kajal
+        current.usesLibraryPalette
+            ? LibraryPalette.bgScreen
+            : (LibraryPalette.isDark ? Theme.Colors.kajal : Theme.Colors.paper)
     }
     private var textPrimary: Color {
-        current.usesLibraryPalette ? LibraryPalette.textPrimary : Theme.Colors.paper
+        current.usesLibraryPalette
+            ? LibraryPalette.textPrimary
+            : (LibraryPalette.isDark ? Theme.Colors.paper : Theme.Colors.ink)
     }
     private var textSecondary: Color {
-        current.usesLibraryPalette ? LibraryPalette.textSecondary : Theme.Colors.paper.opacity(0.65)
+        current.usesLibraryPalette
+            ? LibraryPalette.textSecondary
+            : (LibraryPalette.isDark ? Theme.Colors.paper.opacity(0.65) : Theme.Colors.inkSoft)
     }
     private var textMuted: Color {
-        current.usesLibraryPalette ? LibraryPalette.textMuted : Theme.Colors.paper.opacity(0.4)
+        current.usesLibraryPalette
+            ? LibraryPalette.textMuted
+            : (LibraryPalette.isDark ? Theme.Colors.paper.opacity(0.4) : Theme.Colors.inkFaint)
     }
     private var accent: Color {
-        current.usesLibraryPalette ? LibraryPalette.accent : Theme.Colors.maroon
+        current.usesLibraryPalette
+            ? LibraryPalette.accent
+            : (LibraryPalette.isDark ? Theme.Colors.saffron : Theme.Colors.maroon)
+    }
+    // The tour panel's own solid background — distinct from `cardBg`
+    // below, which is meant for the smaller chips/buttons sitting on
+    // top of this. The previous version used `cardBg` (an 8%-opacity
+    // tint meant for those small chips) for the whole panel too, which
+    // left it reading as nearly transparent over the dimmed backdrop.
+    private var panelBg: Color {
+        current.usesLibraryPalette
+            ? LibraryPalette.bgCard
+            : (LibraryPalette.isDark ? Theme.Colors.ink : Theme.Colors.paperRaised)
     }
     private var cardBg: Color {
-        current.usesLibraryPalette ? LibraryPalette.bgCard : Theme.Colors.paper.opacity(0.08)
+        current.usesLibraryPalette
+            ? LibraryPalette.bgCardRaised
+            : (LibraryPalette.isDark ? Theme.Colors.paper.opacity(0.08) : Theme.Colors.ink.opacity(0.05))
     }
     private var cardBorder: Color {
-        current.usesLibraryPalette ? LibraryPalette.hairlineStrong : Theme.Colors.paper.opacity(0.16)
+        current.usesLibraryPalette
+            ? LibraryPalette.hairlineStrong
+            : (LibraryPalette.isDark ? Theme.Colors.paper.opacity(0.16) : Theme.Colors.ink.opacity(0.12))
     }
     private var sigBg: Color {
-        current.usesLibraryPalette ? LibraryPalette.bgCard : Theme.Colors.saffron.opacity(0.15)
+        current.usesLibraryPalette
+            ? LibraryPalette.bgCard
+            : (LibraryPalette.isDark ? Theme.Colors.saffron.opacity(0.15) : Theme.Colors.saffronWash)
     }
     private var sigBorder: Color {
         current.usesLibraryPalette ? LibraryPalette.hairline : Theme.Colors.saffron.opacity(0.3)
     }
     private var sigText: Color {
-        current.usesLibraryPalette ? LibraryPalette.textPrimary : Theme.Colors.paper
+        current.usesLibraryPalette
+            ? LibraryPalette.textPrimary
+            : (LibraryPalette.isDark ? Theme.Colors.paper : Theme.Colors.ink)
     }
     private var sigHeading: Color {
-        current.usesLibraryPalette ? LibraryPalette.accent : Theme.Colors.saffron
+        current.usesLibraryPalette
+            ? LibraryPalette.accent
+            : (LibraryPalette.isDark ? Theme.Colors.saffron : Theme.Colors.saffronText)
     }
 
     enum Direction { case forward, backward }
@@ -282,7 +317,7 @@ struct AppTour: View {
             .padding(24)
         }
         .frame(maxHeight: UIScreen.main.bounds.height * 0.85)
-        .background(cardBg)
+        .background(panelBg)
         .overlay(RoundedRectangle(cornerRadius: 20).stroke(cardBorder, lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .shadow(color: .black.opacity(0.3), radius: 40, x: 0, y: 20)
@@ -330,7 +365,13 @@ struct AppTour: View {
                     .toggleStyle(.switch)
                     .tint(accent)
                     .onChange(of: previewDark) { newValue in
-                        // Apply immediately for visual preview
+                        // Apply immediately, everywhere — this is the
+                        // same flag every LibraryPalette color reads, so
+                        // flipping it re-colors the whole app (including
+                        // the rest of this tour) the moment the toggle
+                        // moves, without waiting on the network request
+                        // below to complete.
+                        LibraryPalette.isDark = newValue
                         (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.windows.first?.overrideUserInterfaceStyle = newValue ? .dark : .light
                         // Persist to server if signed in
                         if case .signedIn = auth.status {
