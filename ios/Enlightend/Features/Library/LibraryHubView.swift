@@ -340,7 +340,11 @@ struct LibraryHubView: View {
         } catch {
             loadError = error.localizedDescription
         }
-        flameIntensity = (try? await APIClient.shared.flame().intensity) ?? 0
+        if let intensity = try? await APIClient.shared.flame().intensity {
+            flameIntensity = intensity
+            SharedStore.saveFlame(FlameSnapshot(intensity: intensity))
+            WidgetCenter.shared.reloadTimelines(ofKind: "EngagementFlameWidget")
+        }
     }
 
     // Snapshots the same `continueReading` state this screen already
