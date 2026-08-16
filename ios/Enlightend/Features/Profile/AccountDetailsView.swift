@@ -1,17 +1,11 @@
 import SwiftUI
 
-// Native counterpart to the "Avatar" / "Name" / "Change password" sections
-// of src/pages/Profile.tsx. Reached from ProfileView's "Account details"
-// row and its header gear — previously both dead taps. Genuinely wired to
-// the same PATCH /api/auth/me and POST /api/auth/change-password
-// endpoints the web app already uses; no new backend work needed.
-//
-// Deliberately omits web's "Appearance / Dark mode" toggle: that field is
-// real and would sync to the account, but the native Library screens
-// always render in LibraryPalette regardless of `user.theme` (a settled
-// earlier decision, not an oversight — see LibraryHubView's own header
-// comment), so a toggle here would visibly do nothing on this platform
-// and only make sense once native screens actually branch on theme.
+// Native counterpart to the "Avatar" / "Appearance" / "Name" / "Change
+// password" sections of src/pages/Profile.tsx. Reached from ProfileView's
+// "Account details" row and its header gear — previously both dead taps.
+// Genuinely wired to the same PATCH /api/auth/me and POST
+// /api/auth/change-password endpoints the web app already uses; no new
+// backend work needed.
 private let avatarOptions = ["🪔", "🕉️", "🙏", "📿", "🌸", "🦚", "🐚", "🌙"]
 
 struct AccountDetailsView: View {
@@ -44,6 +38,7 @@ struct AccountDetailsView: View {
                     if let user {
                         identity(user)
                         avatarSection(user)
+                        appearanceSection(user)
                         nameSection(user)
                         passwordSection
                     }
@@ -128,6 +123,44 @@ struct AccountDetailsView: View {
             try? await auth.updateAvatar(avatar)
             avatarSaving = false
         }
+    }
+
+    // Matches web's Profile.tsx "Appearance" section: a label + one-line
+    // description on the left, a track-and-thumb switch on the right.
+    // `LibraryPalette.isDark` flips immediately so every LibraryPalette
+    // color updates on this render pass — no waiting on the network
+    // call below — while that call persists the choice per-account, the
+    // same way AppTour's own preview toggle (step 5) works.
+    private func appearanceSection(_ user: User) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel("Appearance")
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Dark mode")
+                        .font(LibraryPalette.Font.interSemiBold(14))
+                        .foregroundStyle(LibraryPalette.textPrimary)
+                    Text("Read by lamp-light instead of paper.")
+                        .font(LibraryPalette.Font.interRegular(12.5))
+                        .foregroundStyle(LibraryPalette.textMuted)
+                }
+                Spacer()
+                Toggle("", isOn: Binding(
+                    get: { user.theme == .dark },
+                    set: { newValue in
+                        LibraryPalette.isDark = newValue
+                        Task { try? await auth.updateProfile(theme: newValue ? .dark : .light) }
+                    }
+                ))
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .tint(LibraryPalette.accent)
+            }
+            .padding(16)
+            .background(LibraryPalette.bgCardRaised)
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .padding(.top, 28)
     }
 
     private func nameSection(_ user: User) -> some View {
