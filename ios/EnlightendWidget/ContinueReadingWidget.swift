@@ -1,76 +1,6 @@
 import WidgetKit
 import SwiftUI
 
-// A standalone, minimal palette rather than importing the main app's
-// Design folder: widget extensions compile as their own module/process,
-// and duplicating a handful of hex constants here is simpler and more
-// robust than trying to share Theme.swift/LibraryPalette.swift across
-// targets. Values match LibraryPalette exactly.
-enum WidgetPalette {
-    static let bgScreen = Color(hex: 0x1C140F)
-    static let hairline = Color(hex: 0xF3E8D8, alpha: 0.14)
-    static let textPrimary = Color(hex: 0xF3E8D8)
-    static let textSecondary = Color(hex: 0xB7A489)
-    static let textMuted = Color(hex: 0x8A7A65)
-    static let accent = Color(hex: 0xE0932E)
-}
-
-extension Color {
-    init(hex: UInt32, alpha: Double = 1) {
-        self.init(
-            .sRGB,
-            red: Double((hex >> 16) & 0xFF) / 255,
-            green: Double((hex >> 8) & 0xFF) / 255,
-            blue: Double(hex & 0xFF) / 255,
-            opacity: alpha
-        )
-    }
-}
-
-// Same two paths as the app icon / web BrandMark / iOS DiyaIcon — a
-// small, deliberately duplicated copy (this target can't reach into the
-// main app's LibraryHubView.swift where the original lives).
-private struct DiyaFlame: Shape {
-    func path(in rect: CGRect) -> Path {
-        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: x / 24 * rect.width, y: y / 24 * rect.height)
-        }
-        var path = Path()
-        path.move(to: pt(12, 3))
-        path.addCurve(to: pt(10, 9), control1: pt(12, 6), control2: pt(10, 6.5))
-        path.addCurve(to: pt(12, 11), control1: pt(10, 10.5), control2: pt(10.9, 11))
-        path.addCurve(to: pt(14, 9), control1: pt(13.1, 11), control2: pt(14, 10.5))
-        path.addCurve(to: pt(12, 3), control1: pt(14, 6.5), control2: pt(12, 6))
-        path.closeSubpath()
-        return path
-    }
-}
-
-private struct DiyaBowl: Shape {
-    func path(in rect: CGRect) -> Path {
-        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: x / 24 * rect.width, y: y / 24 * rect.height)
-        }
-        var path = Path()
-        path.move(to: pt(4, 15))
-        path.addCurve(to: pt(12, 12.5), control1: pt(4, 13), control2: pt(7, 12.5))
-        path.addCurve(to: pt(20, 15), control1: pt(17, 12.5), control2: pt(20, 13))
-        path.addCurve(to: pt(12, 19.5), control1: pt(20, 17.5), control2: pt(16.5, 19.5))
-        path.addCurve(to: pt(4, 15), control1: pt(7.5, 19.5), control2: pt(4, 17.5))
-        path.closeSubpath()
-        return path
-    }
-}
-
-private struct DiyaMark: View {
-    var body: some View {
-        ZStack {
-            DiyaBowl().stroke(WidgetPalette.accent, lineWidth: 1.3)
-            DiyaFlame().fill(WidgetPalette.accent)
-        }
-    }
-}
-
 struct ContinueReadingEntry: TimelineEntry {
     let date: Date
     let snapshot: ContinueReadingSnapshot?
@@ -121,9 +51,16 @@ struct ContinueReadingWidgetView: View {
     var body: some View {
         if let snapshot = entry.snapshot {
             Group {
-                if family == .systemSmall {
+                switch family {
+                case .systemSmall:
                     smallContent(snapshot)
-                } else {
+                case .accessoryCircular:
+                    circularContent(snapshot)
+                case .accessoryRectangular:
+                    rectangularContent(snapshot)
+                case .accessoryInline:
+                    inlineContent(snapshot)
+                default:
                     mediumContent(snapshot)
                 }
             }
@@ -131,6 +68,51 @@ struct ContinueReadingWidgetView: View {
         } else {
             emptyState
         }
+    }
+
+    private func fraction(_ snapshot: ContinueReadingSnapshot) -> Double {
+        snapshot.totalChapters > 0
+            ? Double(snapshot.completedChapters) / Double(snapshot.totalChapters)
+            : 0
+    }
+
+    // Lock screen accessory families: no custom background (the system
+    // renders these straight onto the wallpaper) and, per Apple's HIG
+    // for the accessory families, minimal reliance on custom color —
+    // iOS applies its own monochrome tint here regardless of what's
+    // specified, so hierarchy has to come from layout and SF Symbols/
+    // Gauge rather than the app's own palette.
+    private func circularContent(_ snapshot: ContinueReadingSnapshot) -> some View {
+        Gauge(value: fraction(snapshot)) {
+            Image(systemName: "book.closed.fill")
+        } currentValueLabel: {
+            Text("\(Int(fraction(snapshot) * 100))")
+                .font(.system(size: 15, weight: .semibold, design: .rounded))
+        }
+        .gaugeStyle(.accessoryCircularCapacity)
+        .containerBackground(.clear, for: .widget)
+    }
+
+    private func rectangularContent(_ snapshot: ContinueReadingSnapshot) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text("CONTINUE READING")
+                .font(.system(size: 9, weight: .semibold))
+                .tracking(0.4)
+                .widgetAccentable()
+            Text(snapshot.storyTitle)
+                .font(.system(.subheadline, design: .serif, weight: .semibold))
+                .lineLimit(2)
+            Text("\(snapshot.completedChapters) of \(snapshot.totalChapters) chapters")
+                .font(.system(size: 11))
+                .opacity(0.7)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .containerBackground(.clear, for: .widget)
+    }
+
+    private func inlineContent(_ snapshot: ContinueReadingSnapshot) -> some View {
+        Label(snapshot.storyTitle, systemImage: "book.closed.fill")
+            .containerBackground(.clear, for: .widget)
     }
 
     private func smallContent(_ snapshot: ContinueReadingSnapshot) -> some View {
@@ -198,21 +180,42 @@ struct ContinueReadingWidgetView: View {
         .padding(.top, 2)
     }
 
+    @ViewBuilder
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            DiyaMark().frame(width: 20, height: 20)
-            Spacer(minLength: 4)
-            Text("Nothing in progress")
-                .font(.system(.subheadline, design: .serif, weight: .semibold))
-                .foregroundStyle(WidgetPalette.textPrimary)
-            Text("Open enlightend to begin a story.")
-                .font(.system(size: 10.5))
-                .foregroundStyle(WidgetPalette.textMuted)
+        switch family {
+        case .accessoryCircular:
+            DiyaMark()
+                .frame(width: 20, height: 20)
+                .containerBackground(.clear, for: .widget)
+                .widgetURL(URL(string: "enlightend://library"))
+        case .accessoryRectangular:
+            VStack(alignment: .leading, spacing: 2) {
+                Text("enlightend").font(.system(.subheadline, design: .serif, weight: .semibold))
+                Text("Nothing in progress").font(.system(size: 11)).opacity(0.7)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .containerBackground(.clear, for: .widget)
+            .widgetURL(URL(string: "enlightend://library"))
+        case .accessoryInline:
+            Label("Nothing in progress", systemImage: "book.closed")
+                .containerBackground(.clear, for: .widget)
+                .widgetURL(URL(string: "enlightend://library"))
+        default:
+            VStack(alignment: .leading, spacing: 8) {
+                DiyaMark().frame(width: 20, height: 20)
+                Spacer(minLength: 4)
+                Text("Nothing in progress")
+                    .font(.system(.subheadline, design: .serif, weight: .semibold))
+                    .foregroundStyle(WidgetPalette.textPrimary)
+                Text("Open enlightend to begin a story.")
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(WidgetPalette.textMuted)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .containerBackground(WidgetPalette.bgScreen, for: .widget)
+            .widgetURL(URL(string: "enlightend://library"))
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .containerBackground(WidgetPalette.bgScreen, for: .widget)
-        .widgetURL(URL(string: "enlightend://library"))
     }
 }
 
@@ -225,6 +228,9 @@ struct ContinueReadingWidget: Widget {
         }
         .configurationDisplayName("Continue Reading")
         .description("Jump back into the story you left off.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([
+            .systemSmall, .systemMedium,
+            .accessoryCircular, .accessoryRectangular, .accessoryInline,
+        ])
     }
 }
