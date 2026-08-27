@@ -8,46 +8,50 @@ export default {
     {
       prompt: "What allows Markandeya to still be wandering, ages after his first appearance in this library's stories?",
       choices: [
-        "The boon of enduring youth he received from Shiva in an earlier story",
         "He is reborn specifically for this event",
+        "The boon of enduring youth he received from Shiva in an earlier story",
         "He is granted a new body by Vishnu",
         "He was never actually mortal to begin with",
       ],
-      correctIndex: 0,
-      explanation: "Markandeya's earlier boon from Shiva keeps him alive and youthful long enough to witness this cosmic event.",
+      correctIndex: 1,
+      explanation:
+        "Markandeya's earlier boon from Shiva keeps him alive and youthful long enough to witness this cosmic event.",
     },
     {
       prompt: "What does Markandeya witness at the start of the story?",
       choices: [
-        "Pralaya — the total dissolution of the universe into a single cosmic ocean",
+        "A drought across the earth",
         "A great war between gods and demons",
         "The birth of a new star",
-        "A drought across the earth",
+        "Pralaya — the total dissolution of the universe into a single cosmic ocean",
       ],
-      correctIndex: 0,
-      explanation: "Markandeya witnesses the periodic dissolution of the entire universe into undifferentiated water.",
+      correctIndex: 3,
+      explanation:
+        "Markandeya witnesses the periodic dissolution of the entire universe into undifferentiated water.",
     },
     {
       prompt: "What does Markandeya find floating on a leaf in the cosmic ocean?",
       choices: [
-        "An infant, sucking his own toe, utterly at ease",
         "A boat with survivors",
+        "An infant, sucking his own toe, utterly at ease",
         "A burning fire",
         "An empty basket",
       ],
-      correctIndex: 0,
-      explanation: "A radiant infant floats serenely on a banyan leaf amid the total dissolution.",
+      correctIndex: 1,
+      explanation:
+        "A radiant infant floats serenely on a banyan leaf amid the total dissolution.",
     },
     {
       prompt: "What happens when the infant breathes in?",
       choices: [
-        "Markandeya is drawn inside and finds the entire universe intact within the child's body",
-        "Markandeya is destroyed instantly",
         "The ocean disappears entirely",
+        "Markandeya is destroyed instantly",
+        "Markandeya is drawn inside and finds the entire universe intact within the child's body",
         "Markandeya is turned into an infant himself",
       ],
-      correctIndex: 0,
-      explanation: "Markandeya is swept inside the child's breath and finds the whole universe held complete within him.",
+      correctIndex: 2,
+      explanation:
+        "Markandeya is swept inside the child's breath and finds the whole universe held complete within him.",
     },
     {
       prompt: "How does this story connect to Krishna's Vrindavan childhood?",

@@ -32,36 +32,36 @@ export default {
     {
       prompt: "Which weapon and which opponent does Duryodhana choose for the final duel?",
       choices: [
-        "The mace, against Bhima",
         "The bow, against Arjuna",
+        "The mace, against Bhima",
         "The sword, against Yudhishthira",
         "The mace, against Nakula",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Duryodhana chooses the mace and Bhima, the brother whose hatred of him runs the deepest.",
     },
     {
       prompt: "What signal does Krishna give Bhima during the evenly matched duel?",
       choices: [
-        "He strikes his own thigh, recalling Bhima's old vow to break Duryodhana's thigh",
+        "He signals Bhima to retreat",
         "He shouts an instruction aloud",
         "He throws a weapon to Bhima",
-        "He signals Bhima to retreat",
+        "He strikes his own thigh, recalling Bhima's old vow to break Duryodhana's thigh",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Krishna's silent gesture reminds Bhima of his vow, sworn after Duryodhana's insult to Draupadi, to shatter that same thigh.",
     },
     {
       prompt: "How does the story describe the blow that ends the duel?",
       choices: [
-        "As a violation of the agreed rules of mace combat, which Duryodhana names openly and unanswered",
         "As a completely fair and rule-abiding strike",
+        "As a violation of the agreed rules of mace combat, which Duryodhana names openly and unanswered",
         "As an accident neither side intended",
         "As something the story leaves ambiguous",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Striking below the waist breaks the agreed rules; Duryodhana calls out the violation, and the story lets the accusation stand unanswered.",
     },

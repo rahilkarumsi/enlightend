@@ -62,7 +62,7 @@ export default function Quizzes() {
 
       {quizzes.length === 0 && (
         <p className="planned-notice" style={{ marginTop: "1.5rem" }}>
-          No quizzes yet — they'll appear here as stories are written.
+          No quizzes yet. They will appear here as stories are written.
         </p>
       )}
 
@@ -100,7 +100,7 @@ export default function Quizzes() {
       <footer className="home-footer">
         <p>
           These questions are a first draft awaiting review alongside their
-          stories. They check comprehension, not memorization — retake any
+          stories. They check comprehension, not memorization. Retake any
           quiz as often as you like.
         </p>
       </footer>

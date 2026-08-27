@@ -18,5 +18,8 @@ enum LibraryRoute: Hashable {
     case accountDetails
     case notifications
     case about
+    case journal
+    case sadhanaPaths
+    case sadhana(id: String)
     case tour
 }

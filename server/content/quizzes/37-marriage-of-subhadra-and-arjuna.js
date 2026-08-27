@@ -20,12 +20,12 @@ export default {
     {
       prompt: "What obstacle stands between Arjuna and a straightforward courtship of Subhadra?",
       choices: [
-        "Her protective brother Balarama already favors a match with Duryodhana",
+        "She is already betrothed to someone else formally",
         "Subhadra herself refuses to consider marriage",
         "Krishna forbids the match",
-        "She is already betrothed to someone else formally",
+        "Her protective brother Balarama already favors a match with Duryodhana",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Krishna warns Arjuna that Balarama's settled intentions for a Duryodhana match make a simple request impossible to pursue.",
     },
@@ -35,7 +35,7 @@ export default {
         "Marriage by abduction, a recognized kshatriya custom, since Subhadra is a willing party",
         "That Arjuna give up the pursuit entirely",
         "A secret elopement with no ceremony at all",
-        "That Krishna himself arrange it through trickery on Balarama"
+        "That Krishna himself arrange it through trickery on Balarama",
       ],
       correctIndex: 0,
       explanation:
@@ -55,8 +55,13 @@ export default {
     },
     {
       prompt: "What son is born to Subhadra and Arjuna, whose name will carry great weight later in the epic?",
-      choices: ["Abhimanyu", "Ghatotkacha", "Dhrishtadyumna", "Karna"],
-      correctIndex: 0,
+      choices: [
+        "Dhrishtadyumna",
+        "Ghatotkacha",
+        "Abhimanyu",
+        "Karna",
+      ],
+      correctIndex: 2,
       explanation:
         "Subhadra bears Abhimanyu, a name that means nothing yet at his birth but will carry enormous weight by the time of the Kurukshetra war.",
     },

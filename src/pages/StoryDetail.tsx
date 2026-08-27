@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
 import type { StoryDetail as StoryDetailData } from "../types";
+import ScripturalConcordanceCard from "../components/ScripturalConcordanceCard";
+import { getConcordanceForStory } from "../concordance";
 
 export default function StoryDetail() {
   const { storyId } = useParams();
@@ -14,6 +16,11 @@ export default function StoryDetail() {
     api.story(storyId).then(setStory).catch(() => setError(true));
     window.scrollTo(0, 0);
   }, [storyId]);
+
+  const concordanceThreads = useMemo(
+    () => (story ? getConcordanceForStory(story.id) : []),
+    [story],
+  );
 
   if (error)
     return (
@@ -101,7 +108,7 @@ export default function StoryDetail() {
         <section className="planned-notice">
           <p>
             This story is catalogued but not yet written. It's part of the
-            path ahead — check back as the library grows.
+            path ahead. Check back as the library grows.
           </p>
         </section>
       ) : (
@@ -139,6 +146,21 @@ export default function StoryDetail() {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {concordanceThreads.length > 0 && (
+        <section className="concordance-section">
+          <h2 className="section-heading">Scriptural Concordance & Cross-References</h2>
+          <div className="concordance-list">
+            {concordanceThreads.map((thread) => (
+              <ScripturalConcordanceCard
+                key={thread.id}
+                thread={thread}
+                currentStoryId={story.id}
+              />
+            ))}
+          </div>
         </section>
       )}
     </div>

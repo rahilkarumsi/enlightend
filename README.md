@@ -2,7 +2,7 @@
 
 A mobile-first reading app for Hindu sacred stories (itihasa and Puranic narrative), presented as chapter-based, ebook-style reading experiences. Ships as both a React web app and a native SwiftUI iOS app, sharing one Express/SQLite backend.
 
-The catalog spans 503 stories across 6 collections — Ramayana, Mahabharata, Krishna & the Bhagavata Purana, Shiva & the Shiva Purana, Devi & the Devi Mahatmyam, and Sages & Devotees — designed to grow toward a much larger library over time. 312 stories (659 chapters) currently have full prose content, each with a matching 5-question comprehension quiz; the rest are catalogued and shown as "Coming soon." 66 character bios are cross-linked across stories, with typed relationships (parent, guru, rival, avatar-of, ...) to each other.
+The catalog spans 503 stories across 6 collections — Ramayana, Mahabharata, Krishna & the Bhagavata Purana, Shiva & the Shiva Purana, Devi & the Devi Mahatmyam, and Sages & Devotees — designed to grow toward a much larger library over time. 312 stories (659 chapters) currently have full prose content, each with a matching 5-question comprehension quiz; the rest are catalogued and shown as "Coming soon." 74 character bios are cross-linked across stories, with typed relationships (parent, guru, rival, avatar-of, ...) to each other.
 
 > **Content status:** everything in `server/content/` is a first draft awaiting human review. See [CONTENT_NOTES.md](CONTENT_NOTES.md) for the full list of flagged uncertainties, sourcing notes, and editorial choices — including a priority fact-check list.
 
@@ -41,7 +41,7 @@ server/content/
                       #   Each file exports { id, chapters }; id must match
                       #   a catalog entry. No matching file = zero chapters,
                       #   shown in the app as "Coming soon."
-  characters.js       # all 66 character entries, each with typed relations
+  characters.js       # all 74 character entries, each with typed relations
                       #   ({ id, as, kind }) to other characters
 ```
 
@@ -98,6 +98,11 @@ Content (all require a session):
 - `GET /api/journey` — hierarchical progress (epic → section → story, with `planned`/`unread`/`in_progress`/`completed` state) plus summary stats for the My Journey page
 - `GET /api/quizzes` / `GET /api/quizzes/:storyId` — quiz list and a single story's 5 questions
 - `POST /api/quizzes/:storyId/attempt` — `{ answers }`; score is always recomputed server-side, never trusted from the client
+- `GET /api/reflections` — all saved reflections for the user, ordered by `updated_at DESC`, enriched with chapter/story/epic metadata
+- `GET /api/reflections/:chapterId` — user's reflection for a specific chapter
+- `PUT /api/reflections/:chapterId` — `{ prompt, body }`; creates or updates a personal reflection
+- `DELETE /api/reflections/:chapterId` — deletes the reflection for a specific chapter
+- `GET /api/sadhana` / `GET /api/sadhana/:id` — curated 7-day thematic sadhana reading paths, enriched with the user's day-by-day completion status and active day recommendations
 - `POST /api/progress/opened` / `POST /api/progress/completed` — `{ chapterId }`
 - `POST /api/chat` — `{ messages: [{role, content}, ...] }`; a keyword-grounded Q&A assistant scoped to the app's own catalog and written chapters (see `server/chat.js`). Requires `ANTHROPIC_API_KEY`; returns 503 with a clear message if it isn't set, 429 if the per-reader hourly rate limit is hit.
 
@@ -105,10 +110,20 @@ Content (all require a session):
 
 - Every written chapter has a **significance** section (dharmic/spiritual meaning), visually distinct from the narrative — never optional.
 - Chapters after the first show a one-line **recap**.
-- Character names in chapter text are tappable, linking to character pages. Character pages show typed relationships to other characters (parent, guru, rival, avatar-of, ...), grouped by kind, plus every story a character appears in across the whole catalog — including stories not yet written.
+- Character names in chapter text are tappable, linking to character pages. Character pages show typed relationships to other characters (parent, guru, rival, avatar-of, ...), grouped by kind, plus every story a character appears in across the whole catalog — including stories not yet written. Both web and iOS feature an interactive radial **Constellation Map** (`LineageConstellation.tsx` / `LineageConstellationView.swift`) and structured **Genealogy** mode with category filters (Family, Devotion, Allies, Rivals, Divine).
+- **Sacred Dharmic Glossary & In-Reader Concept Glosses**: dense philosophical terms, celestial astras, and sacred rituals (*dharma*, *svadharma*, *tapasya*, *brahmastra*, *pashupatastra*, *samadhi*, *chakravyuha*, *yajna*, etc.) are annotated directly in chapter prose on both web and iOS. Tapping any annotated term reveals an illuminated definition card with Sanskrit typography, authentic phonetic guide, audio pronunciation playback, and theological context without disrupting reading flow.
+- **Sacred Shlokas & Chants Showcase**: pivotal scriptural turning points feature illuminated sacred verse cards with original Devanagari script, IAST transliteration, English translation, expandable word-by-word sandhi breakdown (*pada-chedha*), and tap-to-listen Vedic chanting audio accompanied by acoustic tanpura harmonics.
+- **Dharmic Contemplation Card Share & Image Generator**: readers can generate high-resolution, square visual quote cards (Temple Parchment and Sanctuary Night aesthetics) from any shloka or teaching for downloading as PNG or sharing via native OS share sheets and clipboard.
+- **Scriptural Concordance & Cross-Epic Lineages**: interactive concordance threads tracing celestial astras (*Pashupatastra*), divine boons and curses (Amba's vow, the Eight Vasus, Parashurama's curse), and dynasty lineages (*Sūryavaṁśa* and *Candravaṁśa*) through Origin, Interlude, and Fulfillment stages across different epics.
+- **Thematic Sadhana & Guided Reading Paths**: curated 7-day contemplative reading journeys (*Dharma in Moral Dilemma*, *The Path of Pure Devotion*, *Shakti: The Divine Feminine*, *Mastering Mind, Ego & Illusion*) connecting sacred stories across epics into cohesive daily contemplations, featuring 7-petal sacred Mandala visual progress tracking.
+- **Dharmic Reflections & Spiritual Journal**: users can record personal spiritual reflections, contemplations, and prayers directly under each chapter's significance section. Features guided contemplative prompts ("Focus 1, 2, 3"), debounced auto-saving, and a dedicated cross-platform Spiritual Journal (`/journal` on web, `JournalView` on iOS) with collection filters, chapter deep-links, and full Markdown export digest.
+- **Search & Discovery Command Palette**: instant global search (`⌘K` on web, search button in native iOS Library) across 503 stories, characters, and dharmic concepts with thematic facets (*Divine Avatars*, *Tapasya & Boons*, *Dharma & War*).
+- **Offline Reader Persistence & Chapter Pre-caching**: chapters and upcoming next chapters are automatically cached for offline contemplation; progress tracking is queued locally and seamlessly synchronized upon reconnection.
 - "Continue Reading" resumes at the story's last-read chapter.
+- Home features a lunisolar Hindu festival calendar banner with verified tithi windows (Maha Shivaratri, Ram Navami, Guru Purnima, Krishna Janmashtami, Ganesh Chaturthi, Navratri, Diwali) deep-linking directly to corresponding sacred narratives.
+- **Web Sacred Audio Companion**: in-browser Web Audio API synthesis generating a classical acoustic Tanpura drone (`Sa-Pa` harmonic bridge warmth) alongside respectful Indian English (`en-IN`) speech narration, paragraph tracking, and unhurried cadence controls (`0.85x`, `1.0x`, `1.15x`).
 - Home and My Journey both group stories by collection (and, in My Journey, by section/kanda); stories with no content yet are visually muted and marked "Coming soon" rather than hidden, so the full scope of the catalog is always visible.
-- Every written story has a matching 5-question comprehension quiz, kept 1:1 with written content.
+- Every written story has a matching 5-question comprehension quiz, kept 1:1 with written content. Quizzes feature balanced option placement, dynamic shuffle per attempt, and post-answer **Dharmic Insight** cards that deepen reflection on scriptural nuances rather than standard pass/fail testing.
 - A floating chat assistant (bottom-right, on every authenticated page) answers questions about the stories and characters, grounded in the app's own catalog and written chapters rather than general knowledge alone. No conversation history is saved server-side.
 
 ## Native iOS app
@@ -127,8 +142,26 @@ Two design systems, deliberately: onboarding/auth screens use a light Charter-ba
 
 Native-only features beyond what's described above for web:
 - Conversational onboarding (typed greeting, returning-user check, email signup with post-signup personalization).
-- A **Continue Reading home-screen widget** (`EnlightendWidgetExtension` target, small + medium sizes) — reads a snapshot the app writes to a shared App Group whenever "continue reading" changes, and deep-links back into the exact chapter via a custom `enlightend://` URL scheme.
+- **Interactive Dharmic Constellation & Lineage Map**:
+  - Interactive radial constellation visualizer in Character Detail (`LineageConstellationView.swift`) with central diya flame core, orbital relation nodes connected by delicate hairline vectors, category filters (Family, Devotion, Allies, Rivals, Divine), haptic sensory cues, and instant navigation.
+  - Interactive segment switcher toggling between Constellation map and structured Genealogy list modes.
+- **Sacred Audio Companion & Meditative Tanpura Ambience**:
+  - Integrated speech narration with respectful English (India) pronunciation, synchronized paragraph tracking, and unhurried cadence controls (`0.85x`, `1.0x`, `1.15x`).
+  - Mathematical acoustic synthesis of a 4-string classical Indian tanpura drone (`AVAudioEngine`), generating rich harmonic resonance in-memory without external asset weight.
+  - Lock-screen Now Playing integration with Control Center remote commands and background audio capabilities.
+  - Floating illuminated mini-player bar and companion drawer (`AudioCompanionSheet`).
+- Interactive character lore sheets in the chapter reader: tapping any highlighted sacred figure or alias opens an illuminated genealogy sheet detailing their lineage, typed bonds, and cross-epic appearances without losing your reading position.
+- **Interactive Dharmic Gloss Sheets**: tapping highlighted Sanskrit terms or philosophical concepts opens a native sheet (`DharmicGlossSheet.swift`) presenting Sanskrit script, concise definitions, and spiritual significance.
+- **Sacred Dharmic Reflections & Spiritual Journal**: native contemplation drawer in chapter reader (`ChapterReflectionSheet.swift`) with haptic feedback, dedicated `JournalView` with collection filters, and native share sheet digest export.
+- **Sacred Shloka Cards with Tanpura Chanting**: illuminated verse cards in `ChapterReaderView` (`SacredShlokaCardView.swift`) with Devanagari typography, expandable Pada-Chedha breakdown, and `AVSpeechSynthesizer` chanting with `TanpuraSynthesizer` harmonic resonance.
+- **Dharmic Contemplation Card Share Sheet**: native `ImageRenderer` card synthesis (`ShareContemplationSheet.swift`) generating high-resolution shareable imagery directly from shlokas and reflections with native `UIActivityViewController` integration.
+- **Scriptural Concordance Views**: native timeline views (`ConcordanceThreadView.swift`) in `StoryDetailView` and `CharacterDetailView` illuminating cross-epic prophecy, boon, and lineage connections.
+- **Thematic Sadhana Hub & Detail Views**: native `SadhanaListView` and `SadhanaDetailView` with circular 7-petal Mandala progress indicators, daily contemplation callouts, and tactile haptics.
+- Reader typography scaling and haptic sensory feedback across chapter completion, text sizing, and quiz verification.
+- **Home-screen widgets** (`EnlightendWidgetExtension` target): Continue Reading, Quote of the Day, and Engagement Flame widget with full deep-linking (`enlightend://chapter/<id>`, `enlightend://story/<id>`, `enlightend://journey`).
+- Dynamic backend targeting via `API_BASE_URL` environment variable or Info.plist configuration for physical device deployments.
+- **Dynamic Reading Themes**: settings-level dark and light theme switching that updates the Library, Reader, Constellation, and Quiz screens in real-time.
 - A local, on-device daily reading-reminder notification (Profile → Notifications) — no backend involved.
 - Account details (avatar picker, display name, change password) and About screens under Profile.
 
-Not yet built natively: Apple/Phone sign-in (shown as "coming soon" — needs real provider entitlements this environment doesn't have configured), a settings-level dark-mode toggle for the Library screens (the field exists on the account and syncs from web, but native Library screens don't yet branch on it).
+Not yet built natively: Apple/Phone sign-in (shown as "coming soon" — needs real provider entitlements this environment doesn't have configured).

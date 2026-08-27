@@ -2,18 +2,26 @@ import type {
   Chapter,
   ChatMessage,
   CharacterDetail,
+  DharmicReflection,
   FlameStatus,
   Journey,
   QuizAnswer,
   QuizAttemptResult,
   QuizDetail,
   QuizSummary,
+  SadhanaPath,
   Story,
   StoryDetail,
   TextSize,
   Theme,
   User,
 } from "./types";
+import {
+  cacheChapter,
+  getCachedChapter,
+  queueProgress,
+  drainProgressQueue,
+} from "./offlineStorage";
 
 export class ApiError extends Error {
   status: number;
@@ -57,19 +65,64 @@ async function send<T>(
 export const api = {
   stories: () => get<Story[]>("/stories"),
   story: (id: string) => get<StoryDetail>(`/stories/${id}`),
-  chapter: (id: string) => get<Chapter>(`/chapters/${id}`),
+  chapter: async (id: string): Promise<Chapter> => {
+    try {
+      const data = await get<Chapter>(`/chapters/${id}`);
+      cacheChapter(data);
+      if (data.next?.id) {
+        get<Chapter>(`/chapters/${data.next.id}`)
+          .then((nextData) => cacheChapter(nextData))
+          .catch(() => {});
+      }
+      return data;
+    } catch (err) {
+      const cached = getCachedChapter(id);
+      if (cached) return cached;
+      throw err;
+    }
+  },
   character: (id: string) => get<CharacterDetail>(`/characters/${id}`),
   journey: () => get<Journey>("/journey"),
   flame: () => get<FlameStatus>("/flame"),
-  markOpened: (chapterId: string) =>
-    send<{ ok: true }>("POST", "/progress/opened", { chapterId }),
-  markCompleted: (chapterId: string) =>
-    send<{ ok: true }>("POST", "/progress/completed", { chapterId }),
+  markOpened: async (chapterId: string) => {
+    try {
+      const res = await send<{ ok: true }>("POST", "/progress/opened", { chapterId });
+      drainProgressQueue((type, id) =>
+        send<{ ok: true }>("POST", `/progress/${type}`, { chapterId: id }),
+      );
+      return res;
+    } catch {
+      queueProgress("opened", chapterId);
+      return { ok: true as const };
+    }
+  },
+  markCompleted: async (chapterId: string) => {
+    try {
+      const res = await send<{ ok: true }>("POST", "/progress/completed", { chapterId });
+      drainProgressQueue((type, id) =>
+        send<{ ok: true }>("POST", `/progress/${type}`, { chapterId: id }),
+      );
+      return res;
+    } catch {
+      queueProgress("completed", chapterId);
+      return { ok: true as const };
+    }
+  },
 
   quizzes: () => get<QuizSummary[]>("/quizzes"),
   quiz: (storyId: string) => get<QuizDetail>(`/quizzes/${storyId}`),
   submitQuiz: (storyId: string, answers: QuizAnswer[]) =>
     send<QuizAttemptResult>("POST", `/quizzes/${storyId}/attempt`, { answers }),
+
+  reflections: () => get<DharmicReflection[]>("/reflections"),
+  reflection: (chapterId: string) => get<DharmicReflection>(`/reflections/${chapterId}`),
+  saveReflection: (chapterId: string, payload: { prompt: string; body: string }) =>
+    send<DharmicReflection>("PUT", `/reflections/${chapterId}`, payload),
+  deleteReflection: (chapterId: string) =>
+    send<{ ok: true }>("DELETE", `/reflections/${chapterId}`),
+
+  sadhanaPaths: () => get<SadhanaPath[]>("/sadhana"),
+  sadhanaPath: (id: string) => get<SadhanaPath>(`/sadhana/${id}`),
 
   me: () => get<{ user: User }>("/auth/me"),
   signup: (email: string, password: string, displayName: string) =>

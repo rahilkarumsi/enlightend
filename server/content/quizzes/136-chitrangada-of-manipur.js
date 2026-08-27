@@ -8,13 +8,14 @@ export default {
     {
       prompt: "How was Chitrangada raised, and why?",
       choices: [
-        "As a trained warrior and heir, since her father Chitravahana had no son",
-        "As a sheltered princess awaiting marriage",
         "In a hermitage, away from court life",
+        "As a sheltered princess awaiting marriage",
+        "As a trained warrior and heir, since her father Chitravahana had no son",
         "As a servant in her own father's palace",
       ],
-      correctIndex: 0,
-      explanation: "Chitravahana raised Chitrangada explicitly to rule and command armies as his only heir.",
+      correctIndex: 2,
+      explanation:
+        "Chitravahana raised Chitrangada explicitly to rule and command armies as his only heir.",
     },
     {
       prompt: "What condition does Chitravahana set before allowing Arjuna to marry Chitrangada?",
@@ -25,7 +26,8 @@ export default {
         "The marriage must be kept secret",
       ],
       correctIndex: 0,
-      explanation: "A family boon tied to a single heir per generation requires the son to stay in Manipur rather than join the Kuru line.",
+      explanation:
+        "A family boon tied to a single heir per generation requires the son to stay in Manipur rather than join the Kuru line.",
     },
     {
       prompt: "Why does Chitravahana need this specific condition?",
@@ -36,24 +38,32 @@ export default {
         "He wants to punish Arjuna",
       ],
       correctIndex: 0,
-      explanation: "The family's boon from Shiva makes protecting the single heir's presence in Manipur essential to the kingdom's survival.",
+      explanation:
+        "The family's boon from Shiva makes protecting the single heir's presence in Manipur essential to the kingdom's survival.",
     },
     {
       prompt: "What is the name of Arjuna and Chitrangada's son?",
-      choices: ["Babruvahana", "Iravan", "Abhimanyu", "Ghatotkacha"],
-      correctIndex: 0,
-      explanation: "Babruvahana is raised in Manipur as heir, largely apart from his father Arjuna.",
+      choices: [
+        "Abhimanyu",
+        "Iravan",
+        "Babruvahana",
+        "Ghatotkacha",
+      ],
+      correctIndex: 2,
+      explanation:
+        "Babruvahana is raised in Manipur as heir, largely apart from his father Arjuna.",
     },
     {
       prompt: "What does the story say about Arjuna's readiness to agree to the separation condition?",
       choices: [
-        "He agrees readily, treating fatherhood as less central to his identity than his role as a warrior and prince",
-        "He refuses at first and negotiates extensively",
         "He is devastated and reluctant throughout",
+        "He refuses at first and negotiates extensively",
+        "He agrees readily, treating fatherhood as less central to his identity than his role as a warrior and prince",
         "He insists on visiting Manipur every year",
       ],
-      correctIndex: 0,
-      explanation: "The story notes Arjuna's easy agreement, given his other sons and his own primary identity as a Kuru warrior.",
+      correctIndex: 2,
+      explanation:
+        "The story notes Arjuna's easy agreement, given his other sons and his own primary identity as a Kuru warrior.",
     },
   ],
 };

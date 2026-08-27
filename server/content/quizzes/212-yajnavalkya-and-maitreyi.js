@@ -14,13 +14,20 @@ export default {
         "He is punishing one of his wives",
       ],
       correctIndex: 0,
-      explanation: "A renunciate could take nothing of worldly value, so the wealth must be divided before he leaves.",
+      explanation:
+        "A renunciate could take nothing of worldly value, so the wealth must be divided before he leaves.",
     },
     {
       prompt: "How does Katyayani respond to her share of the wealth?",
-      choices: ["She accepts it readily, content with the security it provides", "She refuses it entirely", "She demands more", "She gives it away immediately"],
-      correctIndex: 0,
-      explanation: "The story presents her acceptance without judgment, contrasting it with Maitreyi's different question.",
+      choices: [
+        "She gives it away immediately",
+        "She refuses it entirely",
+        "She demands more",
+        "She accepts it readily, content with the security it provides",
+      ],
+      correctIndex: 3,
+      explanation:
+        "The story presents her acceptance without judgment, contrasting it with Maitreyi's different question.",
     },
     {
       prompt: "What question does Maitreyi ask before accepting her own share?",
@@ -31,29 +38,32 @@ export default {
         "Whether Yajnavalkya truly loves her",
       ],
       correctIndex: 0,
-      explanation: "Maitreyi's question redirects the whole scene toward what wealth actually cannot provide.",
+      explanation:
+        "Maitreyi's question redirects the whole scene toward what wealth actually cannot provide.",
     },
     {
       prompt: "How does Yajnavalkya answer her question?",
       choices: [
-        "Honestly — wealth cannot grant immortality; the wealthy die exactly as the poor do",
+        "He says only he possesses that secret",
         "He claims wealth can indeed grant immortality",
         "He refuses to answer",
-        "He says only he possesses that secret",
+        "Honestly — wealth cannot grant immortality; the wealthy die exactly as the poor do",
       ],
-      correctIndex: 0,
-      explanation: "He refuses to flatter the question with a comfortable but false answer.",
+      correctIndex: 3,
+      explanation:
+        "He refuses to flatter the question with a comfortable but false answer.",
     },
     {
       prompt: "What does Yajnavalkya's resulting teaching center on?",
       choices: [
-        "That everything a person loves, they love for the sake of the Self, not the thing itself",
+        "That women cannot achieve true wisdom",
         "That wealth should be divided equally among all people",
         "That renunciation is required of everyone",
-        "That women cannot achieve true wisdom",
+        "That everything a person loves, they love for the sake of the Self, not the thing itself",
       ],
-      correctIndex: 0,
-      explanation: "The teaching addresses the nature of the Self as the true source of lasting fulfillment.",
+      correctIndex: 3,
+      explanation:
+        "The teaching addresses the nature of the Self as the true source of lasting fulfillment.",
     },
   ],
 };

@@ -8,12 +8,12 @@ export default {
     {
       prompt: "Why does Yudhishthira want to refuse the throne after winning the war?",
       choices: [
-        "He believes a kingdom won at the cost of so many deaths isn't one he has any right to rule",
         "He believes his brothers deserve it more",
+        "He believes a kingdom won at the cost of so many deaths isn't one he has any right to rule",
         "He fears Duryodhana's remaining allies will retaliate",
         "He wants to return the kingdom to Dhritarashtra",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Yudhishthira's grief over the war's cost makes him want to renounce the throne entirely rather than rule what it cost to win.",
     },
@@ -44,12 +44,12 @@ export default {
     {
       prompt: "According to Vyasa, what does ruling justly after the war represent?",
       choices: [
-        "Its own form of penance, rather than an evasion of one",
+        "Something unrelated to the war's moral weight",
         "A reward Yudhishthira has fully earned and should enjoy without reservation",
         "A punishment for the war's violence",
-        "Something unrelated to the war's moral weight",
+        "Its own form of penance, rather than an evasion of one",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Vyasa frames just rule carried out despite grief as its own form of penance, not a betrayal of it.",
     },

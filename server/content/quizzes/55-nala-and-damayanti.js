@@ -20,24 +20,24 @@ export default {
     {
       prompt: "How does Damayanti identify the real Nala among five identical suitors at her swayamvara?",
       choices: [
-        "She notices the four gods don't blink, cast no shadow, and their feet don't touch the ground",
         "Nala speaks first and she recognizes his voice",
+        "She notices the four gods don't blink, cast no shadow, and their feet don't touch the ground",
         "The swan points him out directly",
-        "She simply guesses correctly"
+        "She simply guesses correctly",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Praying for discernment, Damayanti notices the small signatures of divinity the four gods cannot fully hide even in Nala's borrowed form.",
     },
     {
       prompt: "How does the spirit Kali gain entry to possess Nala?",
       choices: [
-        "Through a minor ritual lapse — Nala neglects to wash his feet properly before prayer",
-        "Kali defeats Nala in open combat",
         "Nala willingly invites him in out of curiosity",
-        "Kali disguises himself as a friend"
+        "Kali defeats Nala in open combat",
+        "Through a minor ritual lapse — Nala neglects to wash his feet properly before prayer",
+        "Kali disguises himself as a friend",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Kali, refused at the swayamvara, waits years for exactly this small opening — a lapse in ritual purity — to enter Nala.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "How does Damayanti finally identify the disguised Nala, now called Bahuka?",
       choices: [
-        "She announces a second swayamvara designed to draw out anyone who can drive a chariot at Nala's legendary impossible speed",
+        "Karkotaka the serpent tells her directly where to find him",
         "She recognizes his face despite the serpent's disguise immediately",
         "A messenger describes Bahuka's appearance to her",
-        "Karkotaka the serpent tells her directly where to find him",
+        "She announces a second swayamvara designed to draw out anyone who can drive a chariot at Nala's legendary impossible speed",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Knowing only Nala possesses this specific charioteering skill, Damayanti's test draws him out before she ever sees his transformed face.",
     },

@@ -8,24 +8,26 @@ export default {
     {
       prompt: "What is unusual about the mongoose that appears at Yudhishthira's Ashvamedha?",
       choices: [
-        "Half its body is gleaming gold, the other half ordinary brown fur",
-        "It can fly",
         "It is enormous, larger than any elephant",
+        "It can fly",
+        "Half its body is gleaming gold, the other half ordinary brown fur",
         "It speaks only in riddles no one can understand",
       ],
-      correctIndex: 0,
-      explanation: "The mongoose's body is famously half-gilded, gold on one side and ordinary fur on the other.",
+      correctIndex: 2,
+      explanation:
+        "The mongoose's body is famously half-gilded, gold on one side and ordinary fur on the other.",
     },
     {
       prompt: "What happens when the mongoose rolls in the leftover food from Yudhishthira's sacrifice?",
       choices: [
-        "Nothing changes — its golden half stays exactly as it was",
-        "Its entire body turns gold",
         "It transforms into a human",
+        "Its entire body turns gold",
+        "Nothing changes — its golden half stays exactly as it was",
         "It disappears entirely",
       ],
-      correctIndex: 0,
-      explanation: "Despite the sacrifice's grandeur, rolling in its remains does not add any further gold to the mongoose.",
+      correctIndex: 2,
+      explanation:
+        "Despite the sacrifice's grandeur, rolling in its remains does not add any further gold to the mongoose.",
     },
     {
       prompt: "What earned the mongoose its golden half in the first place?",
@@ -36,28 +38,30 @@ export default {
         "Winning a contest among animals",
       ],
       correctIndex: 0,
-      explanation: "A starving brahmin family's total self-sacrifice for a guest gilded half the mongoose's body.",
+      explanation:
+        "A starving brahmin family's total self-sacrifice for a guest gilded half the mongoose's body.",
     },
     {
       prompt: "What did the starving family ultimately give up, one after another?",
       choices: [
-        "Each family member's own last portion of food, until nothing remained and they died",
-        "Their home and land",
         "Their names and identities",
+        "Their home and land",
+        "Each family member's own last portion of food, until nothing remained and they died",
         "Their household possessions",
       ],
-      correctIndex: 0,
-      explanation: "The husband, wife, son, and daughter-in-law each gave their own share to the hungry guest in turn.",
+      correctIndex: 2,
+      explanation:
+        "The husband, wife, son, and daughter-in-law each gave their own share to the hungry guest in turn.",
     },
     {
       prompt: "What is the mongoose's final verdict on Yudhishthira's sacrifice?",
       choices: [
-        "It was genuinely generous, but giving from abundance still doesn't outweigh a starving family's total self-sacrifice",
         "It was entirely worthless and insincere",
+        "It was genuinely generous, but giving from abundance still doesn't outweigh a starving family's total self-sacrifice",
         "It was greater than any sacrifice ever performed",
         "It doesn't compare it to anything at all",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The mongoose clarifies Yudhishthira's charity was sincere, but the measure of a gift is what it costs the giver, not its size.",
     },

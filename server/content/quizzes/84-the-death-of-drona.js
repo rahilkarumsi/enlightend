@@ -20,12 +20,12 @@ export default {
     {
       prompt: "What does Bhima actually kill to make the claim \"Ashwatthama is dead\"?",
       choices: [
-        "An elephant that happens to share the name Ashwatthama",
         "Ashwatthama himself",
+        "An elephant that happens to share the name Ashwatthama",
         "A soldier disguised as Ashwatthama",
         "Nothing — he only spreads a rumor",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Bhima kills an elephant named Ashwatthama and proclaims the death loudly, technically true but calculated to be misheard.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "How does the story handle the question of whether Yudhishthira's statement was a lie?",
       choices: [
-        "It deliberately leaves the ambiguity unresolved, matching the tradition's own differing accounts",
         "It states clearly that he told a straightforward lie",
+        "It deliberately leaves the ambiguity unresolved, matching the tradition's own differing accounts",
         "It states clearly that he told the complete truth",
         "It avoids the question by cutting the scene short",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Per the story's own framing, the tradition itself doesn't settle this consistently, and the retelling preserves that discomfort rather than resolving it neatly.",
     },

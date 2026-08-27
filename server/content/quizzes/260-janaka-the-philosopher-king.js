@@ -14,40 +14,44 @@ export default {
         "He was the wealthiest king in the land",
       ],
       correctIndex: 0,
-      explanation: "Janaka's reputation rests on achieving both worldly duty and spiritual liberation simultaneously.",
+      explanation:
+        "Janaka's reputation rests on achieving both worldly duty and spiritual liberation simultaneously.",
     },
     {
       prompt: "What title does the tradition give Janaka reflecting this reputation?",
       choices: [
-        "Rajarishi, \"royal sage\"",
+        "Devaraja, \"king of gods\"",
         "Maharaja, \"great king\"",
         "Dharmaraja, \"king of dharma\"",
-        "Devaraja, \"king of gods\"",
+        "Rajarishi, \"royal sage\"",
       ],
-      correctIndex: 0,
-      explanation: "Rajarishi names the specific combination of kingship and sagehood the tradition credits him with achieving.",
+      correctIndex: 3,
+      explanation:
+        "Rajarishi names the specific combination of kingship and sagehood the tradition credits him with achieving.",
     },
     {
       prompt: "What event does the story use as its central illustration of Janaka's inner freedom?",
       choices: [
-        "A great fire breaking out in Mithila, threatening the palace and treasury",
+        "A famine across his land",
         "A war with a neighboring kingdom",
         "The loss of his throne",
-        "A famine across his land",
+        "A great fire breaking out in Mithila, threatening the palace and treasury",
       ],
-      correctIndex: 0,
-      explanation: "The fire in Mithila becomes the tradition's clearest practical demonstration of his non-attachment.",
+      correctIndex: 3,
+      explanation:
+        "The fire in Mithila becomes the tradition's clearest practical demonstration of his non-attachment.",
     },
     {
       prompt: "What does Janaka's famous line, \"Mithila burns, but nothing of mine burns,\" actually mean?",
       choices: [
-        "He acknowledges the city's real loss while recognizing his true self is untouched by it",
-        "He denies that Mithila is actually burning",
         "He claims he doesn't care about his people",
+        "He denies that Mithila is actually burning",
+        "He acknowledges the city's real loss while recognizing his true self is untouched by it",
         "He means his palace is fireproof",
       ],
-      correctIndex: 0,
-      explanation: "The line holds both truths together — genuine acknowledgment of loss and clarity about the self's own freedom from it.",
+      correctIndex: 2,
+      explanation:
+        "The line holds both truths together — genuine acknowledgment of loss and clarity about the self's own freedom from it.",
     },
     {
       prompt: "How does this story relate to \"Ashtavakra: The Sage Who Overcame His Body\"?",
@@ -58,7 +62,8 @@ export default {
         "The two stories have no connection",
       ],
       correctIndex: 0,
-      explanation: "This story deliberately avoids duplicating the Ashtavakra Gita scene already told in full elsewhere in this library.",
+      explanation:
+        "This story deliberately avoids duplicating the Ashtavakra Gita scene already told in full elsewhere in this library.",
     },
   ],
 };

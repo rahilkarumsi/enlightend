@@ -8,46 +8,50 @@ export default {
     {
       prompt: "Why did Brihaspati refuse to serve as priest for Marutta's sacrifice?",
       choices: [
-        "Indra, unwilling to see a mortal's sacrifice rival his own standing, asked Brihaspati to decline",
-        "Marutta could not afford his fee",
         "Brihaspati was too old to officiate",
+        "Marutta could not afford his fee",
+        "Indra, unwilling to see a mortal's sacrifice rival his own standing, asked Brihaspati to decline",
         "Marutta had insulted him previously",
       ],
-      correctIndex: 0,
-      explanation: "The story presents Indra's motive plainly as something closer to jealousy than principle.",
+      correctIndex: 2,
+      explanation:
+        "The story presents Indra's motive plainly as something closer to jealousy than principle.",
     },
     {
       prompt: "Who did Marutta turn to instead, and what was distinctive about him?",
       choices: [
-        "Samvarta, Brihaspati's own estranged brother, a naked wandering ascetic regarded by many as unbalanced",
-        "A rival king's court priest",
         "Vyasa himself",
+        "A rival king's court priest",
+        "Samvarta, Brihaspati's own estranged brother, a naked wandering ascetic regarded by many as unbalanced",
         "Indra's charioteer",
       ],
-      correctIndex: 0,
-      explanation: "Samvarta's unconventional appearance concealed spiritual power equal to or greater than his brother's.",
+      correctIndex: 2,
+      explanation:
+        "Samvarta's unconventional appearance concealed spiritual power equal to or greater than his brother's.",
     },
     {
       prompt: "What happened when Indra tried to stop the sacrifice?",
       choices: [
-        "Samvarta's spiritual power held him to a standstill, forcing a negotiated agreement instead",
         "Indra destroyed the sacrifice entirely",
+        "Samvarta's spiritual power held him to a standstill, forcing a negotiated agreement instead",
         "Marutta defeated Indra in battle",
         "Brihaspati intervened to stop his brother",
       ],
-      correctIndex: 0,
-      explanation: "Samvarta proved formidable enough to force Indra into negotiation rather than open conflict.",
+      correctIndex: 1,
+      explanation:
+        "Samvarta proved formidable enough to force Indra into negotiation rather than open conflict.",
     },
     {
       prompt: "What happened to the surplus gold from Marutta's sacrifice?",
       choices: [
-        "It was left undisturbed in the Himalayan foothills for centuries, until Vyasa directed the Pandavas to it",
-        "It was distributed among the sages immediately",
         "It was melted down and lost to history",
+        "It was distributed among the sages immediately",
+        "It was left undisturbed in the Himalayan foothills for centuries, until Vyasa directed the Pandavas to it",
         "Indra confiscated it for heaven's treasury",
       ],
-      correctIndex: 0,
-      explanation: "The remaining gold sat unused until Vyasa's memory of its location let it fund Yudhishthira's own Ashvamedha.",
+      correctIndex: 2,
+      explanation:
+        "The remaining gold sat unused until Vyasa's memory of its location let it fund Yudhishthira's own Ashvamedha.",
     },
     {
       prompt: "What pattern does the story's significance section connect Samvarta to?",
@@ -58,7 +62,8 @@ export default {
         "The importance of wealth in securing divine favor",
       ],
       correctIndex: 0,
-      explanation: "Samvarta's outward madness concealing real spiritual power echoes other figures in this library considered unconventional but formidable.",
+      explanation:
+        "Samvarta's outward madness concealing real spiritual power echoes other figures in this library considered unconventional but formidable.",
     },
   ],
 };

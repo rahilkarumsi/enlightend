@@ -14,18 +14,20 @@ export default {
         "As a temple servant",
       ],
       correctIndex: 0,
-      explanation: "A divine voice instructs that Meenakshi be raised as heir and warrior rather than as a bride-in-waiting.",
+      explanation:
+        "A divine voice instructs that Meenakshi be raised as heir and warrior rather than as a bride-in-waiting.",
     },
     {
       prompt: "What condition is attached to the unusual third breast she is born with?",
       choices: [
-        "It will vanish upon meeting her destined husband",
-        "It will vanish when she turns eighteen",
         "It can only be removed by a specific ritual",
+        "It will vanish when she turns eighteen",
+        "It will vanish upon meeting her destined husband",
         "It marks her as cursed forever",
       ],
-      correctIndex: 0,
-      explanation: "The prophecy ties recognition of her true husband to this mark's disappearance.",
+      correctIndex: 2,
+      explanation:
+        "The prophecy ties recognition of her true husband to this mark's disappearance.",
     },
     {
       prompt: "What is Meenakshi doing when she meets Shiva at Kailasha?",
@@ -36,18 +38,20 @@ export default {
         "Attending a wedding",
       ],
       correctIndex: 0,
-      explanation: "Meenakshi arrives at Kailasha as a conqueror, not as a pilgrim.",
+      explanation:
+        "Meenakshi arrives at Kailasha as a conqueror, not as a pilgrim.",
     },
     {
       prompt: "What happens the moment Meenakshi and Shiva's eyes meet?",
       choices: [
-        "The third mark vanishes, exactly as the prophecy promised",
         "A battle begins",
+        "The third mark vanishes, exactly as the prophecy promised",
         "Shiva refuses to acknowledge her",
         "She loses her memory",
       ],
-      correctIndex: 0,
-      explanation: "The prophecy's condition is fulfilled instantly through recognition, without any need for battle.",
+      correctIndex: 1,
+      explanation:
+        "The prophecy's condition is fulfilled instantly through recognition, without any need for battle.",
     },
     {
       prompt: "How does Meenakshi's authority change after her marriage to Shiva?",
@@ -58,7 +62,8 @@ export default {
         "She rules only in his absence",
       ],
       correctIndex: 0,
-      explanation: "Meenakshi's own sovereignty is never folded quietly into her husband's after the marriage.",
+      explanation:
+        "Meenakshi's own sovereignty is never folded quietly into her husband's after the marriage.",
     },
   ],
 };

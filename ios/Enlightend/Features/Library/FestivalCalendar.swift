@@ -78,19 +78,19 @@ enum FestivalCalendar {
     // register of someone mentioning it in passing, not a banner ad)
 
     private static let shivaratriBlurb =
-        "Tonight is Shivaratri — the story of a hunter who kept its vigil without even meaning to."
+        "Tonight is Shivaratri: the story of a hunter who kept its vigil without even meaning to."
     private static let ramNavamiBlurb =
-        "Today marks Ram's birth — a quiet day to revisit where his story begins."
+        "Today marks Ram's birth: a quiet day to revisit where his story begins."
     private static let guruPurnimaBlurb =
-        "Guru Purnima honors the teacher in every tradition — a fitting day for the story of Vyasa and Ganesha."
+        "Guru Purnima honors the teacher in every tradition: a fitting day for the story of Vyasa and Ganesha."
     private static let janmashtamiBlurb =
-        "Krishna's birthday — the story of the night he was born."
+        "Krishna's birthday: the story of the night he was born."
     private static let ganeshChaturthiBlurb =
-        "Ganesh Chaturthi — a fitting day for the story of how he came to be."
+        "Ganesh Chaturthi: a fitting day for the story of how he came to be."
     private static let navratriBlurb =
-        "Nine nights for the Devi in her many forms — Mahishasura Mardini tells the story they remember."
+        "Nine nights for the Devi in her many forms: Mahishasura Mardini tells the story they remember."
     private static let diwaliBlurb =
-        "Diwali — the night Ayodhya lit lamps for Ram's return."
+        "Diwali: the night Ayodhya lit lamps for Ram's return."
 
     private static func window(
         _ title: String, _ blurb: String, _ route: LibraryRoute,

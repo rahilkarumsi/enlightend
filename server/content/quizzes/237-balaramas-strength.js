@@ -14,18 +14,20 @@ export default {
         "A discus",
       ],
       correctIndex: 0,
-      explanation: "Balarama's signature weapon throughout the tradition is his plough, distinct from any bow or blade.",
+      explanation:
+        "Balarama's signature weapon throughout the tradition is his plough, distinct from any bow or blade.",
     },
     {
       prompt: "Why does Balarama redirect the course of the Yamuna river?",
       choices: [
-        "Out of impatience — he didn't want to walk to where the water already ran",
         "To save Vrindavan from a flood",
+        "Out of impatience — he didn't want to walk to where the water already ran",
         "To defeat a river demon",
         "Krishna asked him to do it",
       ],
-      correctIndex: 0,
-      explanation: "Balarama drags the river toward himself out of simple personal impatience, not necessity.",
+      correctIndex: 1,
+      explanation:
+        "Balarama drags the river toward himself out of simple personal impatience, not necessity.",
     },
     {
       prompt: "How does he accomplish this?",
@@ -36,29 +38,32 @@ export default {
         "He asks Krishna to move it with divine power",
       ],
       correctIndex: 0,
-      explanation: "Balarama's plough is powerful enough to physically alter the Yamuna's course.",
+      explanation:
+        "Balarama's plough is powerful enough to physically alter the Yamuna's course.",
     },
     {
       prompt: "What choice does Balarama make regarding the war at Kurukshetra?",
       choices: [
-        "He declares strict neutrality and leaves on pilgrimage rather than fight for either side",
+        "He tries to stop the war entirely",
         "He fights for the Kauravas",
         "He fights for the Pandavas",
-        "He tries to stop the war entirely",
+        "He declares strict neutrality and leaves on pilgrimage rather than fight for either side",
       ],
-      correctIndex: 0,
-      explanation: "Balarama refuses to choose a side, departing on pilgrimage instead of joining the war.",
+      correctIndex: 3,
+      explanation:
+        "Balarama refuses to choose a side, departing on pilgrimage instead of joining the war.",
     },
     {
       prompt: "Why does Balarama feel unable to choose a side?",
       choices: [
-        "He has genuine ties of affection to figures on both sides, including Duryodhana",
-        "He is afraid of losing",
         "He doesn't believe in the Pandavas' cause",
+        "He is afraid of losing",
+        "He has genuine ties of affection to figures on both sides, including Duryodhana",
         "Krishna forbids him from fighting",
       ],
-      correctIndex: 0,
-      explanation: "Balarama's trained closeness to Duryodhana alongside his family ties to the Pandavas leaves him unwilling to fight against either.",
+      correctIndex: 2,
+      explanation:
+        "Balarama's trained closeness to Duryodhana alongside his family ties to the Pandavas leaves him unwilling to fight against either.",
     },
   ],
 };

@@ -8,35 +8,38 @@ export default {
     {
       prompt: "Why does Sulabha seek out King Janaka?",
       choices: [
-        "To test his famous reputation for liberation while still ruling a kingdom",
-        "To ask him for political asylum",
         "To challenge him to a physical contest",
+        "To ask him for political asylum",
+        "To test his famous reputation for liberation while still ruling a kingdom",
         "To request he adopt her as his heir",
       ],
-      correctIndex: 0,
-      explanation: "Sulabha, a rigorous yogini, decides to test rather than simply accept Janaka's widely celebrated reputation.",
+      correctIndex: 2,
+      explanation:
+        "Sulabha, a rigorous yogini, decides to test rather than simply accept Janaka's widely celebrated reputation.",
     },
     {
       prompt: "How does Sulabha approach Janaka?",
       choices: [
-        "Using yogic power, she enters his mind and consciousness directly",
-        "She sends him a written letter",
         "She disguises herself as a male sage",
+        "She sends him a written letter",
+        "Using yogic power, she enters his mind and consciousness directly",
         "She challenges him publicly in his court with no special power involved",
       ],
-      correctIndex: 0,
-      explanation: "Sulabha uses her yogic mastery to enter Janaka's consciousness directly rather than approach him only outwardly.",
+      correctIndex: 2,
+      explanation:
+        "Sulabha uses her yogic mastery to enter Janaka's consciousness directly rather than approach him only outwardly.",
     },
     {
       prompt: "What is Janaka's first objection to her?",
       choices: [
-        "That it is improper for a woman to enter a man's body and mind uninvited",
         "That she has no right to speak in his court at all",
+        "That it is improper for a woman to enter a man's body and mind uninvited",
         "That she is not actually a real ascetic",
         "That she has broken the law by trespassing on his land",
       ],
-      correctIndex: 0,
-      explanation: "Janaka rebukes her on grounds of propriety — a woman entering his consciousness without invitation.",
+      correctIndex: 1,
+      explanation:
+        "Janaka rebukes her on grounds of propriety — a woman entering his consciousness without invitation.",
     },
     {
       prompt: "How does Sulabha turn this objection back on Janaka?",
@@ -53,12 +56,12 @@ export default {
     {
       prompt: "How does the Mahabharata's account of the debate end?",
       choices: [
-        "Without a clean victor — Janaka cannot fully answer her challenge, and the ambiguity itself is the point",
         "With Janaka clearly and completely defeated",
+        "Without a clean victor — Janaka cannot fully answer her challenge, and the ambiguity itself is the point",
         "With Sulabha admitting she was wrong",
         "With both agreeing to abandon their positions entirely",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The text leaves the debate essentially unresolved, using the difficulty of the exchange itself to show how hard genuine liberation is to verify from the outside.",
     },

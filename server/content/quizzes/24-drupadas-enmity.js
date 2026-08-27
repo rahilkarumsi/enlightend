@@ -56,12 +56,12 @@ export default {
     {
       prompt: "What two children emerge from the sacrificial fire?",
       choices: [
-        "Dhrishtadyumna and Draupadi",
         "Karna and Draupadi",
+        "Dhrishtadyumna and Draupadi",
         "Dhrishtadyumna and Shikhandi",
         "Two sons, both destined to kill Drona",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The fire yields Dhrishtadyumna, born already grown and armed for his purpose, and Draupadi, whose own prophesied destiny reaches far beyond her father's original request.",
     },

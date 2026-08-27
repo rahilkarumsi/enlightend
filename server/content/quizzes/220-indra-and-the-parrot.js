@@ -8,46 +8,50 @@ export default {
     {
       prompt: "Why does the parrot refuse to leave its tree?",
       choices: [
-        "Out of loyalty and gratitude, even though the tree is now dead and offers nothing",
-        "Because it cannot fly",
         "Because another bird is guarding the tree",
+        "Because it cannot fly",
+        "Out of loyalty and gratitude, even though the tree is now dead and offers nothing",
         "Because it does not know any other trees exist",
       ],
-      correctIndex: 0,
-      explanation: "The parrot stays out of gratitude for a lifetime of shelter, even after the tree can no longer sustain it.",
+      correctIndex: 2,
+      explanation:
+        "The parrot stays out of gratitude for a lifetime of shelter, even after the tree can no longer sustain it.",
     },
     {
       prompt: "What do the other birds do when the tree withers?",
       choices: [
-        "They all leave for more generous trees nearby",
+        "They try to heal the tree themselves",
         "They stay and starve alongside the parrot",
         "They attack the parrot for staying",
-        "They try to heal the tree themselves",
+        "They all leave for more generous trees nearby",
       ],
-      correctIndex: 0,
-      explanation: "Every other bird abandons the dying tree at once, leaving the parrot alone.",
+      correctIndex: 3,
+      explanation:
+        "Every other bird abandons the dying tree at once, leaving the parrot alone.",
     },
     {
       prompt: "Who tests the parrot, and how?",
       choices: [
-        "Indra, disguised, asking why it doesn't simply leave for its own survival",
+        "Bhishma himself, in bird form",
         "Yama, offering it a place in heaven",
         "Another parrot, mocking its loyalty",
-        "Bhishma himself, in bird form",
+        "Indra, disguised, asking why it doesn't simply leave for its own survival",
       ],
-      correctIndex: 0,
-      explanation: "Indra descends in disguise to question the parrot's devotion before revealing himself.",
+      correctIndex: 3,
+      explanation:
+        "Indra descends in disguise to question the parrot's devotion before revealing himself.",
     },
     {
       prompt: "When Indra offers the parrot any boon, what does it ask for?",
       choices: [
-        "That the dead tree be restored to full bloom, not comfort for itself",
         "A new, more beautiful tree to live in",
+        "That the dead tree be restored to full bloom, not comfort for itself",
         "Wealth and treasure",
         "The power to fly anywhere instantly",
       ],
-      correctIndex: 0,
-      explanation: "The parrot asks Indra to restore the tree rather than to grant it any personal reward.",
+      correctIndex: 1,
+      explanation:
+        "The parrot asks Indra to restore the tree rather than to grant it any personal reward.",
     },
     {
       prompt: "What quality does Bhishma's telling of this story emphasize to Yudhishthira?",

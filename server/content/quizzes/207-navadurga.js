@@ -8,13 +8,14 @@ export default {
     {
       prompt: "How is Navaratri structured, according to this story?",
       choices: [
-        "Nine nights, each dedicated to a separate and specific form of the goddess",
+        "A single night repeated nine times",
         "One continuous celebration with no internal structure",
         "Nine separate unrelated festivals",
-        "A single night repeated nine times",
+        "Nine nights, each dedicated to a separate and specific form of the goddess",
       ],
-      correctIndex: 0,
-      explanation: "Each of the nine nights honors a distinct form, together called the Navadurga.",
+      correctIndex: 3,
+      explanation:
+        "Each of the nine nights honors a distinct form, together called the Navadurga.",
     },
     {
       prompt: "What arc does the nine-night sequence trace?",
@@ -25,30 +26,44 @@ export default {
         "A sequence honoring different unrelated goddesses",
       ],
       correctIndex: 0,
-      explanation: "The nine forms build a deliberate narrative progression rather than an arbitrary list.",
+      explanation:
+        "The nine forms build a deliberate narrative progression rather than an arbitrary list.",
     },
     {
       prompt: "Which form connects to Kartikeya's own birth, already told in this library?",
-      choices: ["Skandamata", "Shailaputri", "Mahagauri", "Siddhidatri"],
-      correctIndex: 0,
-      explanation: "Skandamata, fifth of the nine, honors the goddess specifically as mother to Kartikeya.",
+      choices: [
+        "Mahagauri",
+        "Shailaputri",
+        "Skandamata",
+        "Siddhidatri",
+      ],
+      correctIndex: 2,
+      explanation:
+        "Skandamata, fifth of the nine, honors the goddess specifically as mother to Kartikeya.",
     },
     {
       prompt: "Which form connects to the Mahishasura story already told in this library?",
-      choices: ["Katyayani", "Brahmacharini", "Chandraghanta", "Kushmanda"],
-      correctIndex: 0,
-      explanation: "Katyayani connects to the goddess's birth from the combined fury of the gods, told in the Mahishasura story.",
+      choices: [
+        "Kushmanda",
+        "Brahmacharini",
+        "Chandraghanta",
+        "Katyayani",
+      ],
+      correctIndex: 3,
+      explanation:
+        "Katyayani connects to the goddess's birth from the combined fury of the gods, told in the Mahishasura story.",
     },
     {
       prompt: "How does the story describe the relationship between myth and lived practice in Navaratri?",
       choices: [
-        "They are rarely separate — the festival is experienced through the body and calendar as much as through story",
-        "Myth and practice are entirely unrelated",
         "Only the myth matters; practice is incidental",
+        "Myth and practice are entirely unrelated",
+        "They are rarely separate — the festival is experienced through the body and calendar as much as through story",
         "Only the practice matters; the myths are forgotten",
       ],
-      correctIndex: 0,
-      explanation: "The story emphasizes that devotion here is lived annually, not only recalled through narrative.",
+      correctIndex: 2,
+      explanation:
+        "The story emphasizes that devotion here is lived annually, not only recalled through narrative.",
     },
   ],
 };

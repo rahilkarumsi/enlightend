@@ -20,24 +20,24 @@ export default {
     {
       prompt: "Why does Anga's kingdom need Rishyashringa specifically?",
       choices: [
-        "Sages determine that only his presence, born of his accumulated innocence, can break the kingdom's severe drought",
+        "He is next in line for the throne",
         "He is the only person who knows how to perform rain rituals",
         "He owns land the kingdom needs",
-        "He is next in line for the throne",
+        "Sages determine that only his presence, born of his accumulated innocence, can break the kingdom's severe drought",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Anga's astrologers determine that Rishyashringa's arrival alone is what will break the drought.",
     },
     {
       prompt: "How does King Romapada's court manage to bring Rishyashringa to the kingdom?",
       choices: [
-        "Courtesans, disguised as fellow ascetics, approach him gently, since force or direct summons would fail",
-        "They kidnap him by force",
         "They send a formal royal invitation which he accepts",
+        "They kidnap him by force",
+        "Courtesans, disguised as fellow ascetics, approach him gently, since force or direct summons would fail",
         "His father Vibhandaka delivers him personally",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Since Rishyashringa has no wariness of women, having never encountered one, gentle approach succeeds where force could not.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "How does this story connect to the Ramayana already told in this library?",
       choices: [
-        "Rishyashringa later conducts the very rite that grants Dasharatha his sons",
-        "It has no connection to the Ramayana at all",
         "Rishyashringa becomes Dasharatha's enemy",
+        "It has no connection to the Ramayana at all",
+        "Rishyashringa later conducts the very rite that grants Dasharatha his sons",
         "His wife Shanta is revealed to be Sita",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "This same sage later performs Dasharatha's putrakameshti, the sacrifice that leads to Ram's birth.",
     },

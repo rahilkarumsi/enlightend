@@ -20,24 +20,24 @@ export default {
     {
       prompt: "How do the demons repeatedly try to stop Kacha?",
       choices: [
-        "By killing him multiple times, each time in a way meant to prevent his return",
         "By banishing him from the kingdom",
+        "By killing him multiple times, each time in a way meant to prevent his return",
         "By turning Shukracharya against him with lies",
         "By offering him a bribe to leave",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The demons kill Kacha repeatedly, and each time Devayani's grief moves her father to revive him, unknowingly teaching him the secret.",
     },
     {
       prompt: "How does Kacha finally learn Sanjivani directly and completely?",
       choices: [
-        "After being burned to ash and consumed by Shukracharya in wine, Shukracharya teaches him the secret from within his own body so Kacha can revive himself",
+        "He overhears Shukracharya teaching someone else",
         "Shukracharya simply decides to teach him one day",
         "Devayani steals the secret and gives it to him",
-        "He overhears Shukracharya teaching someone else",
+        "After being burned to ash and consumed by Shukracharya in wine, Shukracharya teaches him the secret from within his own body so Kacha can revive himself",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "With no other way to save both Kacha and himself, Shukracharya teaches Kacha the secret from inside his own body.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "What curses do Kacha and Devayani place on each other?",
       choices: [
-        "Devayani curses his knowledge to never work for himself; Kacha curses her to never marry a sage's son",
-        "They curse each other with eternal silence",
         "Neither curses the other",
+        "They curse each other with eternal silence",
+        "Devayani curses his knowledge to never work for himself; Kacha curses her to never marry a sage's son",
         "They curse each other's future children",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Devayani curses Kacha's own use of Sanjivani, and Kacha curses her future marriage prospects with a sage's son — setting up her eventual marriage to Yayati.",
     },

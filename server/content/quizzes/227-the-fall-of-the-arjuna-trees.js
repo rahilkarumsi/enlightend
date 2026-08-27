@@ -8,35 +8,38 @@ export default {
     {
       prompt: "Why does Narada curse Nalakubara and Manigriva?",
       choices: [
-        "Their drunken pride and total lack of shame in front of him",
+        "They refused to bathe in the river",
         "They stole from his hermitage",
         "They insulted Krishna directly",
-        "They refused to bathe in the river",
+        "Their drunken pride and total lack of shame in front of him",
       ],
-      correctIndex: 0,
-      explanation: "Narada is offended by the brothers' arrogant, shameless behavior while drunk in front of him.",
+      correctIndex: 3,
+      explanation:
+        "Narada is offended by the brothers' arrogant, shameless behavior while drunk in front of him.",
     },
     {
       prompt: "What does the curse turn them into?",
       choices: [
-        "A pair of rooted arjuna trees",
-        "Stones",
         "Animals",
+        "Stones",
+        "A pair of rooted arjuna trees",
         "Invisible spirits",
       ],
-      correctIndex: 0,
-      explanation: "Narada curses them to become a pair of motionless arjuna trees.",
+      correctIndex: 2,
+      explanation:
+        "Narada curses them to become a pair of motionless arjuna trees.",
     },
     {
       prompt: "Why is Krishna tied to a mortar by Yashoda?",
       choices: [
-        "As a mild household punishment to keep him briefly in place after his mischief",
+        "Because he asked to be tied",
         "To protect him from demons",
         "As part of a religious ritual",
-        "Because he asked to be tied",
+        "As a mild household punishment to keep him briefly in place after his mischief",
       ],
-      correctIndex: 0,
-      explanation: "Yashoda ties the mischievous toddler to a mortar as a simple, mild punishment.",
+      correctIndex: 3,
+      explanation:
+        "Yashoda ties the mischievous toddler to a mortar as a simple, mild punishment.",
     },
     {
       prompt: "How does Krishna end up freeing the cursed brothers?",
@@ -47,17 +50,18 @@ export default {
         "He simply speaks a word of release",
       ],
       correctIndex: 0,
-      explanation: "The mortar Krishna drags gets wedged between the trees, and his forward motion topples them both.",
+      explanation:
+        "The mortar Krishna drags gets wedged between the trees, and his forward motion topples them both.",
     },
     {
       prompt: "What is notable about how this cosmic event unfolds?",
       choices: [
-        "It happens through an ordinary domestic chore, with Yashoda unaware of its true significance",
         "It is announced with great ceremony throughout Vrindavan",
+        "It happens through an ordinary domestic chore, with Yashoda unaware of its true significance",
         "The gods descend visibly to witness it",
         "Krishna explains beforehand exactly what will happen",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The curse's resolution happens through an unremarkable household mishap, keeping the story's domestic, understated tone.",
     },

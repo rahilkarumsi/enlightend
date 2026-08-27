@@ -8,24 +8,24 @@ export default {
     {
       prompt: "What do Shumbha and Nishumbha initially demand of the goddess?",
       choices: [
-        "That she marry one of them",
         "That she surrender heaven back to the gods",
+        "That she marry one of them",
         "That she reveal her true name",
         "That she fight them in single combat",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Having conquered heaven and earth, the two brothers hear of the goddess's beauty and resolve that one of them will have her as a wife.",
     },
     {
       prompt: "What happens to the first emissary, Dhumralochana?",
       choices: [
-        "The goddess reduces him to ash with a single sacred syllable",
         "He is defeated but escapes alive",
+        "The goddess reduces him to ash with a single sacred syllable",
         "He switches sides and joins the goddess",
         "He never reaches her at all",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Ordered to drag the goddess to Shumbha's court, Dhumralochana is destroyed instantly by the syllable \"hum,\" his army routed in the same breath.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "What does the goddess reveal when Shumbha accuses her of relying on others' strength?",
       choices: [
-        "That Kali and the Matrikas are not separate from her — she alone was ever there",
-        "That she has been secretly aided by Vishnu all along",
         "That Shumbha himself is also her creation",
+        "That she has been secretly aided by Vishnu all along",
+        "That Kali and the Matrikas are not separate from her — she alone was ever there",
         "That she used illusion to make herself appear stronger",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "As she speaks, Kali and the Matrikas dissolve back into her single form — every power that fought Shumbha was her own, extended and withdrawn as the moment required.",
     },

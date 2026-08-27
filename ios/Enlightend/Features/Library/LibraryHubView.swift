@@ -29,15 +29,17 @@ struct LibraryHubView: View {
     @State private var currentSegmentID: String?
     @State private var navPath: [LibraryRoute] = []
     @State private var showTour = false
+    @State private var showSearch = false
+    @State private var activeGlossaryEntry: GlossaryEntry?
     @State private var flameIntensity: Double = 0
 
     private static let epicDescriptions: [String: String] = [
-        "Ramayana": "Ram's fourteen years in exile, the abduction of Sita, and the war fought to bring her home — the story that shaped how an entire civilization understands duty, loyalty, and love.",
+        "Ramayana": "Ram's fourteen years in exile, the abduction of Sita, and the war fought to bring her home: the story that shaped how an entire civilization understands duty, loyalty, and love.",
         "Mahabharata": "The rivalry between the Pandavas and Kauravas, the Bhagavad Gita, and the war at Kurukshetra that decided the fate of dharma itself.",
-        "Krishna": "From a mischievous, butter-stealing child in Vrindavan to the charioteer who delivers the Gita — the many lives of Vishnu's most beloved avatar.",
-        "Shiva": "The ascetic on the mountain and the husband, father, and destroyer who cannot stay apart from the world for long — stories of the god who contains every contradiction.",
-        "Devi": "The goddess as warrior, mother, and the fierce power beneath every other god's own strength — told across her many names and her many forms.",
-        "Sages & Devotees": "The rishis, saints, and devotees who carried this whole tradition forward — through teaching, through devotion, and sometimes through defiance.",
+        "Krishna": "From a mischievous, butter-stealing child in Vrindavan to the charioteer who delivers the Gita: the many lives of Vishnu's most beloved avatar.",
+        "Shiva": "The ascetic on the mountain and the husband, father, and destroyer who cannot stay apart from the world for long: stories of the god who contains every contradiction.",
+        "Devi": "The goddess as warrior, mother, and the fierce power beneath every other god's own strength, told across her many names and her many forms.",
+        "Sages & Devotees": "The rishis, saints, and devotees who carried this whole tradition forward, through teaching, through devotion, and sometimes through defiance.",
     ]
 
     struct CollectionSummary: Identifiable {
@@ -113,8 +115,10 @@ struct LibraryHubView: View {
                             header
                             if let continueReading {
                                 continueCard(continueReading)
-                                    .padding(.bottom, 26)
+                                    .padding(.bottom, 20)
                             }
+                            sadhanaCard
+                                .padding(.bottom, 24)
                             if let todaysFestival {
                                 TodaysStoryBanner(festival: todaysFestival)
                                     .padding(.bottom, 26)
@@ -160,6 +164,12 @@ struct LibraryHubView: View {
                     NotificationsView()
                 case .about:
                     AboutView(stories: stories ?? [])
+                case .journal:
+                    JournalView()
+                case .sadhanaPaths:
+                    SadhanaListView()
+                case .sadhana(let id):
+                    SadhanaDetailView(pathId: id)
                 case .tour:
                     Color.clear.onAppear {
                         UserDefaults.hasCompletedTour = false
@@ -187,6 +197,22 @@ struct LibraryHubView: View {
                     .environmentObject(auth)
                     .environmentObject(deepLink)
                 }
+            }
+            .sheet(isPresented: $showSearch) {
+                DharmicSearchView(
+                    stories: stories ?? [],
+                    onSelectRoute: { route in
+                        navPath.append(route)
+                    },
+                    onSelectGlossary: { entry in
+                        activeGlossaryEntry = entry
+                    }
+                )
+            }
+            .sheet(item: $activeGlossaryEntry) { entry in
+                DharmicGlossSheet(entry: entry)
+                    .presentationDetents([.fraction(0.55), .medium])
+                    .presentationDragIndicator(.visible)
             }
             .task { await load() }
             .onAppear {
@@ -223,12 +249,43 @@ struct LibraryHubView: View {
                     .foregroundStyle(LibraryPalette.textMuted)
             }
             Spacer()
-            NavigationLink(value: LibraryRoute.profile) {
-                Circle()
-                    .fill(LibraryPalette.bgCardRaised)
-                    .overlay(Circle().stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
-                    .frame(width: 34, height: 34)
-                    .overlay(EngagementFlame(size: 18, intensity: flameIntensity))
+            HStack(spacing: 8) {
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    showSearch = true
+                } label: {
+                    Circle()
+                        .fill(LibraryPalette.bgCardRaised)
+                        .overlay(Circle().stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
+                        .frame(width: 34, height: 34)
+                        .overlay(
+                            Image(systemName: "magnifyingglass")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(LibraryPalette.textSecondary)
+                        )
+                }
+                .buttonStyle(.plain)
+
+                NavigationLink(value: LibraryRoute.journal) {
+                    Circle()
+                        .fill(LibraryPalette.bgCardRaised)
+                        .overlay(Circle().stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
+                        .frame(width: 34, height: 34)
+                        .overlay(
+                            Image(systemName: "book.pages")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(LibraryPalette.textSecondary)
+                        )
+                }
+                .buttonStyle(.plain)
+
+                NavigationLink(value: LibraryRoute.profile) {
+                    Circle()
+                        .fill(LibraryPalette.bgCardRaised)
+                        .overlay(Circle().stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
+                        .frame(width: 34, height: 34)
+                        .overlay(EngagementFlame(size: 18, intensity: flameIntensity))
+                }
             }
         }
         .padding(.vertical, 18)
@@ -278,6 +335,50 @@ struct LibraryHubView: View {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(LibraryPalette.textSecondary)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .background(LibraryPalette.bgCardRaised)
+            .overlay(
+                RoundedRectangle(cornerRadius: 16).stroke(LibraryPalette.hairlineStrong, lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var sadhanaCard: some View {
+        NavigationLink(value: LibraryRoute.sadhanaPaths) {
+            HStack(spacing: 14) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(LibraryPalette.accent.opacity(0.12))
+                        .frame(width: 40, height: 40)
+                    DiyaFlame()
+                        .fill(LibraryPalette.accent)
+                        .frame(width: 16, height: 16)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("THEMATIC SADHANA")
+                        .font(LibraryPalette.Font.interSemiBold(10))
+                        .tracking(1.0)
+                        .foregroundStyle(LibraryPalette.accent)
+
+                    Text("7-Day Guided Reading Paths")
+                        .font(LibraryPalette.Font.frauncesMedium(15.5))
+                        .foregroundStyle(LibraryPalette.textPrimary)
+
+                    Text("Curated journeys uniting sacred stories across epics.")
+                        .font(LibraryPalette.Font.interRegular(12))
+                        .foregroundStyle(LibraryPalette.textMuted)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(LibraryPalette.textMuted)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
