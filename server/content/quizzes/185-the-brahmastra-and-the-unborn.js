@@ -8,35 +8,38 @@ export default {
     {
       prompt: "At what does the captured Ashwathama aim his final Brahmastra?",
       choices: [
-        "The womb of Uttara, carrying the last unborn heir of the Pandava line",
         "Yudhishthira directly",
+        "The womb of Uttara, carrying the last unborn heir of the Pandava line",
         "Krishna's own chariot",
         "Draupadi",
       ],
-      correctIndex: 0,
-      explanation: "Ashwatthama aims to erase the Pandava line's entire future by targeting the unborn child.",
+      correctIndex: 1,
+      explanation:
+        "Ashwatthama aims to erase the Pandava line's entire future by targeting the unborn child.",
     },
     {
       prompt: "How does Arjuna respond to the threat?",
       choices: [
-        "He counters with his own Brahmastra, threatening a catastrophic collision",
         "He surrenders immediately",
+        "He counters with his own Brahmastra, threatening a catastrophic collision",
         "He begs Ashwatthama to stop",
         "He attacks Ashwatthama directly instead",
       ],
-      correctIndex: 0,
-      explanation: "Arjuna matches the weapon, risking a collision of world-ending power to prevent the total threat.",
+      correctIndex: 1,
+      explanation:
+        "Arjuna matches the weapon, risking a collision of world-ending power to prevent the total threat.",
     },
     {
       prompt: "What does Krishna instruct Arjuna to do?",
       choices: [
-        "Withdraw his own weapon through the technique for recalling a Brahmastra",
+        "Ask Ashwatthama for a truce",
         "Detonate both weapons at once",
         "Retreat from the battlefield",
-        "Ask Ashwatthama for a truce",
+        "Withdraw his own weapon through the technique for recalling a Brahmastra",
       ],
-      correctIndex: 0,
-      explanation: "Krishna has Arjuna recall his own weapon, since Ashwatthama's cannot or will not be recalled.",
+      correctIndex: 3,
+      explanation:
+        "Krishna has Arjuna recall his own weapon, since Ashwatthama's cannot or will not be recalled.",
     },
     {
       prompt: "What vow does Krishna personally make?",
@@ -47,18 +50,20 @@ export default {
         "That Arjuna will be protected from all future harm",
       ],
       correctIndex: 0,
-      explanation: "Krishna makes the child's survival his own personal responsibility rather than leaving it to chance.",
+      explanation:
+        "Krishna makes the child's survival his own personal responsibility rather than leaving it to chance.",
     },
     {
       prompt: "Who is the child, and what does this story reveal about his life?",
       choices: [
-        "Parikshit — his life began with a death and a resurrection through Krishna's own vow",
         "Abhimanyu — already dead before this story begins",
+        "Parikshit — his life began with a death and a resurrection through Krishna's own vow",
         "A child who is never named",
         "Vajra, Krishna's own grandson",
       ],
-      correctIndex: 0,
-      explanation: "The stillborn child is Parikshit, revived by Krishna — a detail that recontextualizes his story already told elsewhere.",
+      correctIndex: 1,
+      explanation:
+        "The stillborn child is Parikshit, revived by Krishna — a detail that recontextualizes his story already told elsewhere.",
     },
   ],
 };

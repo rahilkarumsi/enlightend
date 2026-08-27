@@ -23,9 +23,20 @@ final class APIClient {
     static let shared = APIClient()
 
     // The Simulator shares the host Mac's network, so localhost
-    // reaches the Express dev server directly. A physical device will
-    // need the Mac's LAN IP instead — revisit when we get there.
-    private let baseURL = URL(string: "http://localhost:3001/api")!
+    // reaches the Express dev server directly. On physical hardware, staging,
+    // or test environments, API_BASE_URL can be supplied via environment
+    // variables or Info.plist configuration.
+    private let baseURL: URL = {
+        if let envUrl = ProcessInfo.processInfo.environment["API_BASE_URL"],
+           let url = URL(string: envUrl) {
+            return url
+        }
+        if let infoUrl = Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String,
+           let url = URL(string: infoUrl) {
+            return url
+        }
+        return URL(string: "http://localhost:3001/api")!
+    }()
 
     private let decoder: JSONDecoder = {
         let d = JSONDecoder()
@@ -33,6 +44,39 @@ final class APIClient {
     }()
 
     private let encoder = JSONEncoder()
+
+    // Transparent local cache for offline reading resilience.
+    // GET responses for stories, chapters, and characters are cached
+    // to disk and served automatically if the network drops or is unreachable.
+    private let cacheDirectory: URL? = {
+        let fm = FileManager.default
+        if let base = fm.urls(for: .cachesDirectory, in: .userDomainMask).first {
+            let dir = base.appendingPathComponent("enlightend-offline-cache", isDirectory: true)
+            try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+            return dir
+        }
+        return nil
+    }()
+
+    private func cacheKey(for path: String) -> String {
+        let safe = path.replacingOccurrences(of: "/", with: "_")
+                       .replacingOccurrences(of: ":", with: "_")
+        return "cache_\(safe).json"
+    }
+
+    private func readCachedData(for path: String) -> Data? {
+        guard let dir = cacheDirectory else { return nil }
+        let file = dir.appendingPathComponent(cacheKey(for: path))
+        return try? Data(contentsOf: file)
+    }
+
+    private func writeCachedData(_ data: Data, for path: String) {
+        guard let dir = cacheDirectory else { return }
+        let file = dir.appendingPathComponent(cacheKey(for: path))
+        DispatchQueue.global(qos: .utility).async {
+            try? data.write(to: file, options: .atomic)
+        }
+    }
 
     private func request(path: String, method: String, body: Data?) async throws -> Data {
         var req = URLRequest(url: baseURL.appendingPathComponent(path))
@@ -46,15 +90,24 @@ final class APIClient {
         do {
             (data, response) = try await URLSession.shared.data(for: req)
         } catch {
+            if method == "GET", let cached = readCachedData(for: path) {
+                return cached
+            }
             throw APIError.transport(error)
         }
         guard let http = response as? HTTPURLResponse else {
             throw APIError.transport(URLError(.badServerResponse))
         }
         guard (200...299).contains(http.statusCode) else {
+            if method == "GET", let cached = readCachedData(for: path) {
+                return cached
+            }
             let message = (try? decoder.decode(ErrorBody.self, from: data))?.error
                 ?? "Request failed: \(http.statusCode)"
             throw APIError.server(status: http.statusCode, message: message)
+        }
+        if method == "GET" {
+            writeCachedData(data, for: path)
         }
         return data
     }
@@ -192,6 +245,39 @@ final class APIClient {
 
     func submitQuiz(storyId: String, answers: [QuizAnswer]) async throws -> QuizAttemptResult {
         try await send("POST", "/quizzes/\(storyId)/attempt", body: QuizAttemptBody(answers: answers))
+    }
+
+    // MARK: - Reflections
+
+    struct SaveReflectionBody: Encodable {
+        let prompt: String
+        let body: String
+    }
+
+    func reflections() async throws -> [DharmicReflection] {
+        try await get("/reflections")
+    }
+
+    func reflection(chapterId: String) async throws -> DharmicReflection {
+        try await get("/reflections/\(chapterId)")
+    }
+
+    func saveReflection(chapterId: String, prompt: String, body: String) async throws -> DharmicReflection {
+        try await send("PUT", "/reflections/\(chapterId)", body: SaveReflectionBody(prompt: prompt, body: body))
+    }
+
+    func deleteReflection(chapterId: String) async throws {
+        let _: [String: Bool] = try await send("DELETE", "/reflections/\(chapterId)")
+    }
+
+    // MARK: - Sadhana Paths
+
+    func sadhanaPaths() async throws -> [SadhanaPath] {
+        try await get("/sadhana")
+    }
+
+    func sadhanaPath(id: String) async throws -> SadhanaPath {
+        try await get("/sadhana/\(id)")
     }
 
     // MARK: - Engagement flame

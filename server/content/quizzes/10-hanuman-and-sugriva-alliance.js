@@ -7,44 +7,49 @@ export default {
   questions: [
     {
       prompt: "In what form does Hanuman first approach Ram and Lakshman?",
-      choices: ["A wandering brahmin", "His true vanara form", "A deer", "An old hermit woman"],
-      correctIndex: 0,
+      choices: [
+        "His true vanara form",
+        "A wandering brahmin",
+        "A deer",
+        "An old hermit woman",
+      ],
+      correctIndex: 1,
       explanation:
         "Hanuman tests the strangers' intentions disguised as a humble brahmin before dropping the disguise once Ram's eloquence convinces him of who they are.",
     },
     {
       prompt: "What caused the rift between Sugriva and his brother Vali?",
       choices: [
-        "Vali, presumed dead in a sealed cave, returned to find Sugriva ruling and his wife taken in",
+        "Sugriva stole Vali's kingdom while he was on pilgrimage",
         "They fought over their father's throne directly",
         "Vali accused Sugriva of allying with Ravana",
-        "Sugriva stole Vali's kingdom while he was on pilgrimage",
+        "Vali, presumed dead in a sealed cave, returned to find Sugriva ruling and his wife taken in",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "After a year of silence from the cave where Vali chased the demon Mayavi, Sugriva sealed the entrance and took the throne in grief — and Vali, alive, returned to read it as betrayal.",
     },
     {
       prompt: "What does Sugriva ask of Ram before fully committing to their alliance?",
       choices: [
-        "Proof of Ram's strength, since he must risk everything against Vali",
+        "That Lakshman stay behind as a hostage",
         "A written treaty",
         "Ram's bow as collateral",
-        "That Lakshman stay behind as a hostage",
+        "Proof of Ram's strength, since he must risk everything against Vali",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Having already been betrayed once by someone he loved, Sugriva asks for proof rather than take the friendship purely on faith.",
     },
     {
       prompt: "How does Ram prove his strength to Sugriva?",
       choices: [
-        "He kicks a demon's bones ten times farther than Vali once threw them, then shoots an arrow through seven sal trees",
-        "He lifts Mount Rishyamukha",
         "He defeats Hanuman in a wrestling match",
+        "He lifts Mount Rishyamukha",
+        "He kicks a demon's bones ten times farther than Vali once threw them, then shoots an arrow through seven sal trees",
         "He recites the Vedas from memory",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Ram first sends Dundubhi's bones flying farther than Vali's legendary throw, then, at Sugriva's continued doubt, looses a single arrow through seven sal trees.",
     },

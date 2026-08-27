@@ -8,48 +8,48 @@ export default {
     {
       prompt: "What happens to Gajendra while bathing in the lake?",
       choices: [
-        "A crocodile seizes his leg in a grip he cannot break free of",
-        "He gets stuck in the mud",
         "He is attacked by another elephant",
+        "He gets stuck in the mud",
+        "A crocodile seizes his leg in a grip he cannot break free of",
         "He nearly drowns from a sudden flood",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "A powerful crocodile catches Gajendra's leg, beginning a struggle that outlasts his own considerable strength.",
     },
     {
       prompt: "How long does Gajendra struggle using only his own strength, according to the story?",
       choices: [
-        "A thousand years, a span meant to convey total exhaustion rather than literal time",
-        "A single day",
         "He never struggles; he calls for help immediately",
+        "A single day",
+        "A thousand years, a span meant to convey total exhaustion rather than literal time",
         "Exactly one week",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "The thousand years represents Gajendra fully exhausting his self-reliance before trying anything else.",
     },
     {
       prompt: "What does Gajendra finally do when his strength is completely spent?",
       choices: [
-        "He surrenders completely and calls out to Vishnu, offering a lotus flower",
         "He gives up and accepts death silently",
+        "He surrenders completely and calls out to Vishnu, offering a lotus flower",
         "He calls for his herd to fight the crocodile",
         "He tries a new physical technique to escape",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "At the absolute limit of his strength, Gajendra offers total surrender to Vishnu rather than continuing to rely on himself.",
     },
     {
       prompt: "How quickly does Vishnu respond to Gajendra's cry, compared to some of his other interventions?",
       choices: [
-        "Immediately, without the deliberation or careful timing seen in some other stories",
         "He waits several days before responding",
+        "Immediately, without the deliberation or careful timing seen in some other stories",
         "He never actually intervenes directly",
         "He sends Garuda alone without coming himself",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Vishnu's response is instant, which the story credits to the totality of Gajendra's surrender.",
     },

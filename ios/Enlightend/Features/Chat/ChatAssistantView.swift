@@ -136,7 +136,7 @@ private struct ChatAssistantSheet: View {
 
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Ask about a story, a character, or where to start. This won't remember what you've read — just what you type here.")
+            Text("Ask about a story, a character, or where to start. This will not remember what you have read, only what you type here.")
                 .font(LibraryPalette.Font.interRegular(13.5))
                 .foregroundStyle(LibraryPalette.textSecondary)
                 .lineSpacing(4)

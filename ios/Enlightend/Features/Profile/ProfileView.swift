@@ -240,7 +240,10 @@ struct ProfileView: View {
 
     private var accountSection: some View {
             VStack(alignment: .leading, spacing: 0) {
-                sectionLabel("Account")
+                sectionLabel("Spiritual Practice")
+                accountLinkRow(icon: "book.pages", text: "Spiritual journal", route: .journal)
+                accountLinkRow(icon: "flame", text: "Thematic sadhana paths", route: .sadhanaPaths)
+                sectionLabel("Account").padding(.top, 16)
                 accountLinkRow(icon: "person.crop.circle", text: "Account details", route: .accountDetails)
                 accountLinkRow(icon: "bell", text: "Notifications", route: .notifications)
                 accountLinkRow(icon: "info.circle", text: "About enlightend", route: .about)

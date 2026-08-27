@@ -113,8 +113,21 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
   completed_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS reflections (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  chapter_id TEXT NOT NULL REFERENCES chapters(id) ON DELETE CASCADE,
+  story_id TEXT NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+  prompt TEXT NOT NULL,
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(user_id, chapter_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_chapters_story ON chapters(story_id, sequence);
 CREATE INDEX IF NOT EXISTS idx_story_characters_char ON story_characters(character_id);
+CREATE INDEX IF NOT EXISTS idx_reflections_user ON reflections(user_id, updated_at);
 CREATE INDEX IF NOT EXISTS idx_quiz_questions_story ON quiz_questions(story_id, sequence);
 CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user_story ON quiz_attempts(user_id, story_id);
 `;

@@ -8,7 +8,7 @@ type Phase = "intro" | "question" | "results";
 function reflection(score: number, total: number): string {
   const ratio = total > 0 ? score / total : 0;
   if (ratio === 1) return "You have carried every part of this story with you.";
-  if (ratio >= 0.6) return "You know this story well — a detail or two is worth another look.";
+  if (ratio >= 0.6) return "You know this story well, though a detail or two is worth another look.";
   return "Worth reading again. The story has more to give.";
 }
 
@@ -20,6 +20,7 @@ export default function Quiz() {
   const [phase, setPhase] = useState<Phase>("intro");
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [shuffleMap, setShuffleMap] = useState<Record<string, number[]>>({});
   const [checked, setChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [finalScore, setFinalScore] = useState<number | null>(null);
@@ -60,6 +61,18 @@ export default function Quiz() {
     setIndex(0);
     setChecked(false);
     setFinalScore(null);
+    const newMap: Record<string, number[]> = {};
+    if (quiz?.questions) {
+      for (const q of quiz.questions) {
+        const indices = q.choices.map((_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        newMap[q.id] = indices;
+      }
+    }
+    setShuffleMap(newMap);
     setPhase("question");
     window.scrollTo(0, 0);
   };
@@ -67,6 +80,7 @@ export default function Quiz() {
   const question = quiz.questions[index];
   const selected = answers[question?.id];
   const isLast = index === quiz.questions.length - 1;
+  const order = question ? (shuffleMap[question.id] || question.choices.map((_, i) => i)) : [];
 
   const selectChoice = (choiceIndex: number) => {
     if (checked) return;
@@ -151,13 +165,14 @@ export default function Quiz() {
         </header>
 
         <ul className="quiz-choices" role="radiogroup" aria-label={question.prompt}>
-          {question.choices.map((choice, i) => {
-            const isSelected = selected === i;
-            const isCorrectChoice = i === question.correctIndex;
+          {order.map((origIdx) => {
+            const choice = question.choices[origIdx];
+            const isSelected = selected === origIdx;
+            const isCorrectChoice = origIdx === question.correctIndex;
             const revealCorrect = checked && isCorrectChoice;
             const revealWrongPick = checked && isSelected && !isCorrectChoice;
             return (
-              <li key={i}>
+              <li key={origIdx}>
                 <button
                   type="button"
                   role="radio"
@@ -169,7 +184,7 @@ export default function Quiz() {
                     (revealCorrect ? " quiz-choice--correct" : "") +
                     (revealWrongPick ? " quiz-choice--your-answer" : "")
                   }
-                  onClick={() => selectChoice(i)}
+                  onClick={() => selectChoice(origIdx)}
                 >
                   <span className="quiz-choice-text">{choice}</span>
                   {revealCorrect && <span className="quiz-choice-tag">Correct</span>}
@@ -182,7 +197,18 @@ export default function Quiz() {
           })}
         </ul>
 
-        {checked && <p className="quiz-explanation">{question.explanation}</p>}
+        {checked && (
+          <aside className="quiz-insight enter" aria-label="Dharmic insight">
+            <div className="quiz-insight-header">
+              <span className="quiz-insight-kicker">
+                <span className="quiz-insight-dot" aria-hidden="true" />
+                Dharmic Insight
+              </span>
+              <span className="quiz-insight-source">{quiz.sourceAttribution}</span>
+            </div>
+            <p className="quiz-insight-text">{question.explanation}</p>
+          </aside>
+        )}
 
         <nav className="reader-nav">
           <span />
@@ -227,17 +253,19 @@ export default function Quiz() {
         <ol className="quiz-review-list enter-stagger">
           {quiz.questions.map((q, qi) => {
             const yourIndex = answers[q.id];
+            const qOrder = shuffleMap[q.id] || q.choices.map((_, i) => i);
             return (
               <li key={q.id} className="quiz-review-item">
                 <p className="quiz-review-prompt">
                   {qi + 1}. {q.prompt}
                 </p>
                 <ul className="quiz-choices">
-                  {q.choices.map((choice, i) => {
-                    const isCorrect = i === q.correctIndex;
-                    const isYours = i === yourIndex;
+                  {qOrder.map((origIdx) => {
+                    const choice = q.choices[origIdx];
+                    const isCorrect = origIdx === q.correctIndex;
+                    const isYours = origIdx === yourIndex;
                     return (
-                      <li key={i}>
+                      <li key={origIdx}>
                         <div
                           className={
                             "quiz-choice quiz-choice--static" +
@@ -255,7 +283,16 @@ export default function Quiz() {
                     );
                   })}
                 </ul>
-                <p className="quiz-explanation">{q.explanation}</p>
+                <aside className="quiz-insight" aria-label="Dharmic insight">
+                  <div className="quiz-insight-header">
+                    <span className="quiz-insight-kicker">
+                      <span className="quiz-insight-dot" aria-hidden="true" />
+                      Dharmic Insight
+                    </span>
+                    <span className="quiz-insight-source">{quiz.sourceAttribution}</span>
+                  </div>
+                  <p className="quiz-insight-text">{q.explanation}</p>
+                </aside>
               </li>
             );
           })}

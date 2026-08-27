@@ -14,7 +14,8 @@ export default {
         "She is created to punish a group of sages",
       ],
       correctIndex: 0,
-      explanation: "Sati's unanswered hunger leads her to swallow Shiva, setting the origin story in motion.",
+      explanation:
+        "Sati's unanswered hunger leads her to swallow Shiva, setting the origin story in motion.",
     },
     {
       prompt: "What curse does Shiva place on Sati afterward?",
@@ -25,29 +26,32 @@ export default {
         "To become invisible",
       ],
       correctIndex: 0,
-      explanation: "Shiva curses her into the widow-form the tradition marked as deeply inauspicious.",
+      explanation:
+        "Shiva curses her into the widow-form the tradition marked as deeply inauspicious.",
     },
     {
       prompt: "What images make up Dhumavati's iconography?",
       choices: [
-        "Smoke, an empty horseless chariot, a crow, hunger, and trembling hands",
         "Bright jewels and golden ornaments",
+        "Smoke, an empty horseless chariot, a crow, hunger, and trembling hands",
         "Flowers and a peacock",
         "A throne and royal crown",
       ],
-      correctIndex: 0,
-      explanation: "Her iconography gathers together every image the surrounding culture treated as ill-omened.",
+      correctIndex: 1,
+      explanation:
+        "Her iconography gathers together every image the surrounding culture treated as ill-omened.",
     },
     {
       prompt: "Why does the tradition consider her worship liberating rather than merely dark?",
       choices: [
-        "She represents total freedom from the pursuit of comfort, auspiciousness, and social approval",
         "She grants wealth to all who worship her",
+        "She represents total freedom from the pursuit of comfort, auspiciousness, and social approval",
         "She guarantees a long life",
         "She is simply beautiful once you look closely",
       ],
-      correctIndex: 0,
-      explanation: "Having nothing left to lose, she embodies a freedom unavailable to those still bound by seeking approval.",
+      correctIndex: 1,
+      explanation:
+        "Having nothing left to lose, she embodies a freedom unavailable to those still bound by seeking approval.",
     },
     {
       prompt: "How does the story frame the relationship between her origin and her worship?",

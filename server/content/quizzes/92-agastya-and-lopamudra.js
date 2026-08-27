@@ -32,36 +32,36 @@ export default {
     {
       prompt: "What does Lopamudra request before agreeing to bear a child?",
       choices: [
-        "The comforts of a palace-like household, rather than raising a child in forest hardship",
         "That Agastya give up his ascetic life entirely",
+        "The comforts of a palace-like household, rather than raising a child in forest hardship",
         "That they move to her father's kingdom permanently",
         "Nothing — she agrees without any conditions",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Lopamudra asks for proper comforts before conceiving, unwilling to bring a child into hardship she chose for herself but wouldn't impose on someone with no choice.",
     },
     {
       prompt: "Why does Agastya refuse to simply conjure the wealth Lopamudra requests?",
       choices: [
-        "He insists on earning it through honest effort rather than using spiritual power for personal comfort",
+        "He believes the request is unreasonable",
         "He is unable to conjure wealth at all",
         "He wants to punish Lopamudra for asking",
-        "He believes the request is unreasonable",
+        "He insists on earning it through honest effort rather than using spiritual power for personal comfort",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Agastya deliberately chooses the harder, honest path of earning wealth rather than using his power as a shortcut.",
     },
     {
       prompt: "How does Agastya defeat the murderous scheme of King Ilvala and his brother Vatapi?",
       choices: [
-        "He digests the meal containing Vatapi's flesh through his own power before it can regenerate and kill him",
-        "He refuses to eat anything offered by Ilvala",
         "He defeats Ilvala in single combat",
+        "He refuses to eat anything offered by Ilvala",
+        "He digests the meal containing Vatapi's flesh through his own power before it can regenerate and kill him",
         "He exposes the scheme publicly before eating",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Agastya digests Vatapi's flesh completely before it can burst forth and kill him, ending the brothers' scheme and earning the wealth he needed.",
     },

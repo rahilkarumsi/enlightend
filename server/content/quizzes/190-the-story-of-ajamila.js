@@ -8,35 +8,38 @@ export default {
     {
       prompt: "How does Ajamila's fall from a devoted life begin?",
       choices: [
-        "A chance encounter with a courtesan disrupts his expected path",
-        "He is cursed by a sage",
         "He loses a war",
+        "He is cursed by a sage",
+        "A chance encounter with a courtesan disrupts his expected path",
         "His family is killed",
       ],
-      correctIndex: 0,
-      explanation: "Ajamila's departure from dharma begins gradually, with a single ordinary chance encounter.",
+      correctIndex: 2,
+      explanation:
+        "Ajamila's departure from dharma begins gradually, with a single ordinary chance encounter.",
     },
     {
       prompt: "What one act of devotion does Ajamila perform, without conscious intent?",
       choices: [
-        "Naming his youngest son Narayana, one of Vishnu's names",
+        "Giving alms to a sage",
         "Building a small temple",
         "Reciting a mantra daily",
-        "Giving alms to a sage",
+        "Naming his youngest son Narayana, one of Vishnu's names",
       ],
-      correctIndex: 0,
-      explanation: "Ajamila names his son Narayana simply because he liked the sound, with no devotional intent.",
+      correctIndex: 3,
+      explanation:
+        "Ajamila names his son Narayana simply because he liked the sound, with no devotional intent.",
     },
     {
       prompt: "What does Ajamila cry out as he lies dying?",
       choices: [
-        "His son's name, Narayana, out of pure fatherly love and fear",
         "A prayer of repentance",
+        "His son's name, Narayana, out of pure fatherly love and fear",
         "Vishnu's name deliberately",
         "Nothing; he dies silently",
       ],
-      correctIndex: 0,
-      explanation: "His cry is addressed to his son, not consciously to the god, though it is the same name.",
+      correctIndex: 1,
+      explanation:
+        "His cry is addressed to his son, not consciously to the god, though it is the same name.",
     },
     {
       prompt: "How do Vishnu's messengers respond?",
@@ -47,18 +50,20 @@ export default {
         "They ask Yama to decide",
       ],
       correctIndex: 0,
-      explanation: "The name's power is held to operate regardless of the speaker's conscious intent.",
+      explanation:
+        "The name's power is held to operate regardless of the speaker's conscious intent.",
     },
     {
       prompt: "What does Ajamila do with his unexpected reprieve?",
       choices: [
-        "He spends his remaining years in genuine, deliberate repentance and devotion",
-        "He returns to his old ways",
         "He becomes a king",
+        "He returns to his old ways",
+        "He spends his remaining years in genuine, deliberate repentance and devotion",
         "He dies again shortly after",
       ],
-      correctIndex: 0,
-      explanation: "The story is careful to show Ajamila pursuing real transformation, not treating the accidental grace as sufficient on its own.",
+      correctIndex: 2,
+      explanation:
+        "The story is careful to show Ajamila pursuing real transformation, not treating the accidental grace as sufficient on its own.",
     },
   ],
 };

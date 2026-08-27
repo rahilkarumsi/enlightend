@@ -1,13 +1,39 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
-import type { CharacterDetail } from "../types";
+import type { CharacterDetail, RelatedCharacter } from "../types";
 import { markStoryTransition } from "../storyTransition";
+import LineageConstellation from "../components/LineageConstellation";
+
+const KIND_ORDER: { key: string; title: string }[] = [
+  { key: "family", title: "Family" },
+  { key: "devotion", title: "Teachers & Devotion" },
+  { key: "bond", title: "Allies & Companions" },
+  { key: "rivalry", title: "Rivals & Foes" },
+  { key: "divine", title: "Divine & Manifestations" },
+];
 
 export default function CharacterPage() {
   const { characterId } = useParams();
   const [character, setCharacter] = useState<CharacterDetail | null>(null);
   const [error, setError] = useState(false);
+  const [relationViewMode, setRelationViewMode] = useState<"constellation" | "genealogy">(
+    "constellation",
+  );
+
+  const relationGroups = useMemo(() => {
+    if (!character?.relatedCharacters) return [];
+    const byKind: Record<string, RelatedCharacter[]> = {};
+    for (const rel of character.relatedCharacters) {
+      const k = rel.kind ?? "bond";
+      if (!byKind[k]) byKind[k] = [];
+      byKind[k].push(rel);
+    }
+    return KIND_ORDER.map((order) => ({
+      title: order.title,
+      relations: byKind[order.key] ?? [],
+    })).filter((g) => g.relations.length > 0);
+  }, [character?.relatedCharacters]);
 
   useEffect(() => {
     if (!characterId) return;
@@ -100,17 +126,67 @@ export default function CharacterPage() {
       )}
 
       {character.relatedCharacters.length > 0 && (
-        <section>
-          <h2 className="section-heading">Related characters</h2>
-          <ul className="character-chips">
-            {character.relatedCharacters.map((c) => (
-              <li key={c.id}>
-                <Link className="chip" to={`/character/${c.id}`} viewTransition>
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <section className="relations-section">
+          <div className="relations-header-row">
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              Relations
+            </h2>
+            <div className="relation-view-toggle" role="group" aria-label="Relations view mode">
+              <button
+                type="button"
+                className={`relation-view-btn ${
+                  relationViewMode === "constellation" ? "relation-view-btn--active" : ""
+                }`}
+                onClick={() => setRelationViewMode("constellation")}
+                aria-pressed={relationViewMode === "constellation"}
+              >
+                Constellation
+              </button>
+              <button
+                type="button"
+                className={`relation-view-btn ${
+                  relationViewMode === "genealogy" ? "relation-view-btn--active" : ""
+                }`}
+                onClick={() => setRelationViewMode("genealogy")}
+                aria-pressed={relationViewMode === "genealogy"}
+              >
+                Genealogy
+              </button>
+            </div>
+          </div>
+
+          {relationViewMode === "constellation" ? (
+            <LineageConstellation
+              centralCharacter={character}
+              relations={character.relatedCharacters}
+            />
+          ) : (
+            <div className="genealogy-groups enter">
+              {relationGroups.map((group) => (
+                <div key={group.title} className="genealogy-group">
+                  <h3 className="genealogy-group-title">{group.title.toUpperCase()}</h3>
+                  <div className="genealogy-card">
+                    {group.relations.map((rel) => (
+                      <Link
+                        key={rel.id}
+                        to={`/character/${rel.id}`}
+                        className="genealogy-row"
+                        viewTransition
+                      >
+                        <div className="genealogy-row-main">
+                          <span className="genealogy-row-name">{rel.name}</span>
+                          {rel.as && <span className="genealogy-row-as">{rel.as}</span>}
+                        </div>
+                        <span className="genealogy-row-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       )}
     </div>

@@ -7,20 +7,27 @@ export default {
   questions: [
     {
       prompt: "What title, tied to this dynasty, is Ram frequently called across this library's chapters?",
-      choices: ["Raghava — a descendant of Raghu", "Kaushika", "Vaidehi", "Suryavanshi alone"],
+      choices: [
+        "Raghava — a descendant of Raghu",
+        "Kaushika",
+        "Vaidehi",
+        "Suryavanshi alone",
+      ],
       correctIndex: 0,
-      explanation: "Ram is called Raghava, a descendant of Raghu, throughout the epic.",
+      explanation:
+        "Ram is called Raghava, a descendant of Raghu, throughout the epic.",
     },
     {
       prompt: "What source does this story come from, and how should it be read?",
       choices: [
-        "Kalidasa's Raghuvamsha, kavya (poetic elaboration) rather than Valmiki's scripture",
+        "An oral folk tradition with no written source",
         "Directly from Valmiki's Ramayana",
         "The Bhagavata Purana",
-        "An oral folk tradition with no written source",
+        "Kalidasa's Raghuvamsha, kavya (poetic elaboration) rather than Valmiki's scripture",
       ],
-      correctIndex: 0,
-      explanation: "The Raghuvamsha is a work of kavya by Kalidasa, distinct in register from Valmiki's own epic.",
+      correctIndex: 3,
+      explanation:
+        "The Raghuvamsha is a work of kavya by Kalidasa, distinct in register from Valmiki's own epic.",
     },
     {
       prompt: "What act is Dilipa remembered for, told in its own fuller story elsewhere?",
@@ -31,18 +38,20 @@ export default {
         "Refusing to have children",
       ],
       correctIndex: 0,
-      explanation: "Dilipa's guardianship of Nandini and his offer of self-sacrifice are told in full in 'Dilipa and the Lion.'",
+      explanation:
+        "Dilipa's guardianship of Nandini and his offer of self-sacrifice are told in full in 'Dilipa and the Lion.'",
     },
     {
       prompt: "What act is Raghu remembered for, also told in its own fuller story?",
       choices: [
-        "Emptying his treasury for the student Kautsa's fee",
-        "Conquering the whole subcontinent",
         "Composing the Vedas",
+        "Conquering the whole subcontinent",
+        "Emptying his treasury for the student Kautsa's fee",
         "Marrying a goddess",
       ],
-      correctIndex: 0,
-      explanation: "Raghu's generosity toward Kautsa is told in full in 'Kautsa and the Empty Treasury.'",
+      correctIndex: 2,
+      explanation:
+        "Raghu's generosity toward Kautsa is told in full in 'Kautsa and the Empty Treasury.'",
     },
     {
       prompt: "Why does this story defer both episodes to their own fuller tellings rather than narrating them in full?",
@@ -53,7 +62,8 @@ export default {
         "There was no space to include them",
       ],
       correctIndex: 0,
-      explanation: "The story explains its own structural choice: pointing toward fuller tellings rather than flattening them into overview.",
+      explanation:
+        "The story explains its own structural choice: pointing toward fuller tellings rather than flattening them into overview.",
     },
   ],
 };

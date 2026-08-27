@@ -23,36 +23,36 @@ const STEPS: TourStep[] = [
   {
     id: 1,
     title: "Welcome to enlightend",
-    body: "A mobile-first reading app for Hindu sacred stories — Ramayana, Mahabharata, Krishna, Shiva, Devi, and the Sages. 503 stories across 6 collections, with new prose added regularly. Stories without full text yet are shown honestly as \"Coming soon.\"",
-    significance: "Every chapter pairs its narrative with a dedicated significance section — the dharmic meaning, never folded into the story. Other retellings give you what happened; enlightend also tells you why it matters.",
+    body: "A mobile-first reading app for Hindu sacred stories: Ramayana, Mahabharata, Krishna, Shiva, Devi, and the Sages. 503 stories across 6 collections, with new prose added regularly. Stories without full text yet are shown honestly as \"Coming soon.\"",
+    significance: "Every chapter pairs its narrative with a dedicated significance section, the dharmic meaning, never folded into the story. Other retellings give you what happened; enlightend also tells you why it matters.",
     cta: { label: "Let's go", primary: true },
   },
   {
     id: 2,
     title: "The Library",
     body: "Stories are grouped by epic in traditional reading order. Each card shows the section, title, description, and your reading progress. Tap any story to open its chapters.",
-    significance: "Progress always reads against the whole tradition, not just what's written. This is a physical library metaphor — you see the full shelf, the gaps, and your place on it.",
+    significance: "Progress always reads against the whole tradition, not just what's written. This is a physical library metaphor: you see the full shelf, the gaps, and your place on it.",
     cta: { label: "Continue", primary: true },
   },
   {
     id: 3,
     title: "The Reading Experience",
     body: "Chapters open in a distraction-free reader with generous line-height and a drop cap. Character names are tappable links. Later chapters show a one-line recap so you never lose the thread.",
-    significance: "The Significance callout (saffron wash, left border) is the app's signature component — reserved exclusively for dharmic meaning, with the same visual weight as the narrative itself.",
+    significance: "The Significance callout (warm saffron wash and quiet full border) is the app's signature component, reserved exclusively for dharmic meaning, with the same visual weight as the narrative itself.",
     cta: { label: "Continue", primary: true },
   },
   {
     id: 4,
     title: "My Journey",
-    body: "Journey tracks your path through the tradition — story by story. Each shows a state marker: unread, in-progress, completed, or planned. Summary stats show stories completed, chapters read, and days returned this month.",
-    significance: "No streaks, badges, or confetti. My Journey tracks progress the way a bookmark does — with the warmth and reverence of a well-worn shelf.",
+    body: "Journey tracks your path through the tradition, story by story. Each shows a state marker: unread, in-progress, completed, or planned. Summary stats show stories completed, chapters read, and days returned this month.",
+    significance: "No streaks, badges, or confetti. My Journey tracks progress the way a bookmark does, with the warmth and reverence of a well-worn shelf.",
     cta: { label: "Continue", primary: true },
   },
   {
     id: 5,
     title: "Your Space",
-    body: "Profile is your personal corner: choose an avatar, adjust text size, and change your password. The chat assistant — the diya button at the bottom-right — answers questions about stories, characters, or where to start. It won't remember your reading history, only what you type.",
-    significance: "Every preference is per-account and intentional — no system-detected dark mode, no auto-scaling. You choose how you read; the app adapts to you.",
+    body: "Profile is your personal corner: choose an avatar, adjust text size, and change your password. The chat assistant (the diya button at the bottom-right) answers questions about stories, characters, or where to start. It will not remember your reading history, only what you type.",
+    significance: "Every preference is per-account and intentional. No system-detected dark mode, no auto-scaling. You choose how you read; the app adapts to you.",
     cta: { label: "Start Reading", to: "/", primary: true },
   },
 ];
@@ -261,7 +261,7 @@ export default function AppTour({
               <div className="tour-dark-toggle-row">
                 <div>
                   <p className="tour-dark-label">Dark mode</p>
-                  <p className="tour-dark-desc">Read by lamp-light instead of paper. Try it — the whole app changes right now.</p>
+                  <p className="tour-dark-desc">Read by lamp-light instead of paper. Try it: the whole app changes right now.</p>
                 </div>
                 <button
                   type="button"

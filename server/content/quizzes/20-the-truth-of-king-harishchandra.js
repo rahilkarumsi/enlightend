@@ -9,12 +9,12 @@ export default {
     {
       prompt: "What is Harishchandra's reputation, which the whole story tests?",
       choices: [
-        "He has never spoken an untruth",
         "He is the wealthiest king in the world",
+        "He has never spoken an untruth",
         "He is invincible in battle",
         "He is the most generous king to brahmins",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The story's entire test is built around this one reputation — whether truthfulness holds even when it costs everything, including family.",
     },
@@ -33,24 +33,24 @@ export default {
     {
       prompt: "Whose idea is it that Chandramati be sold into service to help pay the debt?",
       choices: [
-        "Chandramati's own — she proposes it herself when she sees her husband breaking",
-        "Vishwamitra's demand specifically",
         "Harishchandra's, without consulting her",
+        "Vishwamitra's demand specifically",
+        "Chandramati's own — she proposes it herself when she sees her husband breaking",
         "The chandala's demand",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "The tradition insists on Chandramati's own agency in this decision — she urges the sale herself rather than watch her husband fail to keep his word.",
     },
     {
       prompt: "What is Harishchandra's job after selling himself?",
       choices: [
-        "Attendant at a cremation ground, collecting fees for bodies brought to the fire",
         "A soldier in a foreign army",
+        "Attendant at a cremation ground, collecting fees for bodies brought to the fire",
         "A farmhand",
         "A scribe in the royal court",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Sold to a chandala, the king of Ayodhya works the burning ghats of Kashi, honestly keeping accounts at the lowest station his world recognized.",
     },

@@ -6,8 +6,13 @@ export default {
   questions: [
     {
       prompt: "Who poisons Kaikeyi's mind against Ram's coronation?",
-      choices: ["Manthara, her hunchbacked maid", "Surpanakha", "Mandodari", "Tara"],
-      correctIndex: 0,
+      choices: [
+        "Mandodari",
+        "Surpanakha",
+        "Manthara, her hunchbacked maid",
+        "Tara",
+      ],
+      correctIndex: 2,
       explanation:
         "Manthara reframes the happy news of Ram's coronation into a threat to Kaikeyi and Bharata, drop by drop, until Kaikeyi is transformed.",
     },
@@ -38,24 +43,24 @@ export default {
     {
       prompt: "What causes King Dasharatha's death?",
       choices: [
-        "Grief, arriving as the fulfillment of an old curse from killing a hermit's son in his youth",
-        "A wound sustained in battle",
         "Poison administered by Kaikeyi",
+        "A wound sustained in battle",
+        "Grief, arriving as the fulfillment of an old curse from killing a hermit's son in his youth",
         "Old age alone, with no particular cause given",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Dasharatha recalls accidentally killing a hermit boy by sound in his youth, whose blind parents cursed him to die of grief for a son — a curse that comes due the night Ram leaves.",
     },
     {
       prompt: "How does Bharata respond when he learns the throne has been given to him?",
       choices: [
-        "He refuses it, and rules from Nandigrama in Ram's name with his sandals on the throne",
+        "He challenges Ram to single combat for the right to rule",
         "He accepts the crown immediately",
         "He exiles himself in protest",
-        "He challenges Ram to single combat for the right to rule",
+        "He refuses it, and rules from Nandigrama in Ram's name with his sandals on the throne",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Bharata renounces the throne, brings Ram's sandals back to Ayodhya to be enthroned in his place, and governs as regent from a hut in Nandigrama.",
     },

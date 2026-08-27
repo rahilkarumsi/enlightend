@@ -100,7 +100,13 @@ struct RootView: View {
                             postSignupStage = nil
                         }
                     case nil:
-                        LibraryHubView()
+                        if case .signedIn(let user) = auth.status {
+                            LibraryHubView()
+                                .id(user.theme)
+                                .preferredColorScheme(user.theme == .dark ? .dark : .light)
+                        } else {
+                            LibraryHubView()
+                        }
                     }
                 }
             }

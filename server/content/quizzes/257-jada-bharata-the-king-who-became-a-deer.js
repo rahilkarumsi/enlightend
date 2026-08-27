@@ -14,18 +14,20 @@ export default {
         "He captures it while hunting",
       ],
       correctIndex: 0,
-      explanation: "Bharata rescues the newborn fawn out of genuine compassion and raises it himself.",
+      explanation:
+        "Bharata rescues the newborn fawn out of genuine compassion and raises it himself.",
     },
     {
       prompt: "What is Bharata's final thought at the moment of death?",
       choices: [
-        "The deer he is leaving behind, not the divine his life's discipline aimed toward",
         "His former kingdom",
+        "The deer he is leaving behind, not the divine his life's discipline aimed toward",
         "His family",
         "Complete detachment and peace",
       ],
-      correctIndex: 0,
-      explanation: "His unexamined attachment to the deer occupies his final thought, despite his renunciant discipline.",
+      correctIndex: 1,
+      explanation:
+        "His unexamined attachment to the deer occupies his final thought, despite his renunciant discipline.",
     },
     {
       prompt: "What happens to Bharata as a result of this final thought?",
@@ -36,7 +38,8 @@ export default {
         "Nothing changes for him",
       ],
       correctIndex: 0,
-      explanation: "The tradition holds that a person's final thought at death shapes the form of their next birth.",
+      explanation:
+        "The tradition holds that a person's final thought at death shapes the form of their next birth.",
     },
     {
       prompt: "Why does Bharata behave as though dull-witted in his next human life?",
@@ -47,18 +50,20 @@ export default {
         "Because a curse forces him to",
       ],
       correctIndex: 0,
-      explanation: "Having learned from two lifetimes, Jada Bharata deliberately avoids valued relationships or reputation.",
+      explanation:
+        "Having learned from two lifetimes, Jada Bharata deliberately avoids valued relationships or reputation.",
     },
     {
       prompt: "What happens when the king questions the seemingly witless palanquin-bearer?",
       choices: [
-        "Jada Bharata reveals a spiritual wisdom considerably beyond the king's own",
+        "He is punished for his clumsiness",
         "He is revealed to be an impostor",
         "He remains silent and reveals nothing",
-        "He is punished for his clumsiness",
+        "Jada Bharata reveals a spiritual wisdom considerably beyond the king's own",
       ],
-      correctIndex: 0,
-      explanation: "Jada Bharata's true wisdom, hard-won across two lifetimes, emerges when the king finally questions him.",
+      correctIndex: 3,
+      explanation:
+        "Jada Bharata's true wisdom, hard-won across two lifetimes, emerges when the king finally questions him.",
     },
   ],
 };

@@ -77,6 +77,12 @@ export interface ChapterListItem {
   completed: boolean;
 }
 
+export interface CharacterRelation {
+  id: string;
+  as: string;
+  kind: "family" | "devotion" | "bond" | "rivalry" | "divine";
+}
+
 export interface Character {
   id: string;
   name: string;
@@ -84,7 +90,8 @@ export interface Character {
   role: string;
   dharma: string;
   bio: string;
-  relatedCharacterIds: string[];
+  relations?: CharacterRelation[];
+  relatedCharacterIds?: string[];
 }
 
 export interface StoryDetail extends Story {
@@ -112,9 +119,28 @@ export interface Chapter {
   characters: CharacterRef[];
 }
 
+export interface RelatedCharacter extends Character {
+  as?: string;
+  kind?: "family" | "devotion" | "bond" | "rivalry" | "divine";
+}
+
 export interface CharacterDetail extends Character {
   stories: Omit<Story, "progress">[];
-  relatedCharacters: Character[];
+  relatedCharacters: RelatedCharacter[];
+}
+
+export interface DharmicReflection {
+  id: string;
+  chapterId: string;
+  storyId: string;
+  prompt: string;
+  body: string;
+  createdAt: string;
+  updatedAt: string;
+  chapterTitle?: string;
+  chapterSequence?: number;
+  storyTitle?: string;
+  epic?: string;
 }
 
 export interface QuizSummary {
@@ -165,4 +191,29 @@ export interface QuizAttemptResult {
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+}
+
+export interface SadhanaDay {
+  day: number;
+  title: string;
+  contemplationFocus: string;
+  chapterId: string;
+  storyId: string;
+  storyTitle: string;
+  epic: string;
+  isCompleted?: boolean;
+}
+
+export interface SadhanaPath {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  theme: string;
+  mandalaSymbol: string;
+  durationDays: number;
+  completedDays: number;
+  isCompleted: boolean;
+  currentDay: number;
+  days: SadhanaDay[];
 }

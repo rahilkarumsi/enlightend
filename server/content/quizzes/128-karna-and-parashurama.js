@@ -14,29 +14,32 @@ export default {
         "He wanted to avoid paying tuition",
       ],
       correctIndex: 0,
-      explanation: "Facing the same exclusion Ekalavya faced, Karna conceals his birth to be accepted as Parashurama's student.",
+      explanation:
+        "Facing the same exclusion Ekalavya faced, Karna conceals his birth to be accepted as Parashurama's student.",
     },
     {
       prompt: "What does Karna master under Parashurama's teaching?",
       choices: [
-        "The use of the Brahmastra and other weapons of supreme power",
+        "Music and poetry",
         "Statecraft and diplomacy",
         "Medicine",
-        "Music and poetry",
+        "The use of the Brahmastra and other weapons of supreme power",
       ],
-      correctIndex: 0,
-      explanation: "Karna becomes one of the era's greatest warriors under Parashurama's rigorous instruction.",
+      correctIndex: 3,
+      explanation:
+        "Karna becomes one of the era's greatest warriors under Parashurama's rigorous instruction.",
     },
     {
       prompt: "How is Karna's true identity finally revealed to Parashurama?",
       choices: [
-        "He silently endures a poisonous insect's bite rather than wake his sleeping guru, a pain no Brahmin, Parashurama believes, could endure",
-        "Karna confesses unprompted",
         "Duryodhana visits and reveals it",
+        "Karna confesses unprompted",
+        "He silently endures a poisonous insect's bite rather than wake his sleeping guru, a pain no Brahmin, Parashurama believes, could endure",
         "Another student recognizes him",
       ],
-      correctIndex: 0,
-      explanation: "Karna's silent endurance of the wound reveals a warrior's discipline Parashurama believes no Brahmin would show.",
+      correctIndex: 2,
+      explanation:
+        "Karna's silent endurance of the wound reveals a warrior's discipline Parashurama believes no Brahmin would show.",
     },
     {
       prompt: "What curse does Parashurama place on Karna?",
@@ -47,18 +50,20 @@ export default {
         "That his armor will fail him",
       ],
       correctIndex: 0,
-      explanation: "Parashurama curses Karna to forget the Brahmastra's invocation at the critical moment — a curse that activates decades later.",
+      explanation:
+        "Parashurama curses Karna to forget the Brahmastra's invocation at the critical moment — a curse that activates decades later.",
     },
     {
       prompt: "When does the curse's cost finally come due?",
       choices: [
-        "On the war's final day, in Karna's duel with Arjuna",
-        "Immediately after the curse is spoken",
         "During the tournament with Arjuna",
+        "Immediately after the curse is spoken",
+        "On the war's final day, in Karna's duel with Arjuna",
         "It never actually takes effect",
       ],
-      correctIndex: 0,
-      explanation: "The curse activates decades later, at the exact moment it could have changed the outcome of Karna's final battle.",
+      correctIndex: 2,
+      explanation:
+        "The curse activates decades later, at the exact moment it could have changed the outcome of Karna's final battle.",
     },
   ],
 };

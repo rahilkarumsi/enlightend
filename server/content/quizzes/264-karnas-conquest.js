@@ -8,57 +8,62 @@ export default {
     {
       prompt: "What earlier ceremony does Karna's campaign deliberately parallel?",
       choices: [
-        "Yudhishthira's Rajasuya, which had claimed universal tribute before the exile",
+        "Arjuna's earlier pilgrimage of penance",
         "Bhishma's coronation of Dhritarashtra",
         "The tournament where Karna was first crowned",
-        "Arjuna's earlier pilgrimage of penance",
+        "Yudhishthira's Rajasuya, which had claimed universal tribute before the exile",
       ],
-      correctIndex: 0,
-      explanation: "Duryodhana sought to answer the humiliation of Yudhishthira's Rajasuya with an equivalent claim of his own.",
+      correctIndex: 3,
+      explanation:
+        "Duryodhana sought to answer the humiliation of Yudhishthira's Rajasuya with an equivalent claim of his own.",
     },
     {
       prompt: "Why did Duryodhana send Karna on this campaign rather than leading it himself?",
       choices: [
-        "Karna was his closest friend and the warrior whose skill and loyalty were beyond question",
+        "Karna asked to be sent as punishment",
         "Karna had lost a wager and owed him a debt",
         "Duryodhana was too old to campaign",
-        "Karna asked to be sent as punishment",
+        "Karna was his closest friend and the warrior whose skill and loyalty were beyond question",
       ],
-      correctIndex: 0,
-      explanation: "Karna's combination of loyalty and unmatched skill made him Duryodhana's obvious choice for the task.",
+      correctIndex: 3,
+      explanation:
+        "Karna's combination of loyalty and unmatched skill made him Duryodhana's obvious choice for the task.",
     },
     {
       prompt: "According to the story, what made Karna's generalship notable beyond mere combat skill?",
       choices: [
-        "His decisiveness in battle balanced by generosity and correctness toward kings who yielded",
         "His refusal to ever accept any king's surrender",
+        "His decisiveness in battle balanced by generosity and correctness toward kings who yielded",
         "His insistence on destroying every kingdom he passed through",
         "His reliance entirely on trickery rather than open battle",
       ],
-      correctIndex: 0,
-      explanation: "The tradition credits Karna with both battlefield decisiveness and fair treatment of those who submitted without a fight.",
+      correctIndex: 1,
+      explanation:
+        "The tradition credits Karna with both battlefield decisiveness and fair treatment of those who submitted without a fight.",
     },
     {
       prompt: "What did Karna ask for in return for his conquest?",
       choices: [
-        "Nothing beyond the throne of Anga he already held and Duryodhana's gratitude",
+        "Marriage into a royal family",
         "A larger kingdom carved from the conquered lands",
         "Command of the entire Kaurava army",
-        "Marriage into a royal family",
+        "Nothing beyond the throne of Anga he already held and Duryodhana's gratitude",
       ],
-      correctIndex: 0,
-      explanation: "Karna sought no additional reward, consistent with his character throughout the tradition.",
+      correctIndex: 3,
+      explanation:
+        "Karna sought no additional reward, consistent with his character throughout the tradition.",
     },
     {
       prompt: "What irony does the story's significance section highlight about this campaign?",
       choices: [
-        "Karna's genuine skill and decency are spent entirely in service of Duryodhana's grievance rather than a cause of his own",
+        "Duryodhana was ungrateful for the victory",
         "Karna secretly wished to lose the campaign",
         "The conquered kings were actually loyal to Yudhishthira in secret",
-        "Duryodhana was ungrateful for the victory",
+        "Karna's genuine skill and decency are spent entirely in service of Duryodhana's grievance rather than a cause of his own",
       ],
-      correctIndex: 0,
-      explanation: "The story frames this as consistent with the larger pattern of Karna's loyalty being spent on Duryodhana's behalf rather than his own.",
+      correctIndex: 3,
+      explanation:
+        "The story frames this as consistent with the larger pattern of Karna's loyalty being spent on Duryodhana's behalf rather than his own.",
     },
   ],
 };

@@ -8,35 +8,38 @@ export default {
     {
       prompt: "Who takes the forms of the hawk and the dove to test King Shibi?",
       choices: [
-        "Indra as the hawk, Agni as the dove",
         "Vishnu as the hawk, Shiva as the dove",
+        "Indra as the hawk, Agni as the dove",
         "Yama as the hawk, Vayu as the dove",
         "Two ordinary birds, with no gods involved",
       ],
-      correctIndex: 0,
-      explanation: "Indra takes the form of the hawk and Agni the form of the dove, staging the chase as a test.",
+      correctIndex: 1,
+      explanation:
+        "Indra takes the form of the hawk and Agni the form of the dove, staging the chase as a test.",
     },
     {
       prompt: "What argument does the hawk make to King Shibi?",
       choices: [
-        "That hunting is its nature and it will starve if denied its fairly hunted meal",
+        "That it will attack the king's court if refused",
         "That the dove actually belongs to it by law",
         "That the king has no right to grant refuge to anyone",
-        "That it will attack the king's court if refused",
+        "That hunting is its nature and it will starve if denied its fairly hunted meal",
       ],
-      correctIndex: 0,
-      explanation: "The hawk argues its hunger and its nature are real, and that denying it is not simple justice.",
+      correctIndex: 3,
+      explanation:
+        "The hawk argues its hunger and its nature are real, and that denying it is not simple justice.",
     },
     {
       prompt: "What does Shibi first offer the hawk instead of the dove?",
       choices: [
-        "An equal weight of flesh cut from his own body",
         "A different bird to hunt instead",
+        "An equal weight of flesh cut from his own body",
         "Gold and treasure from his kingdom",
         "Nothing — he simply refuses the hawk outright",
       ],
-      correctIndex: 0,
-      explanation: "Shibi offers to balance a scale with flesh cut from his own thigh rather than surrender the dove.",
+      correctIndex: 1,
+      explanation:
+        "Shibi offers to balance a scale with flesh cut from his own thigh rather than surrender the dove.",
     },
     {
       prompt: "Why does the scale never balance no matter how much flesh Shibi gives?",
@@ -53,12 +56,12 @@ export default {
     {
       prompt: "How does the test end?",
       choices: [
-        "Shibi offers his whole body on the scale, and the gods restore him whole, confirming his reputation",
-        "The hawk kills the dove despite Shibi's efforts",
         "Shibi refuses to give any more and the hawk leaves angry",
+        "The hawk kills the dove despite Shibi's efforts",
+        "Shibi offers his whole body on the scale, and the gods restore him whole, confirming his reputation",
         "The dove flies away before the test concludes",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Shibi climbs onto the scale himself; once his full weight settles, the gods reveal themselves and restore his body, satisfied.",
     },

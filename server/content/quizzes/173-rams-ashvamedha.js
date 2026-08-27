@@ -14,24 +14,32 @@ export default {
         "A ceremonial gift of horses to Brahmins",
       ],
       correctIndex: 0,
-      explanation: "Any kingdom capturing the wandering horse issues a direct challenge to the sponsoring king's claimed supremacy.",
+      explanation:
+        "Any kingdom capturing the wandering horse issues a direct challenge to the sponsoring king's claimed supremacy.",
     },
     {
       prompt: "Who captures the horse near Valmiki's hermitage?",
-      choices: ["Lava and Kusha", "Vibhishana's soldiers", "A rival king's army", "Hanuman, by mistake"],
+      choices: [
+        "Lava and Kusha",
+        "Vibhishana's soldiers",
+        "A rival king's army",
+        "Hanuman, by mistake",
+      ],
       correctIndex: 0,
-      explanation: "The two boys, unaware of the horse's significance or their own father's identity, capture it as any capable archers might.",
+      explanation:
+        "The two boys, unaware of the horse's significance or their own father's identity, capture it as any capable archers might.",
     },
     {
       prompt: "What happens when soldiers try to reclaim the horse?",
       choices: [
-        "They are defeated, and even Shatrughna and Lakshman fail in turn",
-        "The boys surrender immediately",
         "Valmiki intervenes and stops the fight",
+        "The boys surrender immediately",
+        "They are defeated, and even Shatrughna and Lakshman fail in turn",
         "The horse escapes on its own",
       ],
-      correctIndex: 0,
-      explanation: "Escalating defeats — soldiers, then Shatrughna, then Lakshman — build tension before Ram himself arrives.",
+      correctIndex: 2,
+      explanation:
+        "Escalating defeats — soldiers, then Shatrughna, then Lakshman — build tension before Ram himself arrives.",
     },
     {
       prompt: "What finally resolves the crisis?",
@@ -42,18 +50,20 @@ export default {
         "Sita intervenes directly",
       ],
       correctIndex: 0,
-      explanation: "Ram's own arrival, combined with the boys' resemblance and Valmiki's confirmation, resolves the mystery.",
+      explanation:
+        "Ram's own arrival, combined with the boys' resemblance and Valmiki's confirmation, resolves the mystery.",
     },
     {
       prompt: "How does this story relate to 'Lava and Kusha' (story 122)?",
       choices: [
-        "It tells the horse-capture episode that precedes the reunion already told there",
         "It contradicts that story's account",
+        "It tells the horse-capture episode that precedes the reunion already told there",
         "It has no connection to that story",
         "It replaces that story's ending",
       ],
-      correctIndex: 0,
-      explanation: "This story is a direct prequel to the reunion scene already told in 'Lava and Kusha.'",
+      correctIndex: 1,
+      explanation:
+        "This story is a direct prequel to the reunion scene already told in 'Lava and Kusha.'",
     },
   ],
 };

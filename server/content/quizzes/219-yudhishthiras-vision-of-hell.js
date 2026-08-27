@@ -14,7 +14,8 @@ export default {
         "Krishna alone, waiting to greet him",
       ],
       correctIndex: 0,
-      explanation: "Yudhishthira is shocked to find Duryodhana honored in heaven while his own family is absent.",
+      explanation:
+        "Yudhishthira is shocked to find Duryodhana honored in heaven while his own family is absent.",
     },
     {
       prompt: "Where is Yudhishthira told his family currently is?",
@@ -25,18 +26,20 @@ export default {
         "Traveling separately to heaven",
       ],
       correctIndex: 0,
-      explanation: "The guides tell Yudhishthira his brothers and Draupadi are enduring torment in hell.",
+      explanation:
+        "The guides tell Yudhishthira his brothers and Draupadi are enduring torment in hell.",
     },
     {
       prompt: "What does Yudhishthira choose to do when he hears his family's cries?",
       choices: [
-        "He refuses to return to heaven and insists on staying in hell with them",
+        "He tries to fight his way past the guides",
         "He accepts heaven's comfort and leaves them behind",
         "He argues with the guides but ultimately leaves",
-        "He tries to fight his way past the guides",
+        "He refuses to return to heaven and insists on staying in hell with them",
       ],
-      correctIndex: 0,
-      explanation: "Yudhishthira sends the guides back alone and declares he will stay in hell rather than abandon his family.",
+      correctIndex: 3,
+      explanation:
+        "Yudhishthira sends the guides back alone and declares he will stay in hell rather than abandon his family.",
     },
     {
       prompt: "What happens the moment Yudhishthira's decision is final?",
@@ -47,7 +50,8 @@ export default {
         "He is turned to stone",
       ],
       correctIndex: 0,
-      explanation: "The hellish vision was an illusion testing his righteousness, and it dissolves once his choice is complete.",
+      explanation:
+        "The hellish vision was an illusion testing his righteousness, and it dissolves once his choice is complete.",
     },
     {
       prompt: "What is revealed about his family's actual fate?",
