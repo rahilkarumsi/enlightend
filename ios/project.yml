@@ -43,6 +43,8 @@ targets:
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
+        UIBackgroundModes:
+          - audio
         # The dev backend runs on http://localhost:3001 (no TLS).
         # NSAllowsLocalNetworking permits plain HTTP to localhost/
         # loopback without weakening ATS for any other host.

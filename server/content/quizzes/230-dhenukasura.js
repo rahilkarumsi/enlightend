@@ -14,7 +14,8 @@ export default {
         "It is considered a sacred site no one may enter",
       ],
       correctIndex: 0,
-      explanation: "Fear of Dhenuka and his fellow demons has kept the whole community from the grove for years.",
+      explanation:
+        "Fear of Dhenuka and his fellow demons has kept the whole community from the grove for years.",
     },
     {
       prompt: "Who takes the lead in entering the grove and shaking down the fruit?",
@@ -25,29 +26,32 @@ export default {
         "One of the other cowherd boys",
       ],
       correctIndex: 0,
-      explanation: "Balarama proposes and leads the effort to gather the grove's fruit.",
+      explanation:
+        "Balarama proposes and leads the effort to gather the grove's fruit.",
     },
     {
       prompt: "How does Balarama kill Dhenuka?",
       choices: [
-        "He seizes him by the hind legs and hurls him into the treetops",
-        "He tricks him into leaving the grove",
         "He calls on Krishna to strike the final blow",
+        "He tricks him into leaving the grove",
+        "He seizes him by the hind legs and hurls him into the treetops",
         "He simply outruns him",
       ],
-      correctIndex: 0,
-      explanation: "Balarama whirls Dhenuka around and throws him into the trees, killing him instantly.",
+      correctIndex: 2,
+      explanation:
+        "Balarama whirls Dhenuka around and throws him into the trees, killing him instantly.",
     },
     {
       prompt: "What happens to Dhenuka's fellow donkey-demons?",
       choices: [
-        "Krishna and Balarama together defeat them the same way, one after another",
+        "They turn against Dhenuka and join the boys",
         "They flee and are never seen again",
         "They surrender peacefully",
-        "They turn against Dhenuka and join the boys",
+        "Krishna and Balarama together defeat them the same way, one after another",
       ],
-      correctIndex: 0,
-      explanation: "The two brothers dispatch each demon in turn as they arrive to avenge Dhenuka.",
+      correctIndex: 3,
+      explanation:
+        "The two brothers dispatch each demon in turn as they arrive to avenge Dhenuka.",
     },
     {
       prompt: "What changes for Vrindavan after Dhenuka's defeat?",
@@ -58,7 +62,8 @@ export default {
         "The grove is destroyed in the fighting",
       ],
       correctIndex: 0,
-      explanation: "Freed from its feared reputation, the grove's fruit finally becomes available to the whole community.",
+      explanation:
+        "Freed from its feared reputation, the grove's fruit finally becomes available to the whole community.",
     },
   ],
 };

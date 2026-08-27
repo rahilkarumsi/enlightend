@@ -73,7 +73,7 @@ struct AboutView: View {
 
     private var paragraphs: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("enlightend is a chapter-based reading experience for the itihasa and the Puranas, built to feel like a well-set book rather than a reference site or a feed. Every written chapter pairs its narrative with a dedicated significance section — the dharmic and spiritual meaning, never optional, never folded into the story text.")
+            Text("enlightend is a chapter-based reading experience for the itihasa and the Puranas, built to feel like a well-set book rather than a reference site or a feed. Every written chapter pairs its narrative with a dedicated significance section: the dharmic and spiritual meaning, never optional, never folded into the story text.")
             Text("It's meant for readers reconnecting with stories they may only know in fragments, and just as much for anyone coming to this tradition with no background at all. Nothing here assumes you already know how the story goes.")
         }
         .font(LibraryPalette.Font.interRegular(14))
@@ -87,7 +87,7 @@ struct AboutView: View {
             Text("Where things stand")
                 .font(LibraryPalette.Font.frauncesSemiBold(15))
                 .foregroundStyle(LibraryPalette.accent)
-            Text("\(writtenCount) of \(stories.count) catalogued stories are written so far, across six collections — the rest are shown muted as \"Coming soon\" throughout the library rather than hidden, so the full shape of the tradition stays visible while it's still being written.")
+            Text("\(writtenCount) of \(stories.count) catalogued stories are written so far, across six collections. The rest are shown muted as \"Coming soon\" throughout the library rather than hidden, so the full shape of the tradition stays visible while it's still being written.")
                 .font(LibraryPalette.Font.interRegular(13.5))
                 .foregroundStyle(LibraryPalette.textSecondary)
                 .lineSpacing(5)

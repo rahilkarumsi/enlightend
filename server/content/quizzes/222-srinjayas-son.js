@@ -8,56 +8,60 @@ export default {
     {
       prompt: "What extraordinary property does King Srinjaya's son have?",
       choices: [
-        "His body sweats gold",
-        "He can speak every language",
         "He never ages",
+        "He can speak every language",
+        "His body sweats gold",
         "He can fly",
       ],
-      correctIndex: 0,
-      explanation: "Narada's boon gives Srinjaya a son whose body produces gold simply through sweat.",
+      correctIndex: 2,
+      explanation:
+        "Narada's boon gives Srinjaya a son whose body produces gold simply through sweat.",
     },
     {
       prompt: "What happens to the boy?",
       choices: [
-        "He is killed by bandits seeking the gold his body produced",
-        "He grows up to become a great king",
         "He runs away from home",
+        "He grows up to become a great king",
+        "He is killed by bandits seeking the gold his body produced",
         "He is taken to heaven by the gods",
       ],
-      correctIndex: 0,
-      explanation: "Bandits kill the boy, seeking to seize at once the wealth his body slowly produced.",
+      correctIndex: 2,
+      explanation:
+        "Bandits kill the boy, seeking to seize at once the wealth his body slowly produced.",
     },
     {
       prompt: "Who arrives to console the grieving Srinjaya?",
       choices: [
-        "Narada, the same sage who originally granted the boon",
         "Krishna",
+        "Narada, the same sage who originally granted the boon",
         "Bhishma",
         "Yudhishthira",
       ],
-      correctIndex: 0,
-      explanation: "Narada, who granted the original boon, returns to console the king afterward.",
+      correctIndex: 1,
+      explanation:
+        "Narada, who granted the original boon, returns to console the king afterward.",
     },
     {
       prompt: "What form does Narada's consolation take?",
       choices: [
-        "Recounting kings whose greatness did not shield them from death either",
+        "Offering Srinjaya a replacement son",
         "Promising to resurrect the boy",
         "Blaming Srinjaya for the boy's death",
-        "Offering Srinjaya a replacement son",
+        "Recounting kings whose greatness did not shield them from death either",
       ],
-      correctIndex: 0,
-      explanation: "Narada widens Srinjaya's grief outward, naming great kings who died despite their glory.",
+      correctIndex: 3,
+      explanation:
+        "Narada widens Srinjaya's grief outward, naming great kings who died despite their glory.",
     },
     {
       prompt: "What is the underlying point of Narada's consolation?",
       choices: [
-        "That death is the common inheritance of all mortals, and facing this truth is the start of equanimity",
+        "That Srinjaya deserved his loss",
         "That grief should be avoided entirely",
         "That wealth is worthless and should never be sought",
-        "That Srinjaya deserved his loss",
+        "That death is the common inheritance of all mortals, and facing this truth is the start of equanimity",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Narada teaches that comfort comes from placing grief within the shared, universal truth of mortality, not from denying it.",
     },

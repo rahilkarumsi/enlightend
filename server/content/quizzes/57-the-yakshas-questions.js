@@ -20,12 +20,12 @@ export default {
     {
       prompt: "What does Yudhishthira do differently when he reaches the pool?",
       choices: [
-        "Despite his grief and thirst, he answers the Yaksha's questions before drinking",
+        "He tries to revive his brothers with water from elsewhere",
         "He refuses to approach the pool at all",
         "He drinks immediately, assuming the danger has passed",
-        "He tries to revive his brothers with water from elsewhere",
+        "Despite his grief and thirst, he answers the Yaksha's questions before drinking",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Finding his four brothers dead, Yudhishthira still chooses restraint, answering the questions rather than drinking first.",
     },
@@ -43,7 +43,12 @@ export default {
     },
     {
       prompt: "Who is revealed to be the Yaksha testing Yudhishthira?",
-      choices: ["Dharma, the god of righteousness and Yudhishthira's own divine father", "Yama, lord of death", "Indra, king of the gods", "Shiva in disguise"],
+      choices: [
+        "Dharma, the god of righteousness and Yudhishthira's own divine father",
+        "Yama, lord of death",
+        "Indra, king of the gods",
+        "Shiva in disguise",
+      ],
       correctIndex: 0,
       explanation:
         "The Yaksha reveals himself as Dharma, staging the entire test as an examination of the son bound to his own name and nature.",
@@ -51,12 +56,12 @@ export default {
     {
       prompt: "When offered the choice to revive only one of his four dead brothers, who does Yudhishthira choose, and why?",
       choices: [
-        "Nakula, reasoning that Madri's line deserves at least one living son since Kunti's line is represented by Yudhishthira himself",
+        "He refuses to choose at all",
         "Bhima, for his strength in the coming war",
         "Arjuna, for his unmatched archery",
-        "He refuses to choose at all",
+        "Nakula, reasoning that Madri's line deserves at least one living son since Kunti's line is represented by Yudhishthira himself",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Yudhishthira's impartial reasoning — fairness between his mother's and stepmother's lines — moves Dharma to restore all four brothers instead of just one.",
     },

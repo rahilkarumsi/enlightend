@@ -8,46 +8,50 @@ export default {
     {
       prompt: "What is stolen at the dawn of the cosmic cycle, and from whom?",
       choices: [
-        "The nectar of immortality, from the gods",
         "The Vedas, from a drowsing Brahma",
+        "The nectar of immortality, from the gods",
         "Brahma's four heads, from Brahma himself",
         "The cosmic ocean, from Vishnu",
       ],
-      correctIndex: 1,
-      explanation: "A demon slips away with the Vedas while Brahma dozes at the very start of creation's work.",
+      correctIndex: 0,
+      explanation:
+        "A demon slips away with the Vedas while Brahma dozes at the very start of creation's work.",
     },
     {
       prompt: "Why is the theft of the Vedas so urgent a crisis for Brahma?",
       choices: [
         "Because the Vedas are valuable treasure",
-        "Because Brahma cannot properly begin the work of ordered creation without the pattern the Vedas provide",
         "Because the demon threatens to destroy the universe outright",
+        "Because Brahma cannot properly begin the work of ordered creation without the pattern the Vedas provide",
         "Because Brahma needs them to defeat Vishnu",
       ],
-      correctIndex: 1,
-      explanation: "The story frames the Vedas as the very foundation creation depends on from its first moment, not a possession that can simply be replaced.",
+      correctIndex: 2,
+      explanation:
+        "The story frames the Vedas as the very foundation creation depends on from its first moment, not a possession that can simply be replaced.",
     },
     {
       prompt: "What form does Vishnu take to recover the Vedas?",
       choices: [
         "A boar (Varaha)",
-        "A dwarf (Vamana)",
         "A being with a horse's head on a human body of dazzling brilliance",
+        "A dwarf (Vamana)",
         "A great fish (Matsya)",
       ],
-      correctIndex: 2,
-      explanation: "Vishnu assumes the form of Hayagriva, horse-headed and radiant, specifically to pursue the thief and recover sacred knowledge.",
+      correctIndex: 1,
+      explanation:
+        "Vishnu assumes the form of Hayagriva, horse-headed and radiant, specifically to pursue the thief and recover sacred knowledge.",
     },
     {
       prompt: "Where does Vishnu pursue the thief to recover the Vedas?",
       choices: [
-        "Into the depths of the cosmic ocean",
+        "Back to Brahma's own throne",
         "To the top of Mount Meru",
         "Into the underworld realm of Patala",
-        "Back to Brahma's own throne",
+        "Into the depths of the cosmic ocean",
       ],
-      correctIndex: 0,
-      explanation: "The stolen Vedas are hidden in the cosmic ocean, where Hayagriva pursues and overcomes the thief.",
+      correctIndex: 3,
+      explanation:
+        "The stolen Vedas are hidden in the cosmic ocean, where Hayagriva pursues and overcomes the thief.",
     },
     {
       prompt: "What does the story's own header note caution reviewers about?",
@@ -58,7 +62,8 @@ export default {
         "That the Vedas are never actually recovered in any version",
       ],
       correctIndex: 1,
-      explanation: "The catalog flags this as a minor, less commonly told episode, and the retelling notes real inconsistency across sources on the demon's name and the episode's relation to the Madhu-Kaitabha story.",
+      explanation:
+        "The catalog flags this as a minor, less commonly told episode, and the retelling notes real inconsistency across sources on the demon's name and the episode's relation to the Madhu-Kaitabha story.",
     },
   ],
 };

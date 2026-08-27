@@ -8,48 +8,48 @@ export default {
     {
       prompt: "Why does Nachiketa ask his father three times, \"to whom will you give me?\"",
       choices: [
-        "He realizes that a true gift-everything sacrifice should include him as the son, since his father is only giving away worthless cows",
-        "He wants to be sent away from home",
         "He is testing his father's patience as a game",
+        "He wants to be sent away from home",
+        "He realizes that a true gift-everything sacrifice should include him as the son, since his father is only giving away worthless cows",
         "He has been told to ask by a sage",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Watching his father give away only useless, worn-out cows, Nachiketa takes the sacrifice's logic seriously to its end — if it's truly everything, he as the son belongs among the gifts too.",
     },
     {
       prompt: "Why does Nachiketa have to wait three nights at the door of Yama, the Lord of Death?",
       choices: [
-        "Yama is not home when Nachiketa arrives",
+        "A guardian blocks the entrance until a password is given",
         "Yama refuses to see him out of anger",
         "Nachiketa arrives before the appointed time",
-        "A guardian blocks the entrance until a password is given",
+        "Yama is not home when Nachiketa arrives",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Death is away when the boy arrives, and Nachiketa waits, unfed, for three nights — a debt of hospitality that Yama himself must repay upon his return.",
     },
     {
       prompt: "What does Nachiketa ask for as his third boon?",
       choices: [
-        "To know what truly happens to a person after death",
-        "Immortality for himself",
         "Wealth and long life for his family",
+        "Immortality for himself",
+        "To know what truly happens to a person after death",
         "To become Death's equal",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Having asked for his father's peace and sacred knowledge first, Nachiketa spends his third boon on the question he came for: the truth about death itself.",
     },
     {
       prompt: "How does Yama try to avoid answering the third boon?",
       choices: [
-        "He offers Nachiketa wealth, long life, and every pleasure instead",
         "He claims he doesn't know the answer",
+        "He offers Nachiketa wealth, long life, and every pleasure instead",
         "He threatens to punish Nachiketa",
         "He tries to send Nachiketa back to his father immediately",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Yama tempts the boy with sons, herds, gold, and pleasures beyond a mortal's reach — anything but the question of death — and Nachiketa refuses every offer.",
     },

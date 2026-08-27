@@ -16,6 +16,13 @@ struct CharacterDetailView: View {
     @State private var character: CharacterDetail?
     @State private var loadError = false
 
+    private enum RelationViewMode: String, CaseIterable {
+        case constellation = "Constellation"
+        case genealogy = "Genealogy"
+    }
+
+    @State private var relationViewMode: RelationViewMode = .constellation
+
     private static let kindOrder: [(key: String, title: String)] = [
         ("family", "Family"),
         ("devotion", "Teachers & Devotion"),
@@ -77,6 +84,11 @@ struct CharacterDetailView: View {
 
                 if !character.stories.isEmpty {
                     appearancesSection(character).padding(.top, 30)
+                }
+
+                let concordanceThreads = ConcordanceThread.forCharacter(id: character.id)
+                if !concordanceThreads.isEmpty {
+                    concordanceSection(concordanceThreads).padding(.top, 30)
                 }
             }
             .padding(.top, 8)
@@ -146,7 +158,7 @@ struct CharacterDetailView: View {
         let ordered = Self.epicOrder.filter { present.contains($0) }
         guard ordered.count > 1 else { return nil }
         let names = ordered.map { Self.epicProseNames[$0] ?? $0 }
-        return "\(character.name) doesn't stay inside one telling — this name is carried across \(naturalList(names))."
+        return "\(character.name) does not stay inside one telling; this name is carried across \(naturalList(names))."
     }
 
     private func naturalList(_ items: [String]) -> String {
@@ -198,10 +210,43 @@ struct CharacterDetailView: View {
     }
 
     private func relationsSection(_ character: CharacterDetail) -> some View {
-        VStack(alignment: .leading, spacing: 22) {
-            sectionLabel("Relations")
-            ForEach(relationGroups(for: character)) { group in
-                relationBlock(group)
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .center) {
+                sectionLabel("Relations")
+                Spacer()
+
+                HStack(spacing: 2) {
+                    ForEach(RelationViewMode.allCases, id: \.self) { mode in
+                        let isSelected = relationViewMode == mode
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                                relationViewMode = mode
+                            }
+                        } label: {
+                            Text(mode.rawValue)
+                                .font(LibraryPalette.Font.interSemiBold(11))
+                                .foregroundStyle(isSelected ? LibraryPalette.accent : LibraryPalette.textMuted)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(isSelected ? LibraryPalette.accent.opacity(0.12) : Color.clear)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(3)
+                .background(LibraryPalette.bgCardRaised)
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(LibraryPalette.hairline, lineWidth: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+
+            if relationViewMode == .constellation {
+                LineageConstellationView(character: character)
+            } else {
+                ForEach(relationGroups(for: character)) { group in
+                    relationBlock(group)
+                }
             }
         }
     }
@@ -278,6 +323,15 @@ struct CharacterDetailView: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(LibraryPalette.hairline, lineWidth: 1))
+        }
+    }
+
+    private func concordanceSection(_ threads: [ConcordanceThread]) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            sectionLabel("Scriptural Concordance")
+            ForEach(threads) { thread in
+                ConcordanceThreadView(thread: thread)
+            }
         }
     }
 

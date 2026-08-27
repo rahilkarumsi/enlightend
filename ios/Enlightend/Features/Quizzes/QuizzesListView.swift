@@ -94,7 +94,7 @@ struct QuizzesListView: View {
     }
 
     private var emptyState: some View {
-        Text("No quizzes yet — they'll appear here as stories are written.")
+        Text("No quizzes yet. They will appear here as stories are written.")
             .font(LibraryPalette.Font.interRegular(13.5))
             .lineSpacing(6)
             .foregroundStyle(LibraryPalette.textSecondary)
@@ -164,7 +164,7 @@ struct QuizzesListView: View {
     }
 
     private var footer: some View {
-        Text("These questions are a first draft awaiting review alongside their stories. They check comprehension, not memorization — retake any quiz as often as you like.")
+        Text("These questions are a first draft awaiting review alongside their stories. They check comprehension, not memorization. Retake any quiz as often as you like.")
             .font(LibraryPalette.Font.frauncesMediumItalic(12.5))
             .lineSpacing(5)
             .foregroundStyle(LibraryPalette.textMuted)

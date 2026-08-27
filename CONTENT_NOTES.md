@@ -216,3 +216,19 @@ Stories added this pass, by collection:
 With these six sections closed, the next pass should likely prioritize the Mahabharata's remaining Upakhyanas and "More Upakhyanas" entries (28 stories between them), Krishna's substantial "Mathura and Dwaraka" and "Stories of the Bhagavata" sections (19 and 20 stories respectively, both entirely unwritten), and Shiva's "Devotees of Shiva" (the sixty-three Nayanars, still entirely unwritten, now the largest single fully-untouched section in the catalog) — see `find_next.mjs`'s own output (recreate it fresh; it is deleted at the end of every pass) for the full current list of what remains planned.
 
 As with every prior pass, all 50 stories carry DRAFT header comments citing sources and cross-references, and nothing in this batch has been fact-checked against a scholarly edition — treat every detail as unverified pending human review.
+
+## The fifteenth pass (August 2026) — foundational character graph completion and offline resilience
+
+This pass focused on closing character integrity gaps and platform parity:
+
+- **Character graph completion (8 new characters, 74 total):** Resolved all 24 seed warning skips in the catalog by authoring complete, reverent entries for foundational figures:
+  - `vishnu`: The Preserver of the Trimurti, sustaining cosmic rita and descending in ten principal avatars across the yugas (linked to Ram, Krishna, Shiva, Lakshman/Shesha, and Hanuman). Resolves 14 unlinked references across Shiva, Devi, and Sages/Devotees (Alvars & Varkari saints).
+  - `sampati`: Elder brother of Jatayu, son of Aruna, who lost his wings shielding Jatayu from the sun and directed the vanara search party across the southern ocean to Lanka.
+  - `shatrughna`: Youngest brother of Ram, twin of Lakshman, son of Sumitra, conqueror of Lavanasura and ruler of Mathura.
+  - `lava` & `kusha`: Twin sons of Ram and Sita, born and trained in Valmiki's hermitage, bards of the Ramayana and custodians of Sita's truth.
+  - `satyavati`: Matriarch of the Kuru dynasty, mother of Vyasa and Chitrangada/Vichitravirya, stepmother of Bhishma.
+  - `parikshit`: Son of Abhimanyu and Uttara, grandson of Arjuna, saved from the Brahmastra by Krishna, whose final days listening to the Bhagavata Purana frame the text.
+  - `pradyumna`: Eldest son of Krishna and Rukmini, incarnation of Kamadeva, slayer of Sambara and defender of Dvaraka against Shalva.
+- **Bidirectional relations:** Added reciprocal links to `ram`, `sita`, `krishna`, `bhishma`, and `jatayu`. Running `node server/seed.js` now produces zero warnings and zero skips.
+- **Offline reading cache on iOS:** Built transparent local JSON caching in `APIClient.swift`, allowing previously opened stories, chapters, and characters to be read seamlessly even when offline or in airplane mode.
+- **Editorial fidelity (em dash scrub):** Cleaned all user-visible em dashes across both web and iOS to strictly comply with `DESIGN.md`.

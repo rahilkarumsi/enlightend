@@ -8,12 +8,12 @@ export default {
     {
       prompt: "Why does Bhima set off into the mountains alone?",
       choices: [
-        "To find the source of a fragrant celestial flower Draupadi once mentioned",
+        "To find water for the camp",
         "To search for a lost weapon",
         "To scout for Kaurava spies",
-        "To find water for the camp",
+        "To find the source of a fragrant celestial flower Draupadi once mentioned",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Wanting to ease Draupadi's hardship, Bhima goes looking for the source of a Saugandhika lotus she once glimpsed on the wind.",
     },
@@ -32,31 +32,36 @@ export default {
     {
       prompt: "What happens when Bhima tries to move the monkey's tail?",
       choices: [
-        "He cannot budge it at all, despite his full strength",
+        "The tail turns out to be an illusion",
         "He lifts it easily and continues on",
         "The monkey attacks him",
-        "The tail turns out to be an illusion",
+        "He cannot budge it at all, despite his full strength",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Bhima's strength, which has uprooted trees and broken demons, cannot move the tail even slightly — a total, humbling surprise.",
     },
     {
       prompt: "Who is the monkey revealed to be?",
-      choices: ["Hanuman, from the era of the Ramayana", "Sugriva", "A disguised rakshasa", "Vayu himself"],
-      correctIndex: 0,
+      choices: [
+        "Vayu himself",
+        "Sugriva",
+        "A disguised rakshasa",
+        "Hanuman, from the era of the Ramayana",
+      ],
+      correctIndex: 3,
       explanation:
         "The frail-seeming monkey is Hanuman, living on into this later age of the world, encountered here by pure chance.",
     },
     {
       prompt: "What do Bhima and Hanuman discover they have in common, and what does Hanuman promise?",
       choices: [
-        "Both are sons of Vayu, and Hanuman promises to ride unseen on Arjuna's chariot banner during the coming war",
+        "Both were raised in the same forest",
         "Both once served the same king; Hanuman promises to fight beside Bhima directly",
         "They share no connection, and Hanuman gives no promise",
-        "Both were raised in the same forest",
+        "Both are sons of Vayu, and Hanuman promises to ride unseen on Arjuna's chariot banner during the coming war",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Discovering they are brothers through their shared father Vayu, Hanuman promises his unseen protective presence at Kurukshetra.",
     },

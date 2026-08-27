@@ -14,18 +14,20 @@ export default {
         "It is against tradition to name children publicly",
       ],
       correctIndex: 0,
-      explanation: "The secrecy protects Krishna and Balarama from Kamsa, who is hunting this exact family line.",
+      explanation:
+        "The secrecy protects Krishna and Balarama from Kamsa, who is hunting this exact family line.",
     },
     {
       prompt: "What name does Garga give the elder boy, and why?",
       choices: [
-        "Rama, for the delight he brings to everyone around him",
-        "Arjuna, for his skill with weapons",
         "Balin, for his enormous size",
+        "Arjuna, for his skill with weapons",
+        "Rama, for the delight he brings to everyone around him",
         "Deva, for his divine radiance",
       ],
-      correctIndex: 0,
-      explanation: "Garga names the elder boy Rama, meaning one who delights all who encounter him.",
+      correctIndex: 2,
+      explanation:
+        "Garga names the elder boy Rama, meaning one who delights all who encounter him.",
     },
     {
       prompt: "What does Garga hint about the younger boy's name, Krishna?",
@@ -36,29 +38,32 @@ export default {
         "That it was chosen by Kamsa himself",
       ],
       correctIndex: 0,
-      explanation: "Garga hints at deeper significance in the name Krishna but deliberately withholds the full explanation.",
+      explanation:
+        "Garga hints at deeper significance in the name Krishna but deliberately withholds the full explanation.",
     },
     {
       prompt: "What instruction does Garga leave with Nanda?",
       choices: [
-        "To raise both boys with full ordinary love, letting their true nature unfold on its own schedule",
+        "To have them trained as warriors right away",
         "To send the boys away for their own safety",
         "To reveal their true identities immediately",
-        "To have them trained as warriors right away",
+        "To raise both boys with full ordinary love, letting their true nature unfold on its own schedule",
       ],
-      correctIndex: 0,
-      explanation: "Garga counsels ordinary, loving upbringing rather than premature revelation or special treatment.",
+      correctIndex: 3,
+      explanation:
+        "Garga counsels ordinary, loving upbringing rather than premature revelation or special treatment.",
     },
     {
       prompt: "How does the wider community come to know the two boys during their Vrindavan childhood?",
       choices: [
-        "Simply as Yashoda's sons, with no hint of anything unusual",
-        "As princes in hiding",
         "As Garga's own adopted sons",
+        "As princes in hiding",
+        "Simply as Yashoda's sons, with no hint of anything unusual",
         "As traveling performers",
       ],
-      correctIndex: 0,
-      explanation: "The boys are known to their neighbors only as ordinary sons of Yashoda, per Garga's counsel.",
+      correctIndex: 2,
+      explanation:
+        "The boys are known to their neighbors only as ordinary sons of Yashoda, per Garga's counsel.",
     },
   ],
 };

@@ -20,12 +20,12 @@ export default {
     {
       prompt: "What does Parikshit do in response to the perceived insult?",
       choices: [
-        "He drapes a dead snake around the meditating sage's neck",
         "He has the sage arrested",
+        "He drapes a dead snake around the meditating sage's neck",
         "He apologizes and leaves quietly",
         "He destroys the sage's hermitage",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "In a moment of wounded pride and exhaustion, Parikshit mocks the sage with a dead snake.",
     },
@@ -44,24 +44,24 @@ export default {
     {
       prompt: "How does Parikshit respond to learning of the curse?",
       choices: [
-        "He accepts its justice and spends his final days in reflection rather than fear or denial",
-        "He declares war on all serpents immediately",
         "He flees to a distant land to escape it",
+        "He declares war on all serpents immediately",
+        "He accepts its justice and spends his final days in reflection rather than fear or denial",
         "He demands the sage reverse the curse",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Parikshit accepts the curse's justice, renounces his throne, and spends his final week in reflection.",
     },
     {
       prompt: "How does Takshaka ultimately reach Parikshit despite the guards and precautions?",
       choices: [
-        "By hiding as a worm inside a fruit offered as a gift, bypassing defenses built for more obvious threats",
+        "The precautions actually succeed, and Takshaka never reaches him",
         "By transforming into a guard and walking in directly",
         "By tunneling underground into the tower",
-        "The precautions actually succeed, and Takshaka never reaches him",
+        "By hiding as a worm inside a fruit offered as a gift, bypassing defenses built for more obvious threats",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Takshaka hides inside an ordinary fruit, a threat too mundane for guards watching for obvious danger to catch.",
     },

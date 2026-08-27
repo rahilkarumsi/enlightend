@@ -8,13 +8,14 @@ export default {
     {
       prompt: "What does Ayodhya's court demand of Sita after Lava and Kusha are recognized as Ram's sons?",
       choices: [
-        "A public oath, once more, proving her purity",
         "That she step down as queen",
+        "A public oath, once more, proving her purity",
         "That she leave the kingdom permanently",
         "Nothing further; the matter was already settled",
       ],
-      correctIndex: 0,
-      explanation: "The court, and Ram under earlier pressure, requires Sita to prove her purity a second time.",
+      correctIndex: 1,
+      explanation:
+        "The court, and Ram under earlier pressure, requires Sita to prove her purity a second time.",
     },
     {
       prompt: "How does Sita respond to the demand?",
@@ -25,18 +26,20 @@ export default {
         "She challenges the court to a trial by combat",
       ],
       correctIndex: 0,
-      explanation: "Rather than offering a third proof, Sita asks the Earth itself to receive her back.",
+      explanation:
+        "Rather than offering a third proof, Sita asks the Earth itself to receive her back.",
     },
     {
       prompt: "What happens when Sita makes her request?",
       choices: [
-        "The ground opens and Bhoomi Devi rises to draw Sita down into the earth",
-        "The court laughs at her",
         "Ram stops her in time",
+        "The court laughs at her",
+        "The ground opens and Bhoomi Devi rises to draw Sita down into the earth",
         "Nothing happens, and she remains in the palace",
       ],
-      correctIndex: 0,
-      explanation: "The earth splits open, and Bhoomi Devi receives Sita, drawing her down before anyone can intervene.",
+      correctIndex: 2,
+      explanation:
+        "The earth splits open, and Bhoomi Devi receives Sita, drawing her down before anyone can intervene.",
     },
     {
       prompt: "How does Ram mark Sita's absence for the rest of his reign, in most tellings?",
@@ -47,18 +50,20 @@ export default {
         "He erases all record of her",
       ],
       correctIndex: 0,
-      explanation: "Ram rules the rest of his reign with a golden image of Sita standing in for her, a visible admission of the cost.",
+      explanation:
+        "Ram rules the rest of his reign with a golden image of Sita standing in for her, a visible admission of the cost.",
     },
     {
       prompt: "How does this library's own retelling handle the wide variation in how different traditions treat this ending?",
       choices: [
-        "It presents the widely carried version honestly without claiming to resolve the variation",
-        "It ignores the ending entirely",
         "It picks the happiest version only",
+        "It ignores the ending entirely",
+        "It presents the widely carried version honestly without claiming to resolve the variation",
         "It claims all versions are identical",
       ],
-      correctIndex: 0,
-      explanation: "The story is explicit that different tellings vary widely, and does not claim to settle which version is most correct.",
+      correctIndex: 2,
+      explanation:
+        "The story is explicit that different tellings vary widely, and does not claim to settle which version is most correct.",
     },
   ],
 };

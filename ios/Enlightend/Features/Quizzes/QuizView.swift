@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // Native counterpart to src/pages/Quiz.tsx: same three-phase flow
 // (intro → one question at a time with instant "check answer" reveal
@@ -8,6 +9,10 @@ import SwiftUI
 // correct/incorrect treatment — an accent wash + "Correct" tag, no red
 // for a wrong pick, just a muted "Your answer" tag — this is a
 // comprehension check, not a proctored exam.
+//
+// Choices are shuffled dynamically per attempt while mapping back
+// to canonical question indices, eliminating position bias and
+// paired with tactile haptics on selection, verification, and completion.
 struct QuizView: View {
     let storyId: String
 
@@ -19,6 +24,7 @@ struct QuizView: View {
     @State private var phase: Phase = .intro
     @State private var index = 0
     @State private var answers: [String: Int] = [:]
+    @State private var shuffleMap: [String: [Int]] = [:]
     @State private var checked = false
     @State private var submitting = false
     @State private var finalScore: Int?
@@ -60,12 +66,26 @@ struct QuizView: View {
         index = 0
         checked = false
         finalScore = nil
+        var newMap: [String: [Int]] = [:]
+        if let questions = quiz?.questions {
+            for q in questions {
+                newMap[q.id] = Array(0..<q.choices.count).shuffled()
+            }
+        }
+        shuffleMap = newMap
         phase = .question
     }
 
     private func advance(_ quiz: QuizDetail) {
         guard checked else {
             checked = true
+            let question = quiz.questions[index]
+            let isCorrect = answers[question.id] == question.correctIndex
+            if isCorrect {
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            } else {
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            }
             return
         }
         let isLast = index == quiz.questions.count - 1
@@ -83,6 +103,7 @@ struct QuizView: View {
             do {
                 let result = try await APIClient.shared.submitQuiz(storyId: quiz.storyId, answers: payload)
                 finalScore = result.score
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
                 phase = .results
             } catch {
                 loadError = true
@@ -162,6 +183,7 @@ struct QuizView: View {
         let question = quiz.questions[index]
         let selected = answers[question.id]
         let isLast = index == quiz.questions.count - 1
+        let order = shuffleMap[question.id] ?? Array(0..<question.choices.count)
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -179,29 +201,25 @@ struct QuizView: View {
                 .padding(.bottom, 20)
 
                 VStack(spacing: 10) {
-                    ForEach(Array(question.choices.enumerated()), id: \.offset) { i, choice in
+                    ForEach(order, id: \.self) { origIdx in
+                        let choice = question.choices[origIdx]
+                        let isSelected = selected == origIdx
+                        let isCorrectChoice = origIdx == question.correctIndex
                         choiceRow(
                             choice: choice,
-                            isSelected: selected == i,
-                            isCorrectChoice: i == question.correctIndex,
+                            isSelected: isSelected,
+                            isCorrectChoice: isCorrectChoice,
                             checked: checked
                         ) {
                             guard !checked else { return }
-                            answers[question.id] = i
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            answers[question.id] = origIdx
                         }
                     }
                 }
 
                 if checked {
-                    Text(question.explanation)
-                        .font(LibraryPalette.Font.frauncesMediumItalic(13.5))
-                        .lineSpacing(5)
-                        .foregroundStyle(LibraryPalette.textSecondary)
-                        .padding(.leading, 12)
-                        .overlay(alignment: .leading) {
-                            Rectangle().fill(LibraryPalette.hairlineStrong).frame(width: 2)
-                        }
-                        .padding(.top, 18)
+                    dharmicInsightCard(explanation: question.explanation, quiz: quiz)
                 }
 
                 Button { advance(quiz) } label: {
@@ -343,15 +361,17 @@ struct QuizView: View {
 
     private func reviewItem(_ q: QuizQuestion, index: Int) -> some View {
         let yourIndex = answers[q.id]
+        let order = shuffleMap[q.id] ?? Array(0..<q.choices.count)
         return VStack(alignment: .leading, spacing: 10) {
             Text("\(index + 1). \(q.prompt)")
                 .font(LibraryPalette.Font.frauncesMedium(15))
                 .foregroundStyle(LibraryPalette.textPrimary)
 
             VStack(spacing: 8) {
-                ForEach(Array(q.choices.enumerated()), id: \.offset) { i, choice in
-                    let isCorrect = i == q.correctIndex
-                    let isYours = i == yourIndex
+                ForEach(order, id: \.self) { origIdx in
+                    let choice = q.choices[origIdx]
+                    let isCorrect = origIdx == q.correctIndex
+                    let isYours = origIdx == yourIndex
                     HStack(spacing: 10) {
                         Text(choice)
                             .font(LibraryPalette.Font.interRegular(13.5))
@@ -378,21 +398,43 @@ struct QuizView: View {
                 }
             }
 
-            Text(q.explanation)
-                .font(LibraryPalette.Font.frauncesMediumItalic(13))
-                .lineSpacing(4)
-                .foregroundStyle(LibraryPalette.textSecondary)
-                .padding(.leading, 12)
-                .overlay(alignment: .leading) {
-                    Rectangle().fill(LibraryPalette.hairlineStrong).frame(width: 2)
-                }
+            dharmicInsightCard(explanation: q.explanation, quiz: quiz)
         }
+    }
+
+    private func dharmicInsightCard(explanation: String, quiz: QuizDetail) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Circle()
+                    .fill(LibraryPalette.accent)
+                    .frame(width: 6, height: 6)
+                Text("DHARMIC INSIGHT")
+                    .font(LibraryPalette.Font.interSemiBold(10))
+                    .tracking(1.0)
+                    .foregroundStyle(LibraryPalette.accent)
+                Spacer()
+                Text(quiz.sourceAttribution)
+                    .font(LibraryPalette.Font.interRegular(10.5))
+                    .foregroundStyle(LibraryPalette.textMuted)
+                    .lineLimit(1)
+            }
+
+            Text(explanation)
+                .font(LibraryPalette.Font.frauncesMediumItalic(13.5))
+                .lineSpacing(5)
+                .foregroundStyle(LibraryPalette.textPrimary)
+        }
+        .padding(14)
+        .background(LibraryPalette.bgCardRaised)
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(LibraryPalette.hairline, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.top, 4)
     }
 
     private func reflection(score: Int, total: Int) -> String {
         let ratio = total > 0 ? Double(score) / Double(total) : 0
         if ratio == 1 { return "You have carried every part of this story with you." }
-        if ratio >= 0.6 { return "You know this story well — a detail or two is worth another look." }
+        if ratio >= 0.6 { return "You know this story well, though a detail or two is worth another look." }
         return "Worth reading again. The story has more to give."
     }
 

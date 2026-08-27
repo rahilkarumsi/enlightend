@@ -6,11 +6,24 @@ import ChatWidget from "./components/ChatWidget";
 import AppTour from "./components/AppTour";
 import { hasCompletedTour } from "./components/tourUtils";
 import EngagementFlame from "./components/EngagementFlame";
+import SearchModal from "./components/SearchModal";
 
 function App() {
   const { user } = useAuth();
   const [showTour, setShowTour] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
   const [flameIntensity, setFlameIntensity] = useState(0);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setShowSearch((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     if (user && !hasCompletedTour()) {
@@ -80,16 +93,57 @@ function App() {
               </>
             )}
           </NavLink>
+          <NavLink to="/journal" viewTransition>
+            {({ isActive }) => (
+              <>
+                Journal
+                {isActive && (
+                  <span
+                    className="app-nav-mark"
+                    style={{ viewTransitionName: "nav-indicator" }}
+                  />
+                )}
+              </>
+            )}
+          </NavLink>
+          <NavLink to="/sadhana" viewTransition>
+            {({ isActive }) => (
+              <>
+                Sadhana
+                {isActive && (
+                  <span
+                    className="app-nav-mark"
+                    style={{ viewTransitionName: "nav-indicator" }}
+                  />
+                )}
+              </>
+            )}
+          </NavLink>
         </span>
-        <NavLink to="/profile" viewTransition className="app-nav-account" aria-label="Profile">
-          <span className="app-nav-account-avatar" aria-hidden="true">
-            {user?.avatar}
-          </span>
-        </NavLink>
+        <div className="app-nav-right">
+          <button
+            type="button"
+            className="app-nav-search-btn"
+            onClick={() => setShowSearch(true)}
+            aria-label="Search catalog (⌘K)"
+            title="Search catalog (⌘K)"
+          >
+            <span className="app-nav-search-icon" aria-hidden="true">
+              🔍
+            </span>
+            <span className="app-nav-search-kbd">⌘K</span>
+          </button>
+          <NavLink to="/profile" viewTransition className="app-nav-account" aria-label="Profile">
+            <span className="app-nav-account-avatar" aria-hidden="true">
+              {user?.avatar}
+            </span>
+          </NavLink>
+        </div>
       </nav>
       <Outlet />
       <ChatWidget />
       {showTour && <AppTour onComplete={handleTourComplete} />}
+      <SearchModal isOpen={showSearch} onClose={() => setShowSearch(false)} />
     </>
   );
 }

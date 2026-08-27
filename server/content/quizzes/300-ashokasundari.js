@@ -7,13 +7,14 @@ export default {
     {
       prompt: "What prompted Parvati's wish that led to Ashokasundari's birth?",
       choices: [
-        "A quarrel with Shiva",
-        "A demon's threat to Kailasha",
         "Loneliness during Shiva's long, frequent absorption in meditation",
+        "A demon's threat to Kailasha",
+        "A quarrel with Shiva",
         "A promise made to Vishwakarma",
       ],
-      correctIndex: 2,
-      explanation: "Parvati's genuine loneliness during Shiva's meditative absorption is named directly as her reason for the wish.",
+      correctIndex: 0,
+      explanation:
+        "Parvati's genuine loneliness during Shiva's meditative absorption is named directly as her reason for the wish.",
     },
     {
       prompt: "Where did Shiva take Parvati to grant her wish?",
@@ -24,7 +25,8 @@ export default {
         "To Nandanavana, Indra's celestial garden, home of the wish-fulfilling Kalpavriksha tree",
       ],
       correctIndex: 3,
-      explanation: "The Kalpavriksha in Indra's garden was the source through which Ashokasundari was born.",
+      explanation:
+        "The Kalpavriksha in Indra's garden was the source through which Ashokasundari was born.",
     },
     {
       prompt: "What does the name Ashokasundari mean?",
@@ -35,7 +37,8 @@ export default {
         "\"The keeper of secrets\"",
       ],
       correctIndex: 1,
-      explanation: "Her name combines a-shoka (sorrow-less) with sundari (beautiful), reflecting the purpose of her birth.",
+      explanation:
+        "Her name combines a-shoka (sorrow-less) with sundari (beautiful), reflecting the purpose of her birth.",
     },
     {
       prompt: "How does this story handle the later, less consistently attested episodes of Ashokasundari's life, such as a demon's pursuit of her?",
@@ -46,7 +49,8 @@ export default {
         "It declines to narrate them as settled fact, naming the inconsistency across sources honestly",
       ],
       correctIndex: 3,
-      explanation: "The story explicitly flags these later threads as thin and inconsistently attested rather than inventing a confident account.",
+      explanation:
+        "The story explicitly flags these later threads as thin and inconsistently attested rather than inventing a confident account.",
     },
     {
       prompt: "How does this story characterize Ashokasundari's overall place in the wider tradition?",
@@ -57,7 +61,8 @@ export default {
         "As a genuinely minor and thinly attested figure compared to her brothers Ganesha and Kartikeya",
       ],
       correctIndex: 3,
-      explanation: "The story is explicit that Ashokasundari is remembered far less widely than her siblings or the major goddesses.",
+      explanation:
+        "The story is explicit that Ashokasundari is remembered far less widely than her siblings or the major goddesses.",
     },
   ],
 };

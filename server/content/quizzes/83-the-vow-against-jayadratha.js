@@ -20,24 +20,24 @@ export default {
     {
       prompt: "How does Duryodhana respond strategically to the vow?",
       choices: [
-        "He surrounds Jayadratha with his strongest commanders to shield him until sunset",
+        "He retreats his entire army for the day",
         "He offers to hand Jayadratha over immediately",
         "He challenges Arjuna to single combat instead",
-        "He retreats his entire army for the day",
+        "He surrounds Jayadratha with his strongest commanders to shield him until sunset",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Duryodhana builds a defensive wall of commanders around Jayadratha, aiming to outlast the day rather than defeat Arjuna outright.",
     },
     {
       prompt: "What does Krishna do as the sun begins to set with Jayadratha still shielded?",
       choices: [
-        "He uses his Sudarshana Chakra to cover the sun, creating the illusion of sunset",
-        "He commands the real sun to stop moving",
         "He orders Arjuna to break his vow",
+        "He commands the real sun to stop moving",
+        "He uses his Sudarshana Chakra to cover the sun, creating the illusion of sunset",
         "He personally attacks Jayadratha's guards",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Krishna covers the sun with his discus, making it appear that sunset has arrived and Arjuna's vow has already failed.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "How does the story's significance describe Krishna's use of illusion here?",
       choices: [
-        "As intelligence answering an obstacle that intelligence itself created, not as cheating",
         "As a betrayal of Arjuna's trust",
+        "As intelligence answering an obstacle that intelligence itself created, not as cheating",
         "As an unfair trick condemned by the narrative",
         "As proof Krishna doubted Arjuna's ability",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The tradition frames Krishna's illusion as a fitting answer to Duryodhana's strategy, which itself relied on manipulating expectations about the day's end.",
     },

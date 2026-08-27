@@ -20,24 +20,24 @@ export default {
     {
       prompt: "How does the story portray Menaka's feelings about her assignment?",
       choices: [
-        "Reluctant, aware of the real risk to herself in interrupting a powerful sage",
-        "Eager and entirely willing",
         "Indifferent, since she has no choice either way",
+        "Eager and entirely willing",
+        "Reluctant, aware of the real risk to herself in interrupting a powerful sage",
         "Angry at Vishwamitra personally",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Menaka goes with real reluctance, understanding both the risk to herself and that she has little real freedom to refuse Indra's command.",
     },
     {
       prompt: "How much time does Vishwamitra lose with Menaka, and how does he react to realizing it?",
       choices: [
-        "Years pass unnoticed; his fury falls on himself rather than on Menaka",
+        "He never fully realizes how much time passed",
         "Only a single day passes, and he is unbothered",
         "Decades pass, and he blames Menaka entirely",
-        "He never fully realizes how much time passed",
+        "Years pass unnoticed; his fury falls on himself rather than on Menaka",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Years pass while Vishwamitra is lost in Menaka's company, and when he realizes it, his shame and fury are directed at his own failed discipline.",
     },
