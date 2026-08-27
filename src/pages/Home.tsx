@@ -72,13 +72,13 @@ export default function Home() {
     [stories],
   );
 
-  const todaysFestival = useMemo(() => {
+  const todaysFestival = (() => {
     const fest = getTodayFestival();
     if (!fest || !stories) return null;
     const story = stories.find((s) => s.id === fest.storyId);
     if (!story || story.contentStatus === "planned") return null;
     return { ...fest, story };
-  }, [stories]);
+  })();
 
   if (error)
     return (
