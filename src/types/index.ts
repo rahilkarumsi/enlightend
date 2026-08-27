@@ -91,7 +91,6 @@ export interface Character {
   dharma: string;
   bio: string;
   relations?: CharacterRelation[];
-  relatedCharacterIds?: string[];
 }
 
 export interface StoryDetail extends Story {

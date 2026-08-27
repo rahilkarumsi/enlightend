@@ -4,6 +4,8 @@ import { api } from "../api";
 import type { CharacterDetail, RelatedCharacter } from "../types";
 import { markStoryTransition } from "../storyTransition";
 import LineageConstellation from "../components/LineageConstellation";
+import ScripturalConcordanceCard from "../components/ScripturalConcordanceCard";
+import { getConcordanceForCharacter } from "../concordance";
 
 const KIND_ORDER: { key: string; title: string }[] = [
   { key: "family", title: "Family" },
@@ -41,6 +43,11 @@ export default function CharacterPage() {
     api.character(characterId).then(setCharacter).catch(() => setError(true));
     window.scrollTo(0, 0);
   }, [characterId]);
+
+  const concordanceThreads = useMemo(
+    () => (character ? getConcordanceForCharacter(character.id) : []),
+    [character],
+  );
 
   if (error)
     return (
@@ -187,6 +194,20 @@ export default function CharacterPage() {
               ))}
             </div>
           )}
+        </section>
+      )}
+
+      {concordanceThreads.length > 0 && (
+        <section className="concordance-section" style={{ marginTop: "2rem" }}>
+          <h2 className="section-heading">Scriptural Concordance & Lineage</h2>
+          <div className="concordance-list">
+            {concordanceThreads.map((thread) => (
+              <ScripturalConcordanceCard
+                key={thread.id}
+                thread={thread}
+              />
+            ))}
+          </div>
         </section>
       )}
     </div>

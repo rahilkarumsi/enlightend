@@ -85,6 +85,11 @@ struct CharacterDetailView: View {
                 if !character.stories.isEmpty {
                     appearancesSection(character).padding(.top, 30)
                 }
+
+                let concordanceThreads = ConcordanceThread.forCharacter(id: character.id)
+                if !concordanceThreads.isEmpty {
+                    concordanceSection(concordanceThreads).padding(.top, 30)
+                }
             }
             .padding(.top, 8)
             .padding(.horizontal, 20)
@@ -318,6 +323,15 @@ struct CharacterDetailView: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(LibraryPalette.hairline, lineWidth: 1))
+        }
+    }
+
+    private func concordanceSection(_ threads: [ConcordanceThread]) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            sectionLabel("Scriptural Concordance")
+            ForEach(threads) { thread in
+                ConcordanceThreadView(thread: thread)
+            }
         }
     }
 

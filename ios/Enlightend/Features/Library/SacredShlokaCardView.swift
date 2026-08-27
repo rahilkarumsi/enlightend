@@ -7,6 +7,7 @@ public struct SacredShlokaCardView: View {
 
     @State private var isPlaying = false
     @State private var showPadaChedha = false
+    @State private var showShareSheet = false
     @State private var speechSynthesizer = AVSpeechSynthesizer()
 
     public init(shloka: SacredShloka) {
@@ -32,26 +33,43 @@ public struct SacredShlokaCardView: View {
 
                 Spacer()
 
-                Button {
-                    toggleChant()
-                } label: {
-                    HStack(spacing: 5) {
-                        Image(systemName: isPlaying ? "stop.fill" : "play.fill")
-                            .font(.system(size: 9))
-                        Text(isPlaying ? "Chanting…" : "Listen")
-                            .font(LibraryPalette.Font.interSemiBold(11))
+                HStack(spacing: 8) {
+                    Button {
+                        showShareSheet = true
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 11))
+                            .foregroundStyle(LibraryPalette.accent)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 6)
+                            .background(LibraryPalette.bgCardRaised)
+                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(LibraryPalette.hairlineStrong, lineWidth: 1))
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
-                    .foregroundStyle(isPlaying ? LibraryPalette.accentTextOn : LibraryPalette.accent)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(isPlaying ? LibraryPalette.accent : LibraryPalette.accent.opacity(0.12))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(LibraryPalette.accent.opacity(0.4), lineWidth: 1)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Share sacred verse card")
+
+                    Button {
+                        toggleChant()
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: isPlaying ? "stop.fill" : "play.fill")
+                                .font(.system(size: 9))
+                            Text(isPlaying ? "Chanting…" : "Listen")
+                                .font(LibraryPalette.Font.interSemiBold(11))
+                        }
+                        .foregroundStyle(isPlaying ? LibraryPalette.accentTextOn : LibraryPalette.accent)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(isPlaying ? LibraryPalette.accent : LibraryPalette.accent.opacity(0.12))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(LibraryPalette.accent.opacity(0.4), lineWidth: 1)
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
 
             Text(shloka.title)
@@ -142,6 +160,19 @@ public struct SacredShlokaCardView: View {
                 .stroke(LibraryPalette.hairlineStrong, lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 14))
+        .sheet(isPresented: $showShareSheet) {
+            ShareContemplationSheet(
+                data: ContemplationCardData(
+                    title: shloka.title,
+                    source: shloka.source,
+                    devanagari: shloka.devanagari,
+                    iast: shloka.iast,
+                    quote: shloka.translation
+                )
+            )
+            .presentationDetents([.fraction(0.85), .large])
+            .presentationDragIndicator(.visible)
+        }
         .onDisappear {
             stopChant()
         }
