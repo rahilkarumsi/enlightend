@@ -7,9 +7,15 @@ export default {
   questions: [
     {
       prompt: "What form does Trinavarta take?",
-      choices: ["A violent whirlwind", "A giant bird", "A river serpent", "An ordinary traveler"],
+      choices: [
+        "A violent whirlwind",
+        "A giant bird",
+        "A river serpent",
+        "An ordinary traveler",
+      ],
       correctIndex: 0,
-      explanation: "Trinavarta descends as a dust-choked storm, using its own chaos as cover.",
+      explanation:
+        "Trinavarta descends as a dust-choked storm, using its own chaos as cover.",
     },
     {
       prompt: "What does Trinavarta do using the storm's cover?",
@@ -20,40 +26,44 @@ export default {
         "Kidnaps Yashoda instead",
       ],
       correctIndex: 0,
-      explanation: "The whirlwind's chaos hides the abduction of Krishna from the household below.",
+      explanation:
+        "The whirlwind's chaos hides the abduction of Krishna from the household below.",
     },
     {
       prompt: "How does Krishna cause Trinavarta's fall?",
       choices: [
-        "By becoming impossibly heavy, more than the demon can continue carrying",
         "By biting the demon",
+        "By becoming impossibly heavy, more than the demon can continue carrying",
         "By calling for Balarama's help",
         "By transforming into a larger creature",
       ],
-      correctIndex: 0,
-      explanation: "Krishna's divine weight overwhelms the demon's power to sustain flight.",
+      correctIndex: 1,
+      explanation:
+        "Krishna's divine weight overwhelms the demon's power to sustain flight.",
     },
     {
       prompt: "Where is Krishna found after Trinavarta crashes?",
       choices: [
-        "Sitting calmly atop the demon's own fallen body, unharmed",
         "Nowhere; he has to be searched for",
+        "Sitting calmly atop the demon's own fallen body, unharmed",
         "Crying and injured",
         "Being carried by Balarama",
       ],
-      correctIndex: 0,
-      explanation: "Krishna is found completely unharmed, seated on the very demon who tried to abduct him.",
+      correctIndex: 1,
+      explanation:
+        "Krishna is found completely unharmed, seated on the very demon who tried to abduct him.",
     },
     {
       prompt: "What recurring image does this story share with 'Bakasura the Crane'?",
       choices: [
-        "Divine nature surfacing through simple, immovable presence rather than active resistance",
         "Krishna using a weapon to defeat the threat",
+        "Divine nature surfacing through simple, immovable presence rather than active resistance",
         "Balarama intervening to save Krishna",
         "The demon being spared and forgiven",
       ],
-      correctIndex: 0,
-      explanation: "Both stories show Krishna's power surfacing as presence itself rather than any active weapon or force.",
+      correctIndex: 1,
+      explanation:
+        "Both stories show Krishna's power surfacing as presence itself rather than any active weapon or force.",
     },
   ],
 };

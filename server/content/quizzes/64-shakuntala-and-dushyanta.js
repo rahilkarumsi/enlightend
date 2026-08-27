@@ -32,36 +32,36 @@ export default {
     {
       prompt: "Why does Durvasa curse Shakuntala to be forgotten by her husband?",
       choices: [
-        "She was too absorbed in thoughts of Dushyanta to notice and properly greet the arriving sage",
+        "She broke a vow she had made to Kanva",
         "She refused to marry Dushyanta",
         "She insulted Durvasa directly",
-        "She broke a vow she had made to Kanva",
+        "She was too absorbed in thoughts of Dushyanta to notice and properly greet the arriving sage",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Shakuntala's inattention to the arriving Durvasa, though unintentional, was read as a breach of hospitality serious enough to provoke his curse.",
     },
     {
       prompt: "What is the one exception Durvasa allows to his curse?",
       choices: [
-        "If Shakuntala can produce a token the king gave her, his memory will return instantly",
+        "The curse only applies if Dushyanta sees her in person",
         "The curse will lift automatically after one year",
         "Only Kanva can undo the curse",
-        "The curse only applies if Dushyanta sees her in person",
+        "If Shakuntala can produce a token the king gave her, his memory will return instantly",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Durvasa allows that presenting Dushyanta's ring would restore his memory instantly — the exception the rest of the story turns on.",
     },
     {
       prompt: "How is Dushyanta's memory eventually restored, and what does their son become known for?",
       choices: [
-        "A fisherman finds the lost ring inside a fish; their son Bharata becomes the namesake of the land and dynasty",
         "Kanva personally confronts Dushyanta at court",
+        "A fisherman finds the lost ring inside a fish; their son Bharata becomes the namesake of the land and dynasty",
         "Shakuntala finds a second ring to replace the lost one",
         "Their son grows up and demands his father's recognition through combat",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The ring resurfaces inside a fish and restores Dushyanta's memory; their son Bharata becomes namesake for the land and the Bharata dynasty this library's stories are set within.",
     },

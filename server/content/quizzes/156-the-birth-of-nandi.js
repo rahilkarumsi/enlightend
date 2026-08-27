@@ -8,57 +8,62 @@ export default {
     {
       prompt: "What choice does Shilada make when offered a son by Indra?",
       choices: [
-        "An extraordinary son destined to die young, over an ordinary son with a full lifespan",
-        "Two ordinary sons instead of one",
         "A daughter instead of a son",
+        "Two ordinary sons instead of one",
+        "An extraordinary son destined to die young, over an ordinary son with a full lifespan",
         "He refuses the offer entirely",
       ],
-      correctIndex: 0,
-      explanation: "Shilada values greatness of character over length of days, choosing the boon that produces Nandi.",
+      correctIndex: 2,
+      explanation:
+        "Shilada values greatness of character over length of days, choosing the boon that produces Nandi.",
     },
     {
       prompt: "How does Shilada learn of Nandi's fate, and when?",
       choices: [
-        "From visiting ascetics, once he has already come to love the boy deeply",
+        "He never learns of it",
         "He knew from the very beginning",
         "Nandi tells him directly",
-        "He never learns of it",
+        "From visiting ascetics, once he has already come to love the boy deeply",
       ],
-      correctIndex: 0,
-      explanation: "The grief arrives only once Nandi is genuinely loved and known, sharpening the cost of the original choice.",
+      correctIndex: 3,
+      explanation:
+        "The grief arrives only once Nandi is genuinely loved and known, sharpening the cost of the original choice.",
     },
     {
       prompt: "How does Nandi respond to learning of his own approaching death?",
       choices: [
-        "He undertakes intense devotion to Shiva rather than despair",
+        "He becomes angry at Indra",
         "He tries to flee his fate",
         "He begs his father to undo the boon",
-        "He becomes angry at Indra",
+        "He undertakes intense devotion to Shiva rather than despair",
       ],
-      correctIndex: 0,
-      explanation: "Nandi meets his death with worship rather than fear, trusting the outcome to grace.",
+      correctIndex: 3,
+      explanation:
+        "Nandi meets his death with worship rather than fear, trusting the outcome to grace.",
     },
     {
       prompt: "What does Shiva grant Nandi at the close of his eighth year?",
       choices: [
-        "Immortality, the form of a bull, and the role of Shiva's eternal companion and gatekeeper",
+        "Nothing; the boon's terms are upheld exactly",
         "A longer, but still mortal, life",
         "Rebirth as a powerful king",
-        "Nothing; the boon's terms are upheld exactly",
+        "Immortality, the form of a bull, and the role of Shiva's eternal companion and gatekeeper",
       ],
-      correctIndex: 0,
-      explanation: "Moved by Nandi's total devotion, Shiva transforms him entirely beyond the original boon's terms.",
+      correctIndex: 3,
+      explanation:
+        "Moved by Nandi's total devotion, Shiva transforms him entirely beyond the original boon's terms.",
     },
     {
       prompt: "What does the story say actually moved Shiva to intervene?",
       choices: [
-        "The complete absence of fear, replaced by worship for its own sake",
+        "Indra's own intervention",
         "Shilada's pleading",
         "A rule requiring Shiva to save any devotee",
-        "Indra's own intervention",
+        "The complete absence of fear, replaced by worship for its own sake",
       ],
-      correctIndex: 0,
-      explanation: "It is Nandi's fearless devotion itself, not a plea for rescue, that the story credits for his transformation.",
+      correctIndex: 3,
+      explanation:
+        "It is Nandi's fearless devotion itself, not a plea for rescue, that the story credits for his transformation.",
     },
   ],
 };

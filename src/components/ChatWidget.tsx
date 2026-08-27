@@ -101,7 +101,7 @@ export default function ChatWidget() {
               <div className="chat-empty">
                 <p>
                   Ask about a story, a character, or where to start. This
-                  won't remember what you've read — just what you type here.
+                  will not remember what you have read, only what you type here.
                 </p>
                 <div className="chat-prompts">
                   {PROMPTS.map((p) => (

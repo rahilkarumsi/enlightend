@@ -8,36 +8,36 @@ export default {
     {
       prompt: "What does Krishna ask for on the Pandavas' behalf, despite their legal claim to the full kingdom?",
       choices: [
-        "Just five villages, enough for each brother to have a small place of his own",
         "The entire kingdom, with no compromise",
+        "Just five villages, enough for each brother to have a small place of his own",
         "Only an apology from Duryodhana",
         "A year's delay before deciding anything",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Krishna offers to settle for just five villages — a strikingly generous concession — purely to avoid a war.",
     },
     {
       prompt: "What warning does Vidura give Krishna before the embassy?",
       choices: [
-        "That Duryodhana has gathered allies specifically to seize or kill him once the mission fails",
-        "That the Pandavas no longer want peace",
         "That Bhishma has turned against the Pandavas",
+        "That the Pandavas no longer want peace",
+        "That Duryodhana has gathered allies specifically to seize or kill him once the mission fails",
         "That the journey itself is too dangerous to attempt",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Vidura warns Krishna directly that the peace mission is regarded by the court as a trap, and that Krishna's safety is at real risk.",
     },
     {
       prompt: "How does Duryodhana respond to Krishna's offer of five villages?",
       choices: [
-        "He refuses to yield land enough to cover the point of a needle",
-        "He accepts immediately",
         "He asks for more time to consider",
+        "He accepts immediately",
+        "He refuses to yield land enough to cover the point of a needle",
         "He offers ten villages instead as a counter-proposal",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Duryodhana's refusal is total and famously phrased — not even enough land to cover a needle's point.",
     },

@@ -14,7 +14,8 @@ export default {
         "Saraswati in disguise",
       ],
       correctIndex: 0,
-      explanation: "Kamala is Lakshmi, folded into the Mahavidya group as its tenth and final member.",
+      explanation:
+        "Kamala is Lakshmi, folded into the Mahavidya group as its tenth and final member.",
     },
     {
       prompt: "How is Kamala's iconography typically shown?",
@@ -25,7 +26,8 @@ export default {
         "As a fierce warrior on a battlefield",
       ],
       correctIndex: 0,
-      explanation: "Her iconography matches Lakshmi's own conventional, auspicious imagery.",
+      explanation:
+        "Her iconography matches Lakshmi's own conventional, auspicious imagery.",
     },
     {
       prompt: "Why does Kamala complete the Mahavidya sequence rather than open it?",
@@ -36,7 +38,8 @@ export default {
         "She is considered less important than the others",
       ],
       correctIndex: 0,
-      explanation: "Her placement as the completing rather than opening member reflects deliberate structure in the sequence.",
+      explanation:
+        "Her placement as the completing rather than opening member reflects deliberate structure in the sequence.",
     },
     {
       prompt: "What is the tradition's central claim about all ten Mahavidyas together?",
@@ -47,18 +50,20 @@ export default {
         "The ten Mahavidyas are in constant conflict with each other",
       ],
       correctIndex: 0,
-      explanation: "The tradition insists all ten are unified expressions of one underlying divine feminine power.",
+      explanation:
+        "The tradition insists all ten are unified expressions of one underlying divine feminine power.",
     },
     {
       prompt: "What does the story say about worshipping only Kamala while avoiding the other Mahavidyas?",
       choices: [
-        "It means understanding only one small face of a much larger, more demanding totality",
+        "It has no effect on a devotee's spiritual practice either way",
         "It is the ideal and most complete form of worship",
         "It is forbidden entirely",
-        "It has no effect on a devotee's spiritual practice either way",
+        "It means understanding only one small face of a much larger, more demanding totality",
       ],
-      correctIndex: 0,
-      explanation: "The story argues comfort sought in isolation from the other nine wisdoms is an incomplete devotion.",
+      correctIndex: 3,
+      explanation:
+        "The story argues comfort sought in isolation from the other nine wisdoms is an incomplete devotion.",
     },
   ],
 };

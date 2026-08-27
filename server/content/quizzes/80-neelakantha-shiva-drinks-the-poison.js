@@ -32,36 +32,36 @@ export default {
     {
       prompt: "What does Shiva do when the gods bring him the crisis?",
       choices: [
-        "He gathers the poison in his hands and swallows it himself, without negotiation",
         "He commands the poison to dissolve using his power",
+        "He gathers the poison in his hands and swallows it himself, without negotiation",
         "He asks Vishnu to handle the poison instead",
         "He seals the poison inside a container underground",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Shiva drinks the poison directly, absorbing what would have destroyed creation, without asking anything in return.",
     },
     {
       prompt: "How does Parvati prevent the poison from harming Shiva further?",
       choices: [
-        "She holds his throat, stopping the poison there before it can reach his heart",
+        "She commands the poison to reverse itself",
         "She gives him an antidote to drink afterward",
         "She takes half the poison into her own body",
-        "She commands the poison to reverse itself",
+        "She holds his throat, stopping the poison there before it can reach his heart",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Parvati clutches Shiva's throat, holding the poison fixed there rather than letting it travel further into his body.",
     },
     {
       prompt: "What lasting mark does this event leave on Shiva, and what name does it give him?",
       choices: [
-        "A permanently blue throat, giving him the name Neelakantha, \"the blue-throated one\"",
-        "A scar on his chest, giving him a new weapon",
         "White hair, giving him the name \"the ancient one\"",
+        "A scar on his chest, giving him a new weapon",
+        "A permanently blue throat, giving him the name Neelakantha, \"the blue-throated one\"",
         "No lasting mark; the poison leaves no trace",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "The trapped poison permanently colors Shiva's throat blue, giving him the beloved name Neelakantha.",
     },

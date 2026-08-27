@@ -8,57 +8,62 @@ export default {
     {
       prompt: "What does Uttanka's teacher's wife ask him to bring as a parting gift?",
       choices: [
-        "Queen Madayanti's jeweled earrings",
+        "A sacred text",
         "A bag of gold coins",
         "A rare flower",
-        "A sacred text",
+        "Queen Madayanti's jeweled earrings",
       ],
-      correctIndex: 0,
-      explanation: "She names a specific, difficult gift — the queen's own earrings — rather than any ordinary tribute.",
+      correctIndex: 3,
+      explanation:
+        "She names a specific, difficult gift — the queen's own earrings — rather than any ordinary tribute.",
     },
     {
       prompt: "Who steals the earrings from Uttanka on his return journey?",
       choices: [
-        "Takshaka, king of the serpents",
         "A group of bandits",
+        "Takshaka, king of the serpents",
         "King Pausya himself",
         "Another student of his teacher",
       ],
-      correctIndex: 0,
-      explanation: "Takshaka, warned about in advance by the queen, ambushes and steals the earrings.",
+      correctIndex: 1,
+      explanation:
+        "Takshaka, warned about in advance by the queen, ambushes and steals the earrings.",
     },
     {
       prompt: "What does Uttanka do after the theft?",
       choices: [
-        "He pursues Takshaka directly into the serpent underworld rather than accept the loss",
+        "He reports the theft to the king",
         "He returns home and apologizes for failing",
         "He gives up and finds a different gift",
-        "He reports the theft to the king",
+        "He pursues Takshaka directly into the serpent underworld rather than accept the loss",
       ],
-      correctIndex: 0,
-      explanation: "Uttanka's devotion to his obligation drives him to follow the theft into Naga-loka itself.",
+      correctIndex: 3,
+      explanation:
+        "Uttanka's devotion to his obligation drives him to follow the theft into Naga-loka itself.",
     },
     {
       prompt: "How does Uttanka ultimately recover the earrings?",
       choices: [
-        "Through persistence, praise, and help from Indra, despite the serpents' hostility",
+        "The earrings are simply returned to him without effort",
         "By fighting and defeating the entire serpent kingdom",
         "By bribing Takshaka",
-        "The earrings are simply returned to him without effort",
+        "Through persistence, praise, and help from Indra, despite the serpents' hostility",
       ],
-      correctIndex: 0,
-      explanation: "His determination and composed hymns, along with divine aid, win him the earrings back.",
+      correctIndex: 3,
+      explanation:
+        "His determination and composed hymns, along with divine aid, win him the earrings back.",
     },
     {
       prompt: "What lasting consequence does this episode have?",
       choices: [
-        "Uttanka's grudge against the serpent race later drives him to incite Janamejaya's snake sacrifice",
-        "Uttanka becomes a serpent himself",
         "He is banned from ever teaching",
+        "Uttanka becomes a serpent himself",
+        "Uttanka's grudge against the serpent race later drives him to incite Janamejaya's snake sacrifice",
         "The earrings are lost forever despite his efforts",
       ],
-      correctIndex: 0,
-      explanation: "This early theft plants the grievance this library has already told erupting into a much larger consequence.",
+      correctIndex: 2,
+      explanation:
+        "This early theft plants the grievance this library has already told erupting into a much larger consequence.",
     },
   ],
 };

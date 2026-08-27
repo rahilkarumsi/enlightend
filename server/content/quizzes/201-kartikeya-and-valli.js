@@ -8,24 +8,26 @@ export default {
     {
       prompt: "Who is Valli, and how is she raised?",
       choices: [
-        "A hunter chieftain's daughter, raised among practical hardship rather than courtly comfort",
-        "A princess raised in a palace",
         "A goddess born fully formed",
+        "A princess raised in a palace",
+        "A hunter chieftain's daughter, raised among practical hardship rather than courtly comfort",
         "An orphan raised by sages",
       ],
-      correctIndex: 0,
-      explanation: "Valli grows up among the hill-dwelling Vedar community, skilled in guarding crops from animals.",
+      correctIndex: 2,
+      explanation:
+        "Valli grows up among the hill-dwelling Vedar community, skilled in guarding crops from animals.",
     },
     {
       prompt: "What draws Kartikeya to Valli?",
       choices: [
-        "Her character and devotion, despite the vast difference in their stations",
+        "Her wealth",
         "Her royal lineage",
         "A prophecy naming her his destined bride",
-        "Her wealth",
+        "Her character and devotion, despite the vast difference in their stations",
       ],
-      correctIndex: 0,
-      explanation: "Kartikeya values Valli's demonstrated character over any status she might otherwise offer.",
+      correctIndex: 3,
+      explanation:
+        "Kartikeya values Valli's demonstrated character over any status she might otherwise offer.",
     },
     {
       prompt: "How does Valli initially respond to Kartikeya's approach?",
@@ -36,7 +38,8 @@ export default {
         "By fleeing entirely",
       ],
       correctIndex: 0,
-      explanation: "Valli's practical wariness means Kartikeya must earn her trust rather than assume it.",
+      explanation:
+        "Valli's practical wariness means Kartikeya must earn her trust rather than assume it.",
     },
     {
       prompt: "What scheme does Kartikeya use, with Ganesha's help, to win her trust?",
@@ -47,18 +50,20 @@ export default {
         "Kartikeya reveals his true form immediately",
       ],
       correctIndex: 0,
-      explanation: "The staged crisis lets Kartikeya offer protection, earning the trust his direct approach had failed to win.",
+      explanation:
+        "The staged crisis lets Kartikeya offer protection, earning the trust his direct approach had failed to win.",
     },
     {
       prompt: "How is Valli honored across the wider southern tradition?",
       choices: [
-        "As Kartikeya's beloved second consort alongside Devasena, worshipped together with him",
         "As a minor, rarely mentioned figure",
+        "As Kartikeya's beloved second consort alongside Devasena, worshipped together with him",
         "As a rival to Devasena rather than a co-consort",
         "As solely a regional folk figure with no temple worship",
       ],
-      correctIndex: 0,
-      explanation: "Valli holds a prominent place in Tamil Skanda worship, honored alongside Kartikeya in temples.",
+      correctIndex: 1,
+      explanation:
+        "Valli holds a prominent place in Tamil Skanda worship, honored alongside Kartikeya in temples.",
     },
   ],
 };

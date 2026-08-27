@@ -8,12 +8,12 @@ export default {
     {
       prompt: "Why does Agni ask Krishna and Arjuna to help him burn the Khandava forest?",
       choices: [
-        "He is weakened by overindulging in offerings and needs the forest's abundance to restore his strength",
+        "Indra orders the burning himself",
         "The forest is cursed and must be destroyed",
         "The Pandavas ask him to clear land for a new city",
-        "Indra orders the burning himself",
+        "He is weakened by overindulging in offerings and needs the forest's abundance to restore his strength",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Agni's own excess has left him sickened, and he needs to consume the forest to fully recover his strength.",
     },
@@ -32,36 +32,36 @@ export default {
     {
       prompt: "How does the story handle the destruction of the forest's creatures?",
       choices: [
-        "It doesn't look away — countless creatures die, and named survivors are the exception rather than evidence the destruction was minimal",
-        "It claims no creatures were harmed",
         "It focuses only on celebrating the new weapons",
+        "It claims no creatures were harmed",
+        "It doesn't look away — countless creatures die, and named survivors are the exception rather than evidence the destruction was minimal",
         "It blames the creatures for staying in the forest",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "The story is explicit that the burning cost real, countless lives, naming only a few specific survivors.",
     },
     {
       prompt: "Who are some of the named survivors of the burning?",
       choices: [
-        "Maya the architect, four sharngaka birds, and Takshaka's son Ashvasena",
         "Only Takshaka himself",
+        "Maya the architect, four sharngaka birds, and Takshaka's son Ashvasena",
         "No one survives the burning",
         "Indra and the other gods",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Maya, spared by Arjuna's mercy, four young birds saved at their mother's plea, and Ashvasena all escape the fire.",
     },
     {
       prompt: "What does the story say about the burning's long-term consequences?",
       choices: [
-        "Survivors' grievances, like Ashvasena's, carry forward for decades rather than ending when the fire went out",
+        "The forest regrew within a year with no lasting impact",
         "The burning had no lasting consequences of any kind",
         "Everyone affected was fully compensated afterward",
-        "The forest regrew within a year with no lasting impact",
+        "Survivors' grievances, like Ashvasena's, carry forward for decades rather than ending when the fire went out",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The story emphasizes that destruction this total seeds consequences that outlast the event by generations.",
     },

@@ -8,12 +8,12 @@ import BrandMark from "../components/BrandMark";
 gsap.registerPlugin(ScrollTrigger);
 
 const COLLECTIONS = [
-  { name: "Ramayana", count: 44, note: "The exile, the war for Sita, the return" },
-  { name: "Mahabharata", count: 127, note: "The war that ends an age" },
-  { name: "Krishna", count: 96, note: "From Vrindavan to the Gita" },
-  { name: "Shiva", count: 78, note: "The ascetic and the household god" },
-  { name: "Devi", count: 66, note: "The goddess in her many forms" },
-  { name: "Sages & Devotees", count: 92, note: "The keepers of the tradition" },
+  { name: "Ramayana", count: 44, written: 43, note: "The exile, the war for Sita, the return" },
+  { name: "Mahabharata", count: 127, written: 99, note: "The war that ends an age" },
+  { name: "Krishna", count: 96, written: 57, note: "From Vrindavan to the Gita" },
+  { name: "Shiva", count: 78, written: 50, note: "The ascetic and the household god" },
+  { name: "Devi", count: 66, written: 26, note: "The goddess in her many forms" },
+  { name: "Sages & Devotees", count: 92, written: 37, note: "The keepers of the tradition" },
 ];
 
 export default function Landing() {
@@ -231,14 +231,14 @@ export default function Landing() {
               Why it matters
             </p>
             <p className="lp-proof-sig-body">
-              This chapter begins at the moment the seeking runs out — when
+              This chapter begins at the moment the seeking runs out, when
               effort, sincerity, and courage have all been spent and the goal
               is finally visible but unreachable. The tradition does not
               treat this despair as failure; it treats it as a threshold.
             </p>
           </div>
           <p className="lp-proof-citation">
-            From <em>Hanuman's Leap to Lanka</em>, one of 212 stories
+            From <em>Hanuman's Leap to Lanka</em>, one of 312 stories
             written so far, unedited.
           </p>
         </div>
@@ -262,12 +262,14 @@ export default function Landing() {
             <li key={c.name} className="lp-index-row">
               <span className="lp-index-name">{c.name}</span>
               <span className="lp-index-desc">{c.note}</span>
-              <span className="lp-index-count">{c.count}</span>
+              <span className="lp-index-count">
+                {c.written} of {c.count}
+              </span>
             </li>
           ))}
         </ul>
         <p className="lp-index-note">
-503 stories are catalogued. Two hundred and twelve are written in full today, across
+          503 stories are catalogued. Three hundred and twelve are written in full today, across
           every collection. The rest are shown honestly as coming soon while
           the library grows.
         </p>
@@ -289,6 +291,9 @@ export default function Landing() {
         <p>
           Every retelling here is a first draft awaiting human review for
           accuracy and faithfulness.
+        </p>
+        <p className="lp-footer-credits">
+          Photography of Lake Palace, Udaipur and sacred temple architecture by independent artists.
         </p>
       </footer>
     </div>

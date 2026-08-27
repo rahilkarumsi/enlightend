@@ -19,32 +19,37 @@ export default {
     },
     {
       prompt: "Who does Bhishma propose should receive the assembly's highest ceremonial honor?",
-      choices: ["Krishna", "Yudhishthira himself", "Bhishma himself", "Arjuna"],
-      correctIndex: 0,
+      choices: [
+        "Bhishma himself",
+        "Yudhishthira himself",
+        "Krishna",
+        "Arjuna",
+      ],
+      correctIndex: 2,
       explanation:
         "Bhishma proposes Krishna as the fitting choice, judging him foremost among everyone present by every measure that actually matters.",
     },
     {
       prompt: "Why does Shishupala object so violently to this honor?",
       choices: [
-        "He has nursed a lifetime of grievance against Krishna and seizes this public moment to voice it",
         "He believes he himself deserves the honor",
+        "He has nursed a lifetime of grievance against Krishna and seizes this public moment to voice it",
         "He is secretly working for Duryodhana",
         "He objects only to the ceremony's procedure, not to Krishna personally",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Shishupala delivers a long, deliberate tirade cataloging his grievances against Krishna, a resentment the assembly already knew he carried.",
     },
     {
       prompt: "What vow did Krishna make to Shishupala's mother when he was an infant?",
       choices: [
-        "To forgive Shishupala's offenses up to a hundred times before any reckoning came due",
         "To never harm Shishupala under any circumstances",
+        "To forgive Shishupala's offenses up to a hundred times before any reckoning came due",
         "To make Shishupala a king one day",
         "To raise Shishupala as his own son",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Frightened by a prophecy fulfilled when the marks on infant Shishupala vanished in Krishna's arms, his mother won a promise of tolerance up to one hundred offenses.",
     },

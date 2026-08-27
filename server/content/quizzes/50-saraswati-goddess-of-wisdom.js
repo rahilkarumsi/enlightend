@@ -20,36 +20,36 @@ export default {
     {
       prompt: "What happens the moment Saraswati speaks or plays her veena?",
       choices: [
-        "Meaningful sound enters creation for the first time",
         "The physical universe is instantly completed",
+        "Meaningful sound enters creation for the first time",
         "All other gods are born",
         "Time begins to move forward",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Sound with pattern and meaning — as opposed to the meaningless noise already present — enters creation through her speech and music.",
     },
     {
       prompt: "What does Saraswati's vehicle, the swan (hamsa), represent?",
       choices: [
-        "The discernment to separate truth from falsehood, as the swan separates milk from water",
+        "Her connection to the Ganga river",
         "Purity of the soul alone",
         "Freedom and travel between worlds",
-        "Her connection to the Ganga river",
+        "The discernment to separate truth from falsehood, as the swan separates milk from water",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The swan's mythical ability to drink only the milk from a milk-water mixture symbolizes wisdom's capacity to discern truth from what merely resembles it.",
     },
     {
       prompt: "When is Saraswati's festival, Vasant Panchami, celebrated, and by whom especially?",
       choices: [
-        "At the arrival of spring, especially by students beginning their education",
+        "At the winter solstice, by musicians only",
         "At the end of the harvest, by farmers",
         "On the darkest night of the year, by ascetics",
-        "At the winter solstice, by musicians only",
+        "At the arrival of spring, especially by students beginning their education",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Vasant Panchami marks spring's arrival, and children are traditionally introduced to their first letters on this day in her honor.",
     },

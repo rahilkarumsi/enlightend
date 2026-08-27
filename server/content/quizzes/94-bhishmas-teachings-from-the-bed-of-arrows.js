@@ -8,48 +8,48 @@ export default {
     {
       prompt: "Why is Bhishma still alive weeks after falling in battle?",
       choices: [
-        "He is waiting, by his own chosen timing, for Uttarayana before releasing his life",
         "His wounds are not actually fatal",
+        "He is waiting, by his own chosen timing, for Uttarayana before releasing his life",
         "The Pandavas are keeping him alive with medicine",
         "He has secretly recovered his full strength",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Bhishma holds onto his life deliberately, waiting for the sun's northern turn, the hour he judges proper for his own death.",
     },
     {
       prompt: "What specific question does Yudhishthira bring to his dying grandfather?",
       choices: [
-        "How to rule justly having done what he did to reach the throne",
+        "How to bring the dead back to life",
         "How to defeat any remaining enemies",
         "Whether Bhishma forgives him personally",
-        "How to bring the dead back to life",
+        "How to rule justly having done what he did to reach the throne",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Yudhishthira asks specifically how a king can govern justly and carry the weight of the war that won him the crown.",
     },
     {
       prompt: "What does Bhishma teach Yudhishthira across his final days?",
       choices: [
-        "Statecraft, the proper conduct of kings, and the nature of dharma in complicated circumstances",
         "Only military strategy for future wars",
+        "Statecraft, the proper conduct of kings, and the nature of dharma in complicated circumstances",
         "How to perform religious rituals",
         "The history of his own youth only",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Bhishma offers accumulated wisdom on kingship, dharma, and the obligations a ruler owes subjects.",
     },
     {
       prompt: "What does Bhishma offer as his final teaching before his death?",
       choices: [
-        "The Vishnu Sahasranama, a recitation of a thousand names for Vishnu",
         "A final battle strategy",
+        "The Vishnu Sahasranama, a recitation of a thousand names for Vishnu",
         "A curse against Duryodhana's remaining allies",
         "A demand that Yudhishthira abdicate",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Bhishma closes his teaching with the Vishnu Sahasranama, orienting Yudhishthira toward something larger than kingship itself.",
     },

@@ -14,7 +14,8 @@ export default {
         "He finds it washed ashore",
       ],
       correctIndex: 0,
-      explanation: "A small fish asks Manu for protection from larger fish, and he shelters it out of compassion.",
+      explanation:
+        "A small fish asks Manu for protection from larger fish, and he shelters it out of compassion.",
     },
     {
       prompt: "What tips Manu off that the fish is no ordinary creature?",
@@ -25,29 +26,32 @@ export default {
         "It refuses to eat",
       ],
       correctIndex: 0,
-      explanation: "The fish's escalating growth, from pot to pond to ocean, signals it is no ordinary fish before any explanation is given.",
+      explanation:
+        "The fish's escalating growth, from pot to pond to ocean, signals it is no ordinary fish before any explanation is given.",
     },
     {
       prompt: "What warning does Matsya give Manu?",
       choices: [
-        "A flood will destroy the current age within seven days",
+        "His crops will fail for seven years",
         "A war is coming that will destroy his kingdom",
         "A demon is hunting him specifically",
-        "His crops will fail for seven years",
+        "A flood will destroy the current age within seven days",
       ],
-      correctIndex: 0,
-      explanation: "Matsya warns Manu of an imminent flood that will submerge the entire world.",
+      correctIndex: 3,
+      explanation:
+        "Matsya warns Manu of an imminent flood that will submerge the entire world.",
     },
     {
       prompt: "What does Manu load onto his boat before the flood arrives?",
       choices: [
-        "Seeds of every plant, every kind of creature, the Saptarishi, and the Vedas",
-        "Only his own family",
         "Gold and treasure",
+        "Only his own family",
+        "Seeds of every plant, every kind of creature, the Saptarishi, and the Vedas",
         "Weapons for the coming age",
       ],
-      correctIndex: 0,
-      explanation: "Manu preserves the seeds of life and the accumulated wisdom of the Vedas, not merely his own survival.",
+      correctIndex: 2,
+      explanation:
+        "Manu preserves the seeds of life and the accumulated wisdom of the Vedas, not merely his own survival.",
     },
     {
       prompt: "How does Matsya guide the boat safely through the flood?",
@@ -58,7 +62,8 @@ export default {
         "By parting the floodwaters entirely",
       ],
       correctIndex: 0,
-      explanation: "Manu ties the boat to Matsya's horn using Vasuki as a rope, and Matsya tows it through the deluge.",
+      explanation:
+        "Manu ties the boat to Matsya's horn using Vasuki as a rope, and Matsya tows it through the deluge.",
     },
   ],
 };

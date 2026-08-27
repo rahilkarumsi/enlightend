@@ -14,51 +14,56 @@ export default {
         "A wedding ceremony",
       ],
       correctIndex: 0,
-      explanation: "The Venu Gita catalogues how the flute's sound affects the cows, birds, river, wind, and gopis.",
+      explanation:
+        "The Venu Gita catalogues how the flute's sound affects the cows, birds, river, wind, and gopis.",
     },
     {
       prompt: "How do the cows respond to the flute?",
       choices: [
-        "They stand motionless, milk forgotten mid-drink",
         "They run away in fear",
+        "They stand motionless, milk forgotten mid-drink",
         "They begin dancing",
         "They ignore it completely",
       ],
-      correctIndex: 0,
-      explanation: "The cows are held completely still by the sound, even mid-feeding.",
+      correctIndex: 1,
+      explanation:
+        "The cows are held completely still by the sound, even mid-feeding.",
     },
     {
       prompt: "What is described happening to the river Yamuna?",
       choices: [
-        "Its current slows and its waters gather into stillness",
+        "It dries up completely",
         "It floods its banks",
         "It changes course entirely",
-        "It dries up completely",
+        "Its current slows and its waters gather into stillness",
       ],
-      correctIndex: 0,
-      explanation: "The Yamuna itself is described slowing, its waters stilling at the sound of the flute.",
+      correctIndex: 3,
+      explanation:
+        "The Yamuna itself is described slowing, its waters stilling at the sound of the flute.",
     },
     {
       prompt: "What does the tradition insist the flute's call to the gopis truly represents?",
       choices: [
-        "The individual soul's recognition of the divine, not worldly seduction",
-        "A simple invitation to a party",
         "A warning of danger",
+        "A simple invitation to a party",
+        "The individual soul's recognition of the divine, not worldly seduction",
         "An ordinary musical performance",
       ],
-      correctIndex: 0,
-      explanation: "The tradition frames the gopis' response as prema-bhakti — the soul's longing for the divine.",
+      correctIndex: 2,
+      explanation:
+        "The tradition frames the gopis' response as prema-bhakti — the soul's longing for the divine.",
     },
     {
       prompt: "How does this story relate to \"The Raas Leela\"?",
       choices: [
-        "The Venu Gita serves as its necessary preface, establishing what the flute's call means before the dance",
-        "They are unrelated, separate episodes",
         "The Raas Leela happens first, and the Venu Gita follows it",
+        "They are unrelated, separate episodes",
+        "The Venu Gita serves as its necessary preface, establishing what the flute's call means before the dance",
         "They describe the same exact event twice",
       ],
-      correctIndex: 0,
-      explanation: "The Venu Gita sets up the theological meaning of the call that later draws the gopis into the Raas Leela.",
+      correctIndex: 2,
+      explanation:
+        "The Venu Gita sets up the theological meaning of the call that later draws the gopis into the Raas Leela.",
     },
   ],
 };

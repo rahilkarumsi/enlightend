@@ -17,6 +17,8 @@ import CharacterPage from "./pages/CharacterPage.tsx";
 import Journey from "./pages/Journey.tsx";
 import Quizzes from "./pages/Quizzes.tsx";
 import Quiz from "./pages/Quiz.tsx";
+import Journal from "./pages/Journal.tsx";
+import Sadhana from "./pages/Sadhana.tsx";
 
 // A data router (rather than plain <BrowserRouter>) is required for
 // react-router's `viewTransition` prop to actually wrap navigations in
@@ -39,6 +41,8 @@ const router = createBrowserRouter([
           { path: "/", element: <Home /> },
           { path: "/library/:epicSlug", element: <CollectionDetail /> },
           { path: "/journey", element: <Journey /> },
+          { path: "/journal", element: <Journal /> },
+          { path: "/sadhana", element: <Sadhana /> },
           { path: "/quizzes", element: <Quizzes /> },
           { path: "/quizzes/:storyId", element: <Quiz /> },
           { path: "/story/:storyId", element: <StoryDetail /> },

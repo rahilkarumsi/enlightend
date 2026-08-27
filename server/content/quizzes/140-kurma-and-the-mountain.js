@@ -8,13 +8,14 @@ export default {
     {
       prompt: "What problem threatens the churning of the ocean almost immediately?",
       choices: [
-        "Mount Mandara begins sinking under its own weight, lacking any base to rest on",
         "The demons refuse to keep churning",
+        "Mount Mandara begins sinking under its own weight, lacking any base to rest on",
         "Vasuki refuses to be used as a rope",
         "The ocean itself begins to dry up",
       ],
-      correctIndex: 0,
-      explanation: "Without a foundation, the mountain sinks into the ocean's depths almost as soon as churning begins.",
+      correctIndex: 1,
+      explanation:
+        "Without a foundation, the mountain sinks into the ocean's depths almost as soon as churning begins.",
     },
     {
       prompt: "How does Vishnu solve this problem?",
@@ -25,7 +26,8 @@ export default {
         "He sends Indra to hold the mountain up",
       ],
       correctIndex: 0,
-      explanation: "Vishnu takes the form of Kurma and steadies Mandara on his own shell.",
+      explanation:
+        "Vishnu takes the form of Kurma and steadies Mandara on his own shell.",
     },
     {
       prompt: "How long does Kurma remain in this position?",
@@ -36,29 +38,32 @@ export default {
         "Just until the first treasure appears",
       ],
       correctIndex: 0,
-      explanation: "Kurma bears the mountain's weight without moving for the whole span of the churning.",
+      explanation:
+        "Kurma bears the mountain's weight without moving for the whole span of the churning.",
     },
     {
       prompt: "How does the story characterize Kurma's specific form of greatness?",
       choices: [
-        "Endurance and stillness rather than dramatic action or combat",
+        "Persuasive speech",
         "Ferocious battle prowess",
         "Clever trickery",
-        "Persuasive speech",
+        "Endurance and stillness rather than dramatic action or combat",
       ],
-      correctIndex: 0,
-      explanation: "Unlike more active avatars, Kurma's whole contribution is simply remaining steady exactly where needed.",
+      correctIndex: 3,
+      explanation:
+        "Unlike more active avatars, Kurma's whole contribution is simply remaining steady exactly where needed.",
     },
     {
       prompt: "What does the story say this quieter form of greatness deserves?",
       choices: [
-        "Equal recognition among the ten principal avatars, despite requiring no dramatic action",
-        "Less honor than the more active avatars",
         "No place among the principal avatars at all",
+        "Less honor than the more active avatars",
+        "Equal recognition among the ten principal avatars, despite requiring no dramatic action",
         "Recognition only from other gods, not mortals",
       ],
-      correctIndex: 0,
-      explanation: "Kurma is counted among the ten principal avatars specifically for this act of patient endurance.",
+      correctIndex: 2,
+      explanation:
+        "Kurma is counted among the ten principal avatars specifically for this act of patient endurance.",
     },
   ],
 };

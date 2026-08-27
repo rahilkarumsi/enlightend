@@ -127,7 +127,7 @@ struct StoryDetailView: View {
     }
 
     private var plannedNotice: some View {
-        Text("This story is catalogued but not yet written. It's part of the path ahead — check back as the library grows.")
+        Text("This story is catalogued but not yet written. It's part of the path ahead. Check back as the library grows.")
             .font(LibraryPalette.Font.interRegular(13.5))
             .lineSpacing(6)
             .foregroundStyle(LibraryPalette.textSecondary)

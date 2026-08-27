@@ -8,12 +8,12 @@ export default {
     {
       prompt: "What method does Putana use to kill infants on Kamsa's orders?",
       choices: [
-        "She disguises herself as a beautiful woman and nurses them with poisoned milk",
+        "She lures them into the forest",
         "She kidnaps them from their cradles at night",
         "She poisons the village wells",
-        "She lures them into the forest",
+        "She disguises herself as a beautiful woman and nurses them with poisoned milk",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Putana travels from village to village disguised as a lovely young woman, offering to nurse infants with milk coated in poison potent enough to kill instantly.",
     },
@@ -32,36 +32,36 @@ export default {
     {
       prompt: "What does Krishna do as Putana's demon form collapses around Gokula?",
       choices: [
-        "He plays, unharmed, on her chest",
-        "He is found crying in fear nearby",
         "He vanishes and is found later",
+        "He is found crying in fear nearby",
+        "He plays, unharmed, on her chest",
         "He is carried away by Balarama",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "At the center of the wreckage, the infant Krishna sits playing on the fallen demoness's chest, completely unharmed by what nearly killed every child before him.",
     },
     {
       prompt: "What does the village do after the attack?",
       choices: [
-        "Perform protective rites over the child and household",
         "Abandon Gokula out of fear",
+        "Perform protective rites over the child and household",
         "Demand Yashoda give up the child",
         "Hold a trial to determine what happened",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Nanda and the elders wave lamps, chant protective verses, and mark the cattle and boundaries with sacred substances, though most do not yet grasp who the child truly is.",
     },
     {
       prompt: "What do some tellings say Putana receives despite her murderous intent?",
       choices: [
-        "A measure of liberation, through contact with the divine",
-        "A curse to wander forever",
         "Rebirth as a guardian spirit of Gokula",
+        "A curse to wander forever",
+        "A measure of liberation, through contact with the divine",
         "Nothing — she is simply destroyed",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "The tradition holds that even Putana, through the mere physical act of nursing Krishna, receives some measure of the liberation ordinarily reserved for devotees.",
     },

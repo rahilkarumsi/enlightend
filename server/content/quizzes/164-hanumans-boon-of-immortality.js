@@ -8,52 +8,62 @@ export default {
     {
       prompt: "What does Ram offer Hanuman at the story's start?",
       choices: [
-        "Any reward he wishes, without limit",
         "A kingdom to rule",
+        "Any reward he wishes, without limit",
         "A place beside him in heaven only",
         "Nothing; Hanuman is not offered a reward",
       ],
-      correctIndex: 0,
-      explanation: "Ram offers Hanuman a completely unrestricted reward for his service throughout the war.",
+      correctIndex: 1,
+      explanation:
+        "Ram offers Hanuman a completely unrestricted reward for his service throughout the war.",
     },
     {
       prompt: "What does Hanuman actually request?",
       choices: [
-        "To remain alive and devoted for as long as Ram's story continues to be told",
+        "To be reborn as a prince",
         "A kingdom of his own",
         "Marriage to a princess",
-        "To be reborn as a prince",
+        "To remain alive and devoted for as long as Ram's story continues to be told",
       ],
-      correctIndex: 0,
-      explanation: "Hanuman asks only for continued devotion, tied to the story's own ongoing telling, rather than any material reward.",
+      correctIndex: 3,
+      explanation:
+        "Hanuman asks only for continued devotion, tied to the story's own ongoing telling, rather than any material reward.",
     },
     {
       prompt: "What status does this boon grant Hanuman?",
-      choices: ["Chiranjivi — one of a small number of beings with a lifespan persisting to the present day", "Kingship of Kishkindha", "A permanent place in Ayodhya's court", "Nothing changes for him"],
+      choices: [
+        "Chiranjivi — one of a small number of beings with a lifespan persisting to the present day",
+        "Kingship of Kishkindha",
+        "A permanent place in Ayodhya's court",
+        "Nothing changes for him",
+      ],
       correctIndex: 0,
-      explanation: "Hanuman becomes a chiranjivi, bound to the story's own continued life rather than to any fixed span of years.",
+      explanation:
+        "Hanuman becomes a chiranjivi, bound to the story's own continued life rather than to any fixed span of years.",
     },
     {
       prompt: "Why is Hanuman still invoked directly in temples and recitations today, per the tradition?",
       choices: [
-        "He is held to be actually present and listening whenever the Ramayana is told",
-        "It is simply a symbolic custom with no belief behind it",
         "He requested this specifically as part of the boon",
+        "It is simply a symbolic custom with no belief behind it",
+        "He is held to be actually present and listening whenever the Ramayana is told",
         "Ram commanded temples to include him",
       ],
-      correctIndex: 0,
-      explanation: "The tradition holds Hanuman as genuinely present wherever his story is told, not merely commemorated symbolically.",
+      correctIndex: 2,
+      explanation:
+        "The tradition holds Hanuman as genuinely present wherever his story is told, not merely commemorated symbolically.",
     },
     {
       prompt: "What does the story suggest about retellings like this library's own project?",
       choices: [
-        "They can be understood as a small continuation of the boon itself",
+        "They are explicitly discouraged by the tradition",
         "They are unrelated to Hanuman's devotion",
         "They diminish the original boon's meaning",
-        "They are explicitly discouraged by the tradition",
+        "They can be understood as a small continuation of the boon itself",
       ],
-      correctIndex: 0,
-      explanation: "The story draws a self-aware connection between Hanuman's boon and the ongoing act of retelling the Ramayana.",
+      correctIndex: 3,
+      explanation:
+        "The story draws a self-aware connection between Hanuman's boon and the ongoing act of retelling the Ramayana.",
     },
   ],
 };

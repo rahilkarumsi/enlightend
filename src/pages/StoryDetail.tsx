@@ -101,7 +101,7 @@ export default function StoryDetail() {
         <section className="planned-notice">
           <p>
             This story is catalogued but not yet written. It's part of the
-            path ahead — check back as the library grows.
+            path ahead. Check back as the library grows.
           </p>
         </section>
       ) : (

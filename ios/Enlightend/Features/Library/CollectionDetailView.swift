@@ -17,12 +17,12 @@ struct CollectionDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     private static let epicDescriptions: [String: String] = [
-        "Ramayana": "Ram's fourteen years in exile, the abduction of Sita, and the war fought to bring her home — the story that shaped how an entire civilization understands duty, loyalty, and love.",
+        "Ramayana": "Ram's fourteen years in exile, the abduction of Sita, and the war fought to bring her home: the story that shaped how an entire civilization understands duty, loyalty, and love.",
         "Mahabharata": "The rivalry between the Pandavas and Kauravas, the Bhagavad Gita, and the war at Kurukshetra that decided the fate of dharma itself.",
-        "Krishna": "From a mischievous, butter-stealing child in Vrindavan to the charioteer who delivers the Gita — the many lives of Vishnu's most beloved avatar.",
-        "Shiva": "The ascetic on the mountain and the husband, father, and destroyer who cannot stay apart from the world for long — stories of the god who contains every contradiction.",
-        "Devi": "The goddess as warrior, mother, and the fierce power beneath every other god's own strength — told across her many names and her many forms.",
-        "Sages & Devotees": "The rishis, saints, and devotees who carried this whole tradition forward — through teaching, through devotion, and sometimes through defiance.",
+        "Krishna": "From a mischievous, butter-stealing child in Vrindavan to the charioteer who delivers the Gita: the many lives of Vishnu's most beloved avatar.",
+        "Shiva": "The ascetic on the mountain and the husband, father, and destroyer who cannot stay apart from the world for long: stories of the god who contains every contradiction.",
+        "Devi": "The goddess as warrior, mother, and the fierce power beneath every other god's own strength, told across her many names and her many forms.",
+        "Sages & Devotees": "The rishis, saints, and devotees who carried this whole tradition forward, through teaching, through devotion, and sometimes through defiance.",
     ]
 
     private var epicStories: [Story] {
