@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { SacredShloka } from "../shlokas";
+import ShareContemplationModal from "./ShareContemplationModal";
 
 interface Props {
   shloka: SacredShloka;
@@ -8,6 +9,7 @@ interface Props {
 export default function SacredShlokaCard({ shloka }: Props) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [showPadaChedha, setShowPadaChedha] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const masterGainRef = useRef<GainNode | null>(null);
 
@@ -138,18 +140,41 @@ export default function SacredShlokaCard({ shloka }: Props) {
           <span className="shloka-card-source">· {shloka.source}</span>
         </div>
 
-        <button
-          type="button"
-          className={`shloka-chant-btn ${isPlaying ? "shloka-chant-btn--playing" : ""}`}
-          onClick={toggleChant}
-          aria-label={isPlaying ? "Stop sacred chanting" : "Listen to sacred chanting"}
-        >
-          <span className="shloka-chant-icon" aria-hidden="true">
-            {isPlaying ? "⏹" : "▶"}
-          </span>
-          <span>{isPlaying ? "Chanting…" : "Listen to Chanting"}</span>
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <button
+            type="button"
+            className="shloka-chant-btn"
+            style={{ background: "transparent" }}
+            onClick={() => setShowShare(true)}
+            aria-label="Share contemplation card"
+          >
+            <span>Share Card</span>
+          </button>
+          <button
+            type="button"
+            className={`shloka-chant-btn ${isPlaying ? "shloka-chant-btn--playing" : ""}`}
+            onClick={toggleChant}
+            aria-label={isPlaying ? "Stop sacred chanting" : "Listen to sacred chanting"}
+          >
+            <span className="shloka-chant-icon" aria-hidden="true">
+              {isPlaying ? "⏹" : "▶"}
+            </span>
+            <span>{isPlaying ? "Chanting…" : "Listen to Chanting"}</span>
+          </button>
+        </div>
       </div>
+
+      <ShareContemplationModal
+        isOpen={showShare}
+        onClose={() => setShowShare(false)}
+        data={{
+          title: shloka.title,
+          source: shloka.source,
+          devanagari: shloka.devanagari,
+          iast: shloka.iast,
+          quote: shloka.translation,
+        }}
+      />
 
       <h3 className="shloka-card-title">{shloka.title}</h3>
 
