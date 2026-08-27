@@ -14,18 +14,20 @@ export default {
         "Bhima and a naga princess",
       ],
       correctIndex: 0,
-      explanation: "Iravan was born from Arjuna's marriage to Ulupi during his year of pilgrimage and exile.",
+      explanation:
+        "Iravan was born from Arjuna's marriage to Ulupi during his year of pilgrimage and exile.",
     },
     {
       prompt: "Why did the Pandavas' side need a warrior of unblemished valor before the war began?",
       choices: [
-        "A human sacrifice of exactly such a warrior was required to secure the goddess's favor for victory",
+        "To negotiate one final peace attempt",
         "To lead the first charge into battle",
         "To serve as Arjuna's personal bodyguard",
-        "To negotiate one final peace attempt",
+        "A human sacrifice of exactly such a warrior was required to secure the goddess's favor for victory",
       ],
-      correctIndex: 0,
-      explanation: "The ritual required a warrior whose courage the goddess herself would find worthy of accepting as an offering.",
+      correctIndex: 3,
+      explanation:
+        "The ritual required a warrior whose courage the goddess herself would find worthy of accepting as an offering.",
     },
     {
       prompt: "What request did Iravan make before his sacrifice?",
@@ -36,29 +38,32 @@ export default {
         "That the sacrifice be postponed",
       ],
       correctIndex: 0,
-      explanation: "Iravan asked not to die without ever having known marriage.",
+      explanation:
+        "Iravan asked not to die without ever having known marriage.",
     },
     {
       prompt: "How was Iravan's request fulfilled?",
       choices: [
-        "Krishna took the form of Mohini and married him for one night before his sacrifice",
-        "A princess volunteered to marry him permanently",
         "Ulupi arranged a marriage among the nagas",
+        "A princess volunteered to marry him permanently",
+        "Krishna took the form of Mohini and married him for one night before his sacrifice",
         "The request was ultimately refused",
       ],
-      correctIndex: 0,
-      explanation: "Krishna assumed the female form Mohini to grant Iravan a night as a husband before his death.",
+      correctIndex: 2,
+      explanation:
+        "Krishna assumed the female form Mohini to grant Iravan a night as a husband before his death.",
     },
     {
       prompt: "What does the story's header note clarify about this episode's sourcing?",
       choices: [
-        "The Sanskrit Bhishma Parva records only Iravan's death in ordinary battle; the sacrifice and marriage belong to later Tamil devotional tradition still practiced today",
         "The entire story is drawn word-for-word from Vyasa's original Sanskrit text",
+        "The Sanskrit Bhishma Parva records only Iravan's death in ordinary battle; the sacrifice and marriage belong to later Tamil devotional tradition still practiced today",
         "The episode is entirely invented with no basis in any tradition",
         "The Tamil tradition and Sanskrit text agree completely on every detail",
       ],
-      correctIndex: 0,
-      explanation: "The story is a composite of two genuinely distinct sources, and the app flags this rather than presenting it as one seamless account.",
+      correctIndex: 1,
+      explanation:
+        "The story is a composite of two genuinely distinct sources, and the app flags this rather than presenting it as one seamless account.",
     },
   ],
 };

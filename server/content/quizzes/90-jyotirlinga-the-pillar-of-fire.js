@@ -20,48 +20,48 @@ export default {
     {
       prompt: "How do the two gods try to settle the dispute using the pillar?",
       choices: [
-        "Vishnu dives down as a boar and Brahma flies up as a swan, each searching for an end to the pillar",
-        "They ask a third god to judge them",
         "They each try to destroy the pillar",
+        "They ask a third god to judge them",
+        "Vishnu dives down as a boar and Brahma flies up as a swan, each searching for an end to the pillar",
         "They wait for the pillar to disappear on its own",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Vishnu transforms into Varaha to search downward, and Brahma into Hamsa to search upward, agreeing whoever finds an end wins the claim.",
     },
     {
       prompt: "What does Brahma do after failing to find the pillar's top?",
       choices: [
-        "He convinces a ketaki flower to falsely testify that he reached the summit",
-        "He honestly admits his failure like Vishnu does",
         "He destroys the pillar in frustration",
+        "He honestly admits his failure like Vishnu does",
+        "He convinces a ketaki flower to falsely testify that he reached the summit",
         "He asks Shiva directly for the answer",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Unwilling to return having failed, Brahma recruits a ketaki flower to lie on his behalf about having witnessed him reach the top.",
     },
     {
       prompt: "How is Brahma's lie exposed?",
       choices: [
-        "Shiva emerges from the pillar itself and reveals the deception, and the flower's testimony collapses under his presence",
+        "Brahma admits it voluntarily out of guilt",
         "Vishnu catches Brahma in the act",
         "The flower confesses on its own before Shiva appears",
-        "Brahma admits it voluntarily out of guilt",
+        "Shiva emerges from the pillar itself and reveals the deception, and the flower's testimony collapses under his presence",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Shiva, revealed as the pillar's true form, exposes the lie directly, and the flower cannot sustain the false testimony.",
     },
     {
       prompt: "What curses does Shiva place on Brahma and the ketaki flower?",
       choices: [
-        "Brahma is denied widespread temples and worship; the flower is barred from being offered in Shiva's worship",
+        "Both are banished from the heavens permanently",
         "Both are turned to stone",
         "Brahma loses the ability to create; the flower withers forever",
-        "Both are banished from the heavens permanently",
+        "Brahma is denied widespread temples and worship; the flower is barred from being offered in Shiva's worship",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Brahma is cursed to have few temples in his honor, and the ketaki flower is cursed never to be accepted in Shiva's worship again.",
     },

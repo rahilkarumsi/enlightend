@@ -20,24 +20,24 @@ export default {
     {
       prompt: "What does Ravana attempt to do out of anger at being refused?",
       choices: [
-        "Lift Mount Kailasha itself to carry it back to Lanka",
+        "Challenge Shiva to a duel directly",
         "Destroy Nandi in combat",
         "Burn the mountain down",
-        "Challenge Shiva to a duel directly",
+        "Lift Mount Kailasha itself to carry it back to Lanka",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Ravana wedges his arms beneath the mountain and attempts to lift the entire thing to prove his strength.",
     },
     {
       prompt: "How does Shiva respond to Ravana's attempt?",
       choices: [
-        "He presses down with a single toe, pinning Ravana's arms beneath the mountain with minimal effort",
+        "He asks Vishnu to intervene instead",
         "He destroys Ravana instantly",
         "He flees with Parvati to safety",
-        "He asks Vishnu to intervene instead",
+        "He presses down with a single toe, pinning Ravana's arms beneath the mountain with minimal effort",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Shiva needs only a toe to settle the mountain back into place, trapping Ravana beneath it.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "How does Ravana get his name from this incident?",
       choices: [
-        "Shiva names him \"Ravana,\" meaning one who cries out, after his cries of pain while trapped",
-        "It refers to his ten heads",
         "It is a title Shiva strips from him rather than grants",
+        "It refers to his ten heads",
+        "Shiva names him \"Ravana,\" meaning one who cries out, after his cries of pain while trapped",
         "It comes from Nandi's original insult",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Shiva names him Ravana upon release, permanently carrying forward the sound of his cries transformed into praise.",
     },

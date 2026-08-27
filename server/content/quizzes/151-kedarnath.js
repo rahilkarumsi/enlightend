@@ -14,24 +14,32 @@ export default {
         "To settle a dispute with Duryodhana's remaining family",
       ],
       correctIndex: 0,
-      explanation: "The Pandavas hope Shiva's presence might grant relief from the guilt of shedding family blood in the war.",
+      explanation:
+        "The Pandavas hope Shiva's presence might grant relief from the guilt of shedding family blood in the war.",
     },
     {
       prompt: "Why is Shiva initially reluctant to grant them an easy darshan?",
       choices: [
-        "He judges their real guilt should not be resolved by a mere sighting sought on demand",
+        "He is occupied elsewhere",
         "He is angry the Pandavas won the war",
         "He does not believe they are truly repentant",
-        "He is occupied elsewhere",
+        "He judges their real guilt should not be resolved by a mere sighting sought on demand",
       ],
-      correctIndex: 0,
-      explanation: "Shiva withdraws and disguises himself specifically to test the sincerity of their search.",
+      correctIndex: 3,
+      explanation:
+        "Shiva withdraws and disguises himself specifically to test the sincerity of their search.",
     },
     {
       prompt: "What form does Shiva take to avoid the Pandavas?",
-      choices: ["A bull among ordinary cattle", "An old beggar", "A stone statue", "An invisible presence"],
-      correctIndex: 0,
-      explanation: "Shiva hides himself as a bull grazing among an ordinary herd.",
+      choices: [
+        "An invisible presence",
+        "An old beggar",
+        "A stone statue",
+        "A bull among ordinary cattle",
+      ],
+      correctIndex: 3,
+      explanation:
+        "Shiva hides himself as a bull grazing among an ordinary herd.",
     },
     {
       prompt: "How does Bhima catch part of the disguised Shiva?",
@@ -42,7 +50,8 @@ export default {
         "He wrestles it into submission fully",
       ],
       correctIndex: 0,
-      explanation: "Bhima manages to grasp only the hump before the rest of the bull's body disappears into the ground.",
+      explanation:
+        "Bhima manages to grasp only the hump before the rest of the bull's body disappears into the ground.",
     },
     {
       prompt: "What happens at the site where Bhima caught the hump?",
@@ -53,7 +62,8 @@ export default {
         "Nothing significant remains there",
       ],
       correctIndex: 0,
-      explanation: "Kedarnath's Jyotirlinga marks the exact spot where the pursuit ended and forgiveness was finally granted.",
+      explanation:
+        "Kedarnath's Jyotirlinga marks the exact spot where the pursuit ended and forgiveness was finally granted.",
     },
   ],
 };

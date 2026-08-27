@@ -4,6 +4,7 @@ import { api } from "../api";
 import type { Story } from "../types";
 import { epicSlug } from "../epicSlug";
 import { markStoryTransition } from "../storyTransition";
+import { getTodayFestival } from "../festivalCalendar";
 
 // Same brief, evocative line used on the signed-out Landing page, kept
 // in sync deliberately so a reader sees one consistent voice describing
@@ -71,6 +72,14 @@ export default function Home() {
     [stories],
   );
 
+  const todaysFestival = (() => {
+    const fest = getTodayFestival();
+    if (!fest || !stories) return null;
+    const story = stories.find((s) => s.id === fest.storyId);
+    if (!story || story.contentStatus === "planned") return null;
+    return { ...fest, story };
+  })();
+
   if (error)
     return (
       <div className="page status status--error enter">
@@ -101,8 +110,8 @@ export default function Home() {
       <header className="home-header enter">
         <h1 className="app-title">enlightend</h1>
         <p className="app-subtitle">
-          Hindu sacred stories, told in full — itihasa and Puranic narrative,
-          read the way scripture deserves to be read
+          Hindu sacred stories, told in full. Itihasa and Puranic narrative,
+          read the way scripture deserves to be read.
         </p>
       </header>
 
@@ -125,6 +134,36 @@ export default function Home() {
           </span>
         </Link>
       )}
+
+      {todaysFestival && (
+        <Link
+          className="festival-banner enter"
+          to={`/story/${todaysFestival.storyId}`}
+          viewTransition
+          onClick={markStoryTransition}
+        >
+          <div className="festival-banner-kicker">
+            <span className="festival-banner-dot" aria-hidden="true" />
+            <span>{todaysFestival.title.toUpperCase()}</span>
+          </div>
+          <p className="festival-banner-blurb">{todaysFestival.blurb}</p>
+        </Link>
+      )}
+
+      <Link
+        className="sadhana-home-banner enter"
+        to="/sadhana"
+        viewTransition
+      >
+        <div className="sadhana-home-banner-left">
+          <span className="sadhana-home-banner-flame" aria-hidden="true">🪔</span>
+          <div>
+            <span className="sadhana-home-banner-kicker">7-Day Contemplative Sadhana</span>
+            <span className="sadhana-home-banner-title">Guided Reading Paths Across the Epics</span>
+          </div>
+        </div>
+        <span className="sadhana-home-banner-arrow" aria-hidden="true">Explore Paths →</span>
+      </Link>
 
       <ul className="collection-list enter-stagger">
         {collections.map((c) => (

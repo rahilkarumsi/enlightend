@@ -74,7 +74,7 @@ struct NotificationsView: View {
             Text("Notifications")
                 .font(LibraryPalette.Font.frauncesMedium(26))
                 .foregroundStyle(LibraryPalette.textPrimary)
-            Text("A quiet nudge to return, nothing more. No streaks, no unread counts piling up — just an occasional reminder that the library is waiting, if you want it.")
+            Text("A quiet nudge to return, nothing more. No streaks, no unread counts piling up, just an occasional reminder that the library is waiting, if you want it.")
                 .font(LibraryPalette.Font.interRegular(13.5))
                 .foregroundStyle(LibraryPalette.textSecondary)
                 .lineSpacing(5)

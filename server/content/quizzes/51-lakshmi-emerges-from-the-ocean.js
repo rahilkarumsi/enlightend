@@ -20,42 +20,47 @@ export default {
     {
       prompt: "What rises from the ocean before Lakshmi does?",
       choices: [
-        "Other treasures — the wish-fulfilling cow, a divine horse and elephant, gems and herbs",
-        "Nothing; she is the very first thing to emerge",
         "Only the nectar of immortality",
+        "Nothing; she is the very first thing to emerge",
+        "Other treasures — the wish-fulfilling cow, a divine horse and elephant, gems and herbs",
         "An army of sea creatures",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "The churning yields treasure after treasure before Lakshmi's arrival, building toward her as the culmination of the ocean's bounty.",
     },
     {
       prompt: "How does Lakshmi choose who she will belong to?",
       choices: [
-        "She freely garlands Vishnu herself, rather than being claimed by force or negotiation",
-        "The gods and demons draw lots to decide",
         "Brahma assigns her to whichever side pulled hardest",
-        "She remains unmarried and independent"
+        "The gods and demons draw lots to decide",
+        "She freely garlands Vishnu herself, rather than being claimed by force or negotiation",
+        "She remains unmarried and independent",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Lakshmi surveys the assembly and moves past every claimant to freely choose Vishnu, a choice the tradition insists cannot be won by force.",
     },
     {
       prompt: "What does the tradition say this choice teaches about prosperity?",
       choices: [
-        "It cannot be seized by force — it must be freely given to one who will steward it rightly",
         "It always goes to whoever is strongest",
+        "It cannot be seized by force — it must be freely given to one who will steward it rightly",
         "It is randomly distributed regardless of character",
         "It belongs equally to gods and demons alike",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The tradition holds that prosperity divorced from right conduct cannot endure, however forcefully it is pursued — it can only be freely given.",
     },
     {
       prompt: "What festival celebrates Lakshmi's presence being welcomed into a household?",
-      choices: ["Diwali", "Vasant Panchami", "Navaratri", "Holi"],
+      choices: [
+        "Diwali",
+        "Vasant Panchami",
+        "Navaratri",
+        "Holi",
+      ],
       correctIndex: 0,
       explanation:
         "At Diwali, lamps are lit specifically to welcome Lakshmi into a household prepared to receive her rightly.",

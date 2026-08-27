@@ -8,12 +8,12 @@ export default {
     {
       prompt: "Who is teaching this story, and to whom?",
       choices: [
-        "Bhishma, teaching Yudhishthira from his bed of arrows",
+        "Vyasa, teaching Dhritarashtra",
         "Krishna, teaching Arjuna on the battlefield",
         "Narada, teaching a grieving father",
-        "Vyasa, teaching Dhritarashtra",
+        "Bhishma, teaching Yudhishthira from his bed of arrows",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The story is one of Bhishma's teachings to the newly crowned Yudhishthira, part of the Shanti Parva instruction from his bed of arrows.",
     },
@@ -26,17 +26,18 @@ export default {
         "She is stolen by another bird",
       ],
       correctIndex: 0,
-      explanation: "The fowler's net catches the hen pigeon while she is out foraging.",
+      explanation:
+        "The fowler's net catches the hen pigeon while she is out foraging.",
     },
     {
       prompt: "How does the cock pigeon respond when the fowler — his mate's own captor — arrives lost and freezing beneath his tree?",
       choices: [
-        "He welcomes him as a guest despite the wrong already done to him",
+        "He attacks the fowler in revenge",
         "He refuses him shelter and drives him away",
         "He hides so the fowler cannot find him",
-        "He attacks the fowler in revenge",
+        "He welcomes him as a guest despite the wrong already done to him",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The cock pigeon upholds the guest-law unconditionally, sheltering the very man who trapped his mate.",
     },
@@ -49,7 +50,8 @@ export default {
         "He gives the fowler his nest and leaves",
       ],
       correctIndex: 0,
-      explanation: "The pigeon gives his own body to the fire rather than let his guest die of cold.",
+      explanation:
+        "The pigeon gives his own body to the fire rather than let his guest die of cold.",
     },
     {
       prompt: "How does the fowler change after witnessing this?",

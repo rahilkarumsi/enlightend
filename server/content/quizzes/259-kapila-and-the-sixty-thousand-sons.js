@@ -14,7 +14,8 @@ export default {
         "To rescue their father from captivity",
       ],
       correctIndex: 0,
-      explanation: "Indra hides the stolen horse near Kapila, prompting the sons' destructive search.",
+      explanation:
+        "Indra hides the stolen horse near Kapila, prompting the sons' destructive search.",
     },
     {
       prompt: "What mistake do the princes make upon finding the horse near Kapila?",
@@ -25,18 +26,20 @@ export default {
         "They ignore him entirely",
       ],
       correctIndex: 0,
-      explanation: "The princes leap to violence against the meditating sage without pausing to confirm their assumption.",
+      explanation:
+        "The princes leap to violence against the meditating sage without pausing to confirm their assumption.",
     },
     {
       prompt: "What happens to the sixty thousand princes?",
       choices: [
-        "Kapila's gaze releases fire that reduces them all instantly to ash",
-        "They are banished from the kingdom",
         "They successfully retrieve the horse and return home",
+        "They are banished from the kingdom",
+        "Kapila's gaze releases fire that reduces them all instantly to ash",
         "They are turned into animals",
       ],
-      correctIndex: 0,
-      explanation: "Disturbed and threatened, Kapila's fire consumes the entire multitude at once.",
+      correctIndex: 2,
+      explanation:
+        "Disturbed and threatened, Kapila's fire consumes the entire multitude at once.",
     },
     {
       prompt: "What does Kapila tell Anshuman is needed to release the trapped souls?",
@@ -47,18 +50,20 @@ export default {
         "Nothing — the souls are already lost forever",
       ],
       correctIndex: 0,
-      explanation: "Only the Ganga's descent, not yet present on earth, can release the souls through its purifying touch.",
+      explanation:
+        "Only the Ganga's descent, not yet present on earth, can release the souls through its purifying touch.",
     },
     {
       prompt: "How many generations does it take before this debt is finally paid?",
       choices: [
-        "Several — Anshuman and Dilipa both fail before Bhagiratha finally succeeds",
-        "It is resolved immediately by Anshuman",
         "It is never resolved at all",
+        "It is resolved immediately by Anshuman",
+        "Several — Anshuman and Dilipa both fail before Bhagiratha finally succeeds",
         "Exactly one generation, by Dilipa",
       ],
-      correctIndex: 0,
-      explanation: "The story sets up the multi-generational arc this library already tells resolving in \"Bhagiratha and the Descent of the Ganga.\"",
+      correctIndex: 2,
+      explanation:
+        "The story sets up the multi-generational arc this library already tells resolving in \"Bhagiratha and the Descent of the Ganga.\"",
     },
   ],
 };

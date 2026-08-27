@@ -8,24 +8,26 @@ export default {
     {
       prompt: "What quality are the sages actually testing for in the three gods?",
       choices: [
-        "Forbearance — the capacity to absorb insult without anger",
         "Physical strength",
+        "Forbearance — the capacity to absorb insult without anger",
         "Wealth and generosity",
         "Skill in battle",
       ],
-      correctIndex: 0,
-      explanation: "The sages send Bhrigu to test which god responds to deliberate provocation with the greatest patience.",
+      correctIndex: 1,
+      explanation:
+        "The sages send Bhrigu to test which god responds to deliberate provocation with the greatest patience.",
     },
     {
       prompt: "How does Bhrigu provoke Brahma?",
       choices: [
-        "By withholding the customary bow and reverence",
         "By insulting his wife",
+        "By withholding the customary bow and reverence",
         "By destroying his temple",
         "By stealing from him",
       ],
-      correctIndex: 0,
-      explanation: "Bhrigu deliberately withholds expected respect, and Brahma's anger flares immediately.",
+      correctIndex: 1,
+      explanation:
+        "Bhrigu deliberately withholds expected respect, and Brahma's anger flares immediately.",
     },
     {
       prompt: "What stops Shiva from striking Bhrigu after his refused embrace?",
@@ -36,29 +38,32 @@ export default {
         "Vishnu intervenes to stop him",
       ],
       correctIndex: 0,
-      explanation: "Parvati restrains Shiva's rising anger before it turns dangerous.",
+      explanation:
+        "Parvati restrains Shiva's rising anger before it turns dangerous.",
     },
     {
       prompt: "How does Vishnu respond when Bhrigu kicks him in the chest?",
       choices: [
-        "With concern for Bhrigu's foot, massaging it gently rather than reacting in anger",
-        "With immediate fury",
         "By banishing Bhrigu from Vaikuntha",
+        "With immediate fury",
+        "With concern for Bhrigu's foot, massaging it gently rather than reacting in anger",
         "By ignoring him completely",
       ],
-      correctIndex: 0,
-      explanation: "Vishnu's total forbearance turns outward in concern for his guest rather than inward in offense.",
+      correctIndex: 2,
+      explanation:
+        "Vishnu's total forbearance turns outward in concern for his guest rather than inward in offense.",
     },
     {
       prompt: "How does Lakshmi react to the insult against her husband?",
       choices: [
-        "She remains genuinely and lastingly displeased, distinct from Vishnu's own immediate forgiveness",
-        "She is equally forgiving and forgets it instantly",
         "She curses Vishnu for his weakness",
+        "She is equally forgiving and forgets it instantly",
+        "She remains genuinely and lastingly displeased, distinct from Vishnu's own immediate forgiveness",
         "She leaves Vaikuntha permanently in this story",
       ],
-      correctIndex: 0,
-      explanation: "The story preserves Lakshmi's own separate, lasting displeasure rather than resolving it alongside Vishnu's forgiveness.",
+      correctIndex: 2,
+      explanation:
+        "The story preserves Lakshmi's own separate, lasting displeasure rather than resolving it alongside Vishnu's forgiveness.",
     },
   ],
 };

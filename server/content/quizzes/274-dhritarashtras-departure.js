@@ -14,51 +14,56 @@ export default {
         "He wanted the throne back for himself",
       ],
       correctIndex: 0,
-      explanation: "The difficulty was structural rather than a matter of neglect — no degree of courtesy could resolve the underlying grief.",
+      explanation:
+        "The difficulty was structural rather than a matter of neglect — no degree of courtesy could resolve the underlying grief.",
     },
     {
       prompt: "What choice did Dhritarashtra make after fifteen years?",
       choices: [
-        "To renounce his position and retire to the forest as a vanaprastha",
         "To reclaim the throne from Yudhishthira",
+        "To renounce his position and retire to the forest as a vanaprastha",
         "To exile himself from the kingdom entirely alone",
         "To seek forgiveness publicly from the Pandavas",
       ],
-      correctIndex: 0,
-      explanation: "He chose the traditional third life-stage of withdrawal from active life for austerity and reflection.",
+      correctIndex: 1,
+      explanation:
+        "He chose the traditional third life-stage of withdrawal from active life for austerity and reflection.",
     },
     {
       prompt: "Why is Kunti's choice to accompany Dhritarashtra and Gandhari described as startling?",
       choices: [
-        "She left the safety and honor of her own sons' court, tied to her unresolved guilt over Karna",
         "She was forced to leave by Yudhishthira",
+        "She left the safety and honor of her own sons' court, tied to her unresolved guilt over Karna",
         "She had never gotten along with her sons",
         "She wanted to remarry in the forest",
       ],
-      correctIndex: 0,
-      explanation: "Her departure is connected to the guilt described in \"Kunti and Karna,\" rather than presented as simple duty.",
+      correctIndex: 1,
+      explanation:
+        "Her departure is connected to the guilt described in \"Kunti and Karna,\" rather than presented as simple duty.",
     },
     {
       prompt: "How did Yudhishthira initially respond to the elders' decision to leave?",
       choices: [
-        "He argued strenuously against it, devastated at the thought of losing them",
-        "He was relieved and encouraged them to go quickly",
         "He forbade them from leaving",
+        "He was relieved and encouraged them to go quickly",
+        "He argued strenuously against it, devastated at the thought of losing them",
         "He was indifferent to their decision",
       ],
-      correctIndex: 0,
-      explanation: "Yudhishthira's grief at the prospect of losing his elders was genuine, though he ultimately yielded to their wishes.",
+      correctIndex: 2,
+      explanation:
+        "Yudhishthira's grief at the prospect of losing his elders was genuine, though he ultimately yielded to their wishes.",
     },
     {
       prompt: "Who accompanied Dhritarashtra, Gandhari, and Kunti into the forest, continuing his role as counselor?",
       choices: [
-        "Vidura",
+        "Drona",
         "Krishna",
         "Bhishma",
-        "Drona",
+        "Vidura",
       ],
-      correctIndex: 0,
-      explanation: "Vidura joined the group and continued offering the same steady counsel he had always given the royal household.",
+      correctIndex: 3,
+      explanation:
+        "Vidura joined the group and continued offering the same steady counsel he had always given the royal household.",
     },
   ],
 };

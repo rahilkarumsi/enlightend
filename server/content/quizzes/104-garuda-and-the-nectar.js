@@ -8,24 +8,24 @@ export default {
     {
       prompt: "What price do the serpents name for Vinata's freedom?",
       choices: [
-        "Amrita, the nectar of immortality, guarded by the gods in heaven",
+        "A thousand years of service",
         "A mountain of gold",
         "Garuda's own life",
-        "A thousand years of service",
+        "Amrita, the nectar of immortality, guarded by the gods in heaven",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The serpents name a price they believe impossible to obtain — the nectar guarded closely by Indra and the gods.",
     },
     {
       prompt: "How effective is Indra's thunderbolt against Garuda?",
       choices: [
-        "It barely dislodges a single feather",
+        "It wounds Garuda seriously",
         "It defeats Garuda instantly",
         "It has no effect and simply vanishes",
-        "It wounds Garuda seriously",
+        "It barely dislodges a single feather",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Garuda's strength is so great that even Indra's thunderbolt, which has felled demons elsewhere, only dislodges one feather.",
     },
@@ -44,24 +44,24 @@ export default {
     {
       prompt: "What happens to the nectar once Garuda brings it to the serpents?",
       choices: [
-        "Indra reclaims it before any serpent can drink it, as prearranged with Garuda",
+        "It evaporates before anyone can use it",
         "The serpents drink it and become immortal",
         "Garuda drinks it himself",
-        "It evaporates before anyone can use it",
+        "Indra reclaims it before any serpent can drink it, as prearranged with Garuda",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "By agreement with Garuda, Indra swoops in and reclaims the nectar just before the serpents can drink it.",
     },
     {
       prompt: "According to the story, why do serpents have forked tongues?",
       choices: [
-        "From licking the sharp kusha grass the nectar had been set upon, in their hurry to claim it",
+        "The story doesn't explain this detail",
         "As a punishment from Vishnu directly",
         "They were born that way from Kadru",
-        "The story doesn't explain this detail",
+        "From licking the sharp kusha grass the nectar had been set upon, in their hurry to claim it",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The serpents' tongues are split by the sharp kusha grass in their rush to drink the nectar that was no longer there.",
     },

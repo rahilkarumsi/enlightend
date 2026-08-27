@@ -14,18 +14,20 @@ export default {
         "A plague",
       ],
       correctIndex: 0,
-      explanation: "Dushana's army threatens to overwhelm Ujjain's own defenses entirely.",
+      explanation:
+        "Dushana's army threatens to overwhelm Ujjain's own defenses entirely.",
     },
     {
       prompt: "Whose devotion does the story pair alongside King Chandrasena's?",
       choices: [
-        "A herder boy's, offered with no worldly resources but total attention",
         "A visiting queen's",
+        "A herder boy's, offered with no worldly resources but total attention",
         "A rival king's",
         "A merchant's",
       ],
-      correctIndex: 0,
-      explanation: "A herder boy's devotion is given equal weight to the king's own, regardless of their difference in station.",
+      correctIndex: 1,
+      explanation:
+        "A herder boy's devotion is given equal weight to the king's own, regardless of their difference in station.",
     },
     {
       prompt: "How does Shiva ultimately save Ujjain?",
@@ -36,7 +38,8 @@ export default {
         "He causes a flood to stop the invaders",
       ],
       correctIndex: 0,
-      explanation: "Shiva intervenes personally and directly, matching the scale of the threat.",
+      explanation:
+        "Shiva intervenes personally and directly, matching the scale of the threat.",
     },
     {
       prompt: "Why do the devotees ask Shiva to remain in Ujjain permanently?",
@@ -47,18 +50,20 @@ export default {
         "Chandrasena commands it",
       ],
       correctIndex: 0,
-      explanation: "Moved by the devotion shown by both king and herder boy, Shiva consents to remain permanently.",
+      explanation:
+        "Moved by the devotion shown by both king and herder boy, Shiva consents to remain permanently.",
     },
     {
       prompt: "What makes Mahakaleshwar unique among the twelve Jyotirlingas?",
       choices: [
-        "It is the one facing south, associated with protection against death itself",
-        "It is the only one located near an ocean",
         "It is the only one built by a king personally",
+        "It is the only one located near an ocean",
+        "It is the one facing south, associated with protection against death itself",
         "It is the smallest of the twelve",
       ],
-      correctIndex: 0,
-      explanation: "Mahakaleshwar's southward orientation ties it to authority over time and death, uniquely among the twelve.",
+      correctIndex: 2,
+      explanation:
+        "Mahakaleshwar's southward orientation ties it to authority over time and death, uniquely among the twelve.",
     },
   ],
 };

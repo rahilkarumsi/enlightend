@@ -14,40 +14,44 @@ export default {
         "The tears of a grieving mother",
       ],
       correctIndex: 0,
-      explanation: "The Devi accepts food convention deemed impure, taking the form of Matangi in doing so.",
+      explanation:
+        "The Devi accepts food convention deemed impure, taking the form of Matangi in doing so.",
     },
     {
       prompt: "Who is Matangi's name connected to?",
       choices: [
-        "Matanga, a sage associated with outcaste status",
+        "A river goddess",
         "A king who defeated a demon",
         "Another of the ten Mahavidyas",
-        "A river goddess",
+        "Matanga, a sage associated with outcaste status",
       ],
-      correctIndex: 0,
-      explanation: "Matangi's name ties her directly to Matanga's outcaste identity within the tradition.",
+      correctIndex: 3,
+      explanation:
+        "Matangi's name ties her directly to Matanga's outcaste identity within the tradition.",
     },
     {
       prompt: "What is Matangi's particular domain?",
       choices: [
-        "Speech, music, and the arts, approached through channels caste convention excluded",
-        "War and conquest",
         "Agriculture and harvest",
+        "War and conquest",
+        "Speech, music, and the arts, approached through channels caste convention excluded",
         "Trade and commerce",
       ],
-      correctIndex: 0,
-      explanation: "She governs eloquence and creativity, especially through folk and marginalized expression.",
+      correctIndex: 2,
+      explanation:
+        "She governs eloquence and creativity, especially through folk and marginalized expression.",
     },
     {
       prompt: "What theological claim does Matangi's worship make about the caste system?",
       choices: [
-        "That the hierarchy's claim to determine sacredness was never as absolute as it presented itself",
+        "That only high-caste individuals can achieve true devotion",
         "That the caste hierarchy is divinely ordained and unquestionable",
         "That purity codes should be strictly enforced in worship",
-        "That only high-caste individuals can achieve true devotion",
+        "That the hierarchy's claim to determine sacredness was never as absolute as it presented itself",
       ],
-      correctIndex: 0,
-      explanation: "Matangi's worship directly challenges the caste hierarchy's own founding logic about purity and sacredness.",
+      correctIndex: 3,
+      explanation:
+        "Matangi's worship directly challenges the caste hierarchy's own founding logic about purity and sacredness.",
     },
     {
       prompt: "Which other stories in this library does Matangi's theology connect to?",

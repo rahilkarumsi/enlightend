@@ -20,6 +20,7 @@ import {
   buildSystemPrompt,
   callClaude,
 } from "./chat.js";
+import { SADHANA_PATHS } from "./sadhana.js";
 
 // Optional — the app runs fine without a .env file; the chat endpoint
 // just reports itself as unconfigured until ANTHROPIC_API_KEY is set.
@@ -692,6 +693,183 @@ app.post("/api/progress/completed", (req, res) => {
   ).run(req.user.id, chapter.id, now, now);
   recordReadingDay(req.user.id, now);
   res.json({ ok: true });
+});
+
+// ---------- Dharmic Reflections & Journal ----------
+app.get("/api/reflections", (req, res) => {
+  const rows = db
+    .prepare(
+      `SELECT r.id, r.chapter_id, r.story_id, r.prompt, r.body, r.created_at, r.updated_at,
+              c.title AS chapter_title, c.sequence AS chapter_sequence,
+              s.title AS story_title, s.epic
+       FROM reflections r
+       JOIN chapters c ON c.id = r.chapter_id
+       JOIN stories s ON s.id = r.story_id
+       WHERE r.user_id = ?
+       ORDER BY r.updated_at DESC`,
+    )
+    .all(req.user.id);
+
+  res.json(
+    rows.map((row) => ({
+      id: row.id,
+      chapterId: row.chapter_id,
+      storyId: row.story_id,
+      prompt: row.prompt,
+      body: row.body,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+      chapterTitle: row.chapter_title,
+      chapterSequence: Number(row.chapter_sequence),
+      storyTitle: row.story_title,
+      epic: row.epic,
+    })),
+  );
+});
+
+app.get("/api/reflections/:chapterId", (req, res) => {
+  const row = db
+    .prepare(
+      `SELECT r.id, r.chapter_id, r.story_id, r.prompt, r.body, r.created_at, r.updated_at,
+              c.title AS chapter_title, c.sequence AS chapter_sequence,
+              s.title AS story_title, s.epic
+       FROM reflections r
+       JOIN chapters c ON c.id = r.chapter_id
+       JOIN stories s ON s.id = r.story_id
+       WHERE r.user_id = ? AND r.chapter_id = ?`,
+    )
+    .get(req.user.id, req.params.chapterId);
+
+  if (!row) return res.status(404).json({ error: "Reflection not found" });
+
+  res.json({
+    id: row.id,
+    chapterId: row.chapter_id,
+    storyId: row.story_id,
+    prompt: row.prompt,
+    body: row.body,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    chapterTitle: row.chapter_title,
+    chapterSequence: Number(row.chapter_sequence),
+    storyTitle: row.story_title,
+    epic: row.epic,
+  });
+});
+
+app.put("/api/reflections/:chapterId", (req, res) => {
+  const chapter = db
+    .prepare("SELECT id, story_id FROM chapters WHERE id = ?")
+    .get(req.params.chapterId);
+  if (!chapter) return res.status(404).json({ error: "Chapter not found" });
+
+  const body = String(req.body?.body ?? "").trim();
+  const prompt = String(req.body?.prompt ?? "").trim();
+  if (!body) return res.status(400).json({ error: "Reflection text cannot be empty" });
+
+  const now = new Date().toISOString();
+  const id = randomUUID();
+
+  db.prepare(
+    `INSERT INTO reflections (id, user_id, chapter_id, story_id, prompt, body, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(user_id, chapter_id)
+     DO UPDATE SET prompt = excluded.prompt, body = excluded.body, updated_at = excluded.updated_at`,
+  ).run(id, req.user.id, chapter.id, chapter.story_id, prompt, body, now, now);
+
+  const saved = db
+    .prepare("SELECT * FROM reflections WHERE user_id = ? AND chapter_id = ?")
+    .get(req.user.id, chapter.id);
+
+  res.json({
+    id: saved.id,
+    chapterId: saved.chapter_id,
+    storyId: saved.story_id,
+    prompt: saved.prompt,
+    body: saved.body,
+    createdAt: saved.created_at,
+    updatedAt: saved.updated_at,
+  });
+});
+
+app.delete("/api/reflections/:chapterId", (req, res) => {
+  db.prepare("DELETE FROM reflections WHERE user_id = ? AND chapter_id = ?").run(
+    req.user.id,
+    req.params.chapterId,
+  );
+  res.json({ ok: true });
+});
+
+// ---------- Thematic Sadhana Paths ----------
+app.get("/api/sadhana", (req, res) => {
+  const enrichedPaths = SADHANA_PATHS.map((path) => {
+    const enrichedDays = path.days.map((day) => {
+      const rp = db
+        .prepare(
+          "SELECT completed_at FROM reading_progress WHERE user_id = ? AND chapter_id = ?",
+        )
+        .get(req.user.id, day.chapterId);
+      return {
+        ...day,
+        isCompleted: Boolean(rp?.completed_at),
+      };
+    });
+
+    const completedDays = enrichedDays.filter((d) => d.isCompleted).length;
+    const isCompleted = completedDays === enrichedDays.length;
+    const currentDay = Math.min(enrichedDays.length, completedDays + 1);
+
+    return {
+      id: path.id,
+      title: path.title,
+      subtitle: path.subtitle,
+      description: path.description,
+      theme: path.theme,
+      mandalaSymbol: path.mandalaSymbol,
+      durationDays: path.durationDays,
+      completedDays,
+      isCompleted,
+      currentDay,
+      days: enrichedDays,
+    };
+  });
+
+  res.json(enrichedPaths);
+});
+
+app.get("/api/sadhana/:id", (req, res) => {
+  const path = SADHANA_PATHS.find((p) => p.id === req.params.id);
+  if (!path) return res.status(404).json({ error: "Sadhana path not found" });
+
+  const enrichedDays = path.days.map((day) => {
+    const rp = db
+      .prepare(
+        "SELECT completed_at FROM reading_progress WHERE user_id = ? AND chapter_id = ?",
+      )
+      .get(req.user.id, day.chapterId);
+    return {
+      ...day,
+      isCompleted: Boolean(rp?.completed_at),
+    };
+  });
+
+  const completedDays = enrichedDays.filter((d) => d.isCompleted).length;
+  const isCompleted = completedDays === enrichedDays.length;
+  const currentDay = Math.min(enrichedDays.length, completedDays + 1);
+
+  res.json({
+    id: path.id,
+    title: path.title,
+    subtitle: path.subtitle,
+    description: path.description,
+    theme: path.theme,
+    mandalaSymbol: path.mandalaSymbol,
+    durationDays: path.durationDays,
+    completedDays,
+    isCompleted,
+    currentDay,
+    days: enrichedDays,
+  });
 });
 
 // ---------- Chat ----------

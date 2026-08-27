@@ -8,36 +8,36 @@ export default {
     {
       prompt: "What is special about the Syamantaka jewel?",
       choices: [
-        "It produces a measure of gold every day for whoever holds it with a pure heart",
+        "It heals any wound instantly",
         "It grants invisibility to its wearer",
         "It can only be seen by its true owner",
-        "It heals any wound instantly",
+        "It produces a measure of gold every day for whoever holds it with a pure heart",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The jewel, gifted by Surya to Satrajit, produces gold daily and shines brighter than the sun when worn.",
     },
     {
       prompt: "Why does Satrajit accuse Krishna of murder?",
       choices: [
-        "His brother Prasena dies wearing the jewel, and Satrajit assumes Krishna killed him for it after Krishna once suggested the jewel belonged to the crown",
         "Krishna is seen fleeing the scene of the crime",
+        "His brother Prasena dies wearing the jewel, and Satrajit assumes Krishna killed him for it after Krishna once suggested the jewel belonged to the crown",
         "Krishna confesses to the crime himself",
         "Witnesses directly identify Krishna as the killer",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Grief and Krishna's earlier suggestion that the jewel belonged properly to the kingdom lead Satrajit to a false conclusion.",
     },
     {
       prompt: "What actually happened to Prasena and the jewel?",
       choices: [
-        "A lion killed Prasena and took the jewel, and a bear then killed the lion and took it for his daughter",
+        "The jewel was never actually missing",
         "Prasena lost the jewel while swimming",
         "Prasena gave the jewel away willingly before dying of illness",
-        "The jewel was never actually missing",
+        "A lion killed Prasena and took the jewel, and a bear then killed the lion and took it for his daughter",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "A lion killed Prasena and made off with the jewel, and Jambavan the bear then killed the lion and brought the jewel to his cave.",
     },
@@ -56,12 +56,12 @@ export default {
     {
       prompt: "What does Krishna do with the jewel once his name is cleared?",
       choices: [
-        "He returns it to Satrajit and later declines to keep it even after Satrajit offers it as a gift",
         "He keeps it for himself as a reward",
+        "He returns it to Satrajit and later declines to keep it even after Satrajit offers it as a gift",
         "He destroys it to prevent further conflict",
         "He gives it to Jambavan permanently",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Krishna returns the jewel without demanding anything, and even after Satrajit offers it freely, declines to keep it for himself.",
     },

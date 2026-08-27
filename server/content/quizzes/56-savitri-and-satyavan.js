@@ -8,36 +8,36 @@ export default {
     {
       prompt: "What does Narada reveal about Satyavan when Savitri announces her choice of husband?",
       choices: [
-        "He is destined to die in exactly one year",
-        "He is secretly a prince in disguise",
         "He has already been promised to another",
+        "He is secretly a prince in disguise",
+        "He is destined to die in exactly one year",
         "He is cursed to lose his memory",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Narada warns that Satyavan carries a fixed, unchangeable doom — death in precisely one year's time.",
     },
     {
       prompt: "How does Savitri respond to this warning?",
       choices: [
-        "She marries him anyway, having chosen him with full knowledge of the cost",
         "She reluctantly chooses a different, safer suitor",
+        "She marries him anyway, having chosen him with full knowledge of the cost",
         "She demands Narada lift the curse first",
         "She delays the marriage indefinitely",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Savitri chooses Satyavan fully informed, valuing a true year of marriage over a longer life beside someone lesser.",
     },
     {
       prompt: "What happens when the appointed day of Satyavan's death arrives?",
       choices: [
-        "Yama, lord of death, appears in person and draws out his spirit",
         "Satyavan simply vanishes without explanation",
+        "Yama, lord of death, appears in person and draws out his spirit",
         "A messenger of death takes him while Savitri is away",
-        "Nothing happens, and the prophecy proves false"
+        "Nothing happens, and the prophecy proves false",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "Satyavan's exceptional virtue merits Yama's own personal presence rather than an ordinary messenger, and Savitri witnesses it directly.",
     },

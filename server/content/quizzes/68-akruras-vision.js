@@ -20,12 +20,12 @@ export default {
     {
       prompt: "What internal conflict does Akrura face on the journey to Vrindavan?",
       choices: [
-        "Loyalty to Kamsa's court against a growing devotion to Krishna he is being sent to endanger",
+        "Doubt about whether Krishna and Balarama are really brothers",
         "Whether to take the boys to Mathura at all",
         "A rivalry with another minister at court",
-        "Doubt about whether Krishna and Balarama are really brothers",
+        "Loyalty to Kamsa's court against a growing devotion to Krishna he is being sent to endanger",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Akrura is torn between his position at Kamsa's court and a devotion to Krishna he can no longer ignore.",
     },
@@ -44,24 +44,24 @@ export default {
     {
       prompt: "How does the vision change Akrura's state of mind for the rest of the journey?",
       choices: [
-        "His dread dissolves into certainty that Krishna is not the one in danger in Mathura",
-        "He becomes more afraid and considers turning back",
         "He decides to warn Kamsa about what he saw",
+        "He becomes more afraid and considers turning back",
+        "His dread dissolves into certainty that Krishna is not the one in danger in Mathura",
         "Nothing changes; he continues exactly as before",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Akrura completes the journey in wonder rather than dread, certain now that whatever awaits in Mathura, Krishna is not the one at risk.",
     },
     {
       prompt: "According to the significance section, how does Akrura's vision arrive?",
       choices: [
-        "Through his own ordinary daily ritual, not through any dramatic summons",
+        "Through a conversation with Balarama",
         "Through a direct command from Krishna to look into the water",
         "Through a dream the night before",
-        "Through a conversation with Balarama",
+        "Through his own ordinary daily ritual, not through any dramatic summons",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "The vision arrives inside Akrura's most routine daily practice, suggesting devotion faithfully practiced remains open to being answered unexpectedly.",
     },

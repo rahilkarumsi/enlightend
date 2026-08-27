@@ -8,57 +8,62 @@ export default {
     {
       prompt: "What power does the gandharva Pushpadanta use to steal flowers?",
       choices: [
-        "Invisibility",
-        "Flight",
         "Shape-shifting",
+        "Flight",
+        "Invisibility",
         "Super speed",
       ],
-      correctIndex: 0,
-      explanation: "Pushpadanta uses his gift of invisibility to take flowers unseen each morning.",
+      correctIndex: 2,
+      explanation:
+        "Pushpadanta uses his gift of invisibility to take flowers unseen each morning.",
     },
     {
       prompt: "Whose garden does he steal from, and why does it matter?",
       choices: [
-        "King Chitraratha's garden, whose own daily worship depends on those same flowers",
-        "A stranger's garden with no connection to worship",
         "His own family's garden",
+        "A stranger's garden with no connection to worship",
+        "King Chitraratha's garden, whose own daily worship depends on those same flowers",
         "A garden belonging to another gandharva",
       ],
-      correctIndex: 0,
-      explanation: "The theft directly frustrates Chitraratha's own devotional worship, which relied on the same flowers.",
+      correctIndex: 2,
+      explanation:
+        "The theft directly frustrates Chitraratha's own devotional worship, which relied on the same flowers.",
     },
     {
       prompt: "How does the priest's trap work?",
       choices: [
-        "Scattering sanctified flower-remnants (nirmalya) that strip away any invisibility that touches them",
-        "Setting physical snares throughout the garden",
         "Posting guards at every entrance",
+        "Setting physical snares throughout the garden",
+        "Scattering sanctified flower-remnants (nirmalya) that strip away any invisibility that touches them",
         "Locking the garden gates",
       ],
-      correctIndex: 0,
-      explanation: "The consecrated nirmalya is specifically capable of exposing an invisible thief.",
+      correctIndex: 2,
+      explanation:
+        "The consecrated nirmalya is specifically capable of exposing an invisible thief.",
     },
     {
       prompt: "What punishment does Pushpadanta receive once caught?",
       choices: [
-        "The loss of his gandharva powers, including his invisibility",
+        "Nothing — he is forgiven immediately",
         "Banishment from the kingdom only",
         "A fine he must pay",
-        "Nothing — he is forgiven immediately",
+        "The loss of his gandharva powers, including his invisibility",
       ],
-      correctIndex: 0,
-      explanation: "Chitraratha strips Pushpadanta of his powers as punishment for the theft.",
+      correctIndex: 3,
+      explanation:
+        "Chitraratha strips Pushpadanta of his powers as punishment for the theft.",
     },
     {
       prompt: "What does Pushpadanta do in response, and what results from it?",
       choices: [
-        "He composes the Shiva Mahimna Stotra in humility, and Shiva restores his powers",
-        "He steals even more flowers in anger",
         "He curses King Chitraratha",
+        "He steals even more flowers in anger",
+        "He composes the Shiva Mahimna Stotra in humility, and Shiva restores his powers",
         "He gives up on Shiva entirely",
       ],
-      correctIndex: 0,
-      explanation: "His humble hymn of praise, composed from total loss, moves Shiva to restore his powers.",
+      correctIndex: 2,
+      explanation:
+        "His humble hymn of praise, composed from total loss, moves Shiva to restore his powers.",
     },
   ],
 };

@@ -20,24 +20,24 @@ export default {
     {
       prompt: "What does Krishna offer Karna if he claims this truth?",
       choices: [
-        "The throne itself, marriage to Draupadi alongside the other Pandavas, and his true brothers' welcome",
-        "Only an apology on behalf of the Pandavas",
         "A smaller kingdom separate from Hastinapura",
+        "Only an apology on behalf of the Pandavas",
+        "The throne itself, marriage to Draupadi alongside the other Pandavas, and his true brothers' welcome",
         "Nothing concrete, only the truth itself",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "Krishna offers Karna everything his birthright would entitle him to — the throne, marriage rights, and his brothers' welcome — if he ends the war by claiming it.",
     },
     {
       prompt: "Why does Karna refuse Krishna's offer?",
       choices: [
-        "He will not abandon Duryodhana, who gave him dignity and friendship when no one else would",
+        "He is afraid of what Duryodhana would do to him",
         "He does not believe Krishna's account of his birth",
         "He wants the throne but not the marriage",
-        "He is afraid of what Duryodhana would do to him",
+        "He will not abandon Duryodhana, who gave him dignity and friendship when no one else would",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "Karna values the unconditional loyalty Duryodhana gave him long before this revelation over the birthright he only just learned about.",
     },

@@ -19,36 +19,36 @@ export default {
     {
       prompt: "What bargain does Vasudeva strike to save Devaki's life at the wedding?",
       choices: [
-        "He promises to bring every child she bears to Kamsa himself",
-        "He offers his own life in exchange for hers",
         "He promises to leave Mathura forever",
+        "He offers his own life in exchange for hers",
+        "He promises to bring every child she bears to Kamsa himself",
         "He offers Kamsa half his kingdom",
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation:
         "To stop Kamsa's sword at the wedding, Vasudeva promises to hand over every child born to Devaki, sparing her life in that instant at a terrible future cost.",
     },
     {
       prompt: "What do Devaki and Vasudeva briefly see when the eighth child is born?",
       choices: [
-        "A four-armed form of Vishnu, before it becomes an ordinary baby",
         "A vision of Krishna's future death",
+        "A four-armed form of Vishnu, before it becomes an ordinary baby",
         "The goddess Yogamaya",
         "Nothing unusual — the birth is entirely ordinary",
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation:
         "The newborn briefly shows the marks of Vishnu — conch, discus, mace, lotus — before the vision withdraws and he becomes simply an infant.",
     },
     {
       prompt: "How does Vasudeva escape the heavily guarded prison with the newborn?",
       choices: [
-        "The shackles and doors open on their own, and the guards fall into an enchanted sleep",
+        "He digs a secret tunnel",
         "He bribes the guards",
         "Devaki creates a diversion",
-        "He digs a secret tunnel",
+        "The shackles and doors open on their own, and the guards fall into an enchanted sleep",
       ],
-      correctIndex: 0,
+      correctIndex: 3,
       explanation:
         "By divine arrangement, the chains fall away, the doors swing open, and sleep lies over the whole fortress as Vasudeva walks out unopposed.",
     },
